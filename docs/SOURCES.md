@@ -1,0 +1,31 @@
+# Sources | المصادر
+
+Every outside fact used in Naqaa's proposal, README and pitch, with its link. Checked 11 December 2026.
+
+## Existing government reporting services (how Naqaa fits)
+| Source | What it supports |
+|---|---|
+| [Emirates 24/7: Abu Dhabi Snap and Report 2026 (TAMM)](https://www.emirates247.com/uae-guide/abu-dhabi-snap-and-report-2026-how-to-report-potholes-broken-streetlights-and-parking-issues-via-tamm/6313) | TAMM's AI reads a photo, identifies the issue and routes it to the right authority; sign-in with UAE PASS |
+| [Gulf News: AI assistant for 800 government services in Abu Dhabi](https://gulfnews.com/uae/ai-assistant-launched-for-800-government-services-in-abu-dhabi-1.104414076) | TAMM detects the problem and location from a photo; a new photo is sent to the user after action |
+| [Gulf News: how to report community concerns in Abu Dhabi](https://gulfnews.com/living-in-uae/ask-us/heres-how-you-can-report-community-concerns-in-abu-dhabi-online-within-minutes-1.1670423873997) | "Take a photo and report" steps in the TAMM app |
+| [DMT: WhatsApp reporting service](https://www.dmt.gov.ae/en/adm/Media-Centre/News/09Aug2021) | Report environmental pollution with photos and location and track it; covers Al Dhafra |
+| [Yalla Abu Dhabi: EAD Environmental Eyes and SAHIM](https://yallaabudhabi.ae/?p=177970) | SAHIM is for trained volunteers |
+| [DMT: Abu Dhabi Government Contact Centre 800555](https://dmt.gov.ae/en/adm/Media-Centre/News/30Jul2026) | Phone and TAMM channels for cleanliness issues |
+| [Abu Dhabi Media Office: Al Dhafra Region Municipality AI road sweeper](https://www.mediaoffice.abudhabi/en/transport/al-dhafra-region-municipality-utilises-ai-to-support-public-cleanliness-operations/) | The municipality already uses technology for cleanliness |
+
+## First idea research (coastal pollution, 1 Dec)
+These shaped the first idea before it was narrowed to QR signs.
+- [EAD: Dugong](https://ead.gov.ae/en/Discover-Our-Biodiversity/Mammals/Dugong)
+- [Khaleej Times: UAE oil spill, what happens after beaches are cleaned](https://www.khaleejtimes.com/uae/uae-oil-spill-what-happens-after-beaches-cleaned)
+- [The National: report illegal marine activity to 800-555](https://www.thenationalnews.com/uae/environment/saadiyat-beaches-reopen-two-weeks-after-oil-spill-1.281723)
+- [EMSA: CleanSeaNet Service](https://www.emsa.europa.eu/component/flexicontent/weblink/21/4502/5.html)
+- [NOAA: Marine Debris Tracker logs 2 million items](https://blog.marinedebris.noaa.gov/node/301)
+- [Ocean Conservancy: Clean Swell FAQ](https://oceanconservancy.org/?p=102495)
+- [Abu Dhabi Media Office: EAD and ADNOC marine water quality data](https://www.mediaoffice.abudhabi/en/environment/environment-agency-abu-dhabi-partners-with-adnoc-to-enhance-environmental-coastal-conservation-across-the-emirate)
+- [Khaleej Times: Dubai Police drones and satellite tech for marine pollution](https://www.khaleejtimes.com/dubai-police-drones-marine-pollution-oil-spills-response-satellite-tech)
+
+## Hackathon
+- [Tatweer Hackathon](https://tatweerhackathon.com)
+
+## Software
+- QR codes: `vendor/qrcode.js` by Kazuhiko Arase (MIT licence)

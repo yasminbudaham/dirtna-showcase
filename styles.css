@@ -116,3 +116,81 @@ footer{text-align:center;color:var(--muted);font-size:16px;padding:20px}
   body{background:#fff}main{padding:0;max-width:none}
   .signs{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- 12 Dec update ---------- */
+/* Arabic fonts (El Messiri for titles, Tajawal for text). They only apply to Arabic letters, so English stays Times New Roman. */
+@font-face{font-family:"NQ Ar Text";src:url(fonts/tajawal-arabic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:"NQ Ar Text";src:url(fonts/tajawal-arabic-500-normal.woff2) format("woff2");font-weight:500 600;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:"NQ Ar Text";src:url(fonts/tajawal-arabic-700-normal.woff2) format("woff2");font-weight:700 900;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:"NQ Ar Title";src:url(fonts/el-messiri-arabic-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:"NQ Ar Title";src:url(fonts/el-messiri-arabic-700-normal.woff2) format("woff2");font-weight:500 900;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+body,button,input,select,textarea{font-family:"NQ Ar Text","Times New Roman",Times,serif}
+h1,h2,h3,.ref,.step b,.kpi b,.welcome h2,.authside h2,.ldtxt{font-family:"NQ Ar Title","Times New Roman",Times,serif}
+
+/* animated logo loader, shown once per visit */
+#loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 42%,#f3fbf7,#dcefe6 60%,#cfe6dc);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .55s,visibility .55s}
+#loader.out{opacity:0;visibility:hidden}
+#loader .ld{position:relative;width:170px;height:182px;display:flex;align-items:center;justify-content:center}
+#loader img{width:150px;position:relative;z-index:2;animation:ldDrop 1s cubic-bezier(.2,1.4,.4,1) both,ldFloat 2.4s ease-in-out 1s infinite}
+#loader .ring{position:absolute;bottom:4px;left:50%;width:120px;height:34px;margin-left:-60px;border:3px solid #2BB3C0;border-radius:50%;opacity:0;animation:ldRing 1.8s ease-out infinite}
+#loader .r2{animation-delay:.6s}#loader .r3{animation-delay:1.2s}
+#loader .ldtxt{margin-top:14px;font-size:30px;color:#0F5E5A;font-weight:700;letter-spacing:.5px;animation:ldFade .8s .5s both}
+#loader .ldtxt span{color:#D9A441}
+#loader .ldwave{margin-top:10px;width:160px;height:10px;background:repeating-linear-gradient(90deg,#2BB3C0 0 18px,#D9A441 18px 36px);border-radius:6px;animation:ldWave 1.2s linear infinite;opacity:.75}
+@keyframes ldDrop{0%{transform:translateY(-60px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ldFloat{50%{transform:translateY(-6px)}}
+@keyframes ldRing{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+@keyframes ldFade{from{opacity:0;transform:translateY(8px)}}
+@keyframes ldWave{to{background-position:36px 0}}
+@media (prefers-reduced-motion:reduce){#loader *{animation:none!important}}
+
+/* sign in / join */
+.auth{display:grid;grid-template-columns:300px 1fr;max-width:860px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(15,94,90,.08)}
+.authside{background:linear-gradient(160deg,#0F5E5A,#2E8B57);color:#fff;padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.authside img{width:110px;background:#fff;border-radius:18px;padding:6px}
+.authside .bigic{font-size:54px;margin-top:10px;animation:ldDrop .6s both}
+.authside h2{color:#fff;margin:6px 0}.authside p{margin:0;font-size:17px;opacity:.95}
+.authform{padding:18px 22px}
+.authform label{margin-top:8px}
+.authtabs{display:flex;background:#eef4f1;border-radius:14px;padding:4px;margin-bottom:6px}
+.authtabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:10px;font-size:18px;cursor:pointer;color:var(--muted)}
+.authtabs button.on{background:#fff;color:var(--teal);font-weight:bold;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.welcome{text-align:center}.welcome .wic{font-size:64px;line-height:1;animation:ldDrop .7s cubic-bezier(.2,1.4,.4,1) both}
+.welcome h2{margin:6px 0}.welcome .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* one-time reference */
+.sentcard{max-width:600px;margin:0 auto;text-align:center}
+.sentcard .tick{font-size:50px;line-height:1;animation:ldDrop .6s both}.sentcard h2{margin:6px 0}
+.savenote{background:#fff7e0;border:1px solid #f0d58a;border-radius:12px;padding:8px 12px;font-size:17px}
+.savebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+
+/* maps */
+.mapwrap .mtabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.mtab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:16px;cursor:pointer}
+.mtab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.map svg{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);direction:ltr}
+.map svg .town{font-size:13px;fill:#4a3d24;font-family:"NQ Ar Text","Times New Roman",serif}
+.map svg .plabel{font-size:14px;fill:#17312b;font-weight:bold;paint-order:stroke;stroke:#fff8e8;stroke-width:3px;font-family:"NQ Ar Text","Times New Roman",serif}
+.map svg .sea{font-size:20px;fill:#0b5f73;font-style:italic;opacity:.75;font-family:"NQ Ar Title","Times New Roman",serif}
+.map svg .country{font-size:15px;fill:#7a6440;letter-spacing:1px;font-family:"NQ Ar Text","Times New Roman",serif}
+.map svg .region{font-size:14px;fill:#3e6b2c;font-style:italic;text-anchor:middle;font-family:"NQ Ar Text","Times New Roman",serif}
+.map .pin{cursor:pointer}.map .pin:hover path,.map .pin:focus path{stroke:#17312b}
+.map.live{height:330px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mapinfo{margin-top:8px;background:#f6f9f7;border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:17px;color:var(--muted)}
+.mapinfo .mi{color:var(--ink)}.mapinfo .badge{font-size:14px}
+.lpin div{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.lpin div{font-size:16px}.lpin div::after{content:""}
+.leaflet-popup-content{font-family:"NQ Ar Text","Times New Roman",serif;font-size:15px}
+
+@media (max-width:760px){.auth{grid-template-columns:1fr}.authside{padding:14px}.authside img{width:70px}.authside .bigic{font-size:40px}.two{grid-template-columns:1fr}}
+.rep{display:grid;grid-template-columns:1.15fr 1fr;gap:0 26px;max-width:980px;margin:0 auto}
+.rep .types{grid-template-columns:repeat(4,1fr)}
+.rep .placebar{margin-bottom:4px}
+@media (max-width:760px){.rep{grid-template-columns:1fr}.rep .types{grid-template-columns:1fr 1fr}}
+.homeg{grid-template-columns:1.7fr 1fr}
+.homeg .places{display:grid;gap:8px}
+.homeg .place{padding:10px 14px}
+.map svg .plabel{font-size:16px}
+@media (max-width:860px){.homeg{grid-template-columns:1fr}}
+@media (max-width:760px){.authside{flex-direction:row;gap:10px;text-align:start;padding:10px 14px;justify-content:flex-start}.authside img{width:46px;border-radius:10px;padding:3px}.authside .bigic{font-size:32px;margin:0}.authside h2{font-size:20px;margin:0}.authside p{display:none}}

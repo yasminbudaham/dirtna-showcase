@@ -1,14 +1,14 @@
 /* Naqaa data: places with QR signs, report types, statuses, teams, and demo reports.
-   Edit this file to add your own places. */
+   Edit this file to add your own places. lat/lng are approximate positions. */
 const NAQAA = {
   places: [
-    { id: "mirfa",   en: "Mirfa beach",               ar: "شاطئ المرفأ",          kind: "beach", x: 640, y: 92 },
-    { id: "ruwais",  en: "Ruwais beach",              ar: "شاطئ الرويس",          kind: "beach", x: 300, y: 100 },
-    { id: "jd",      en: "Jebel Dhanna beach",        ar: "شاطئ جبل الظنة",       kind: "beach", x: 205, y: 88 },
-    { id: "sila",    en: "Sila beach",                ar: "شاطئ السلع",           kind: "beach", x: 70,  y: 110 },
-    { id: "moreeb",  en: "Moreeb dune camp, Liwa",    ar: "مخيم تل مرعب، ليوا",   kind: "camp",  x: 520, y: 372 },
-    { id: "hameem",  en: "Hameem desert camp",        ar: "مخيم حميم الصحراوي",   kind: "camp",  x: 690, y: 330 },
-    { id: "zayed",   en: "Madinat Zayed camp area",   ar: "منطقة مخيمات مدينة زايد", kind: "camp", x: 470, y: 230 }
+    { id: "mirfa",   en: "Mirfa beach",               ar: "شاطئ المرفأ",          kind: "beach", lat: 24.115, lng: 53.435 },
+    { id: "ruwais",  en: "Ruwais beach",              ar: "شاطئ الرويس",          kind: "beach", lat: 24.11, lng: 52.73 },
+    { id: "jd",      en: "Jebel Dhanna beach",        ar: "شاطئ جبل الظنة",       kind: "beach", lat: 24.19, lng: 52.59 },
+    { id: "sila",    en: "Sila beach",                ar: "شاطئ السلع",           kind: "beach", lat: 24.03, lng: 51.76 },
+    { id: "moreeb",  en: "Moreeb dune camp, Liwa",    ar: "مخيم تل مرعب، ليوا",   kind: "camp", lat: 22.987, lng: 54.226 },
+    { id: "hameem",  en: "Hameem desert camp",        ar: "مخيم حميم الصحراوي",   kind: "camp", lat: 22.95, lng: 54.6 },
+    { id: "zayed",   en: "Madinat Zayed camp area",   ar: "منطقة مخيمات مدينة زايد", kind: "camp", lat: 23.68, lng: 53.705 }
   ],
   types: {
     rubbish: { en: "Rubbish",        ar: "نفايات",            icon: "🗑️", color: "#d68910", team: "municipality" },
@@ -26,13 +26,18 @@ const NAQAA = {
     municipality: { en: "Al Dhafra Municipality crew", ar: "فريق بلدية الظفرة" },
     wildlife:     { en: "Wildlife rescue team",        ar: "فريق إنقاذ الحياة البرية" }
   },
-  /* Demo staff accounts. They are saved (with the password scrambled) in the app's database the first time it opens.
-     roles: "team" = field team member, "admin" = admin. After login, a pop-up asks which one to continue as. */
+  /* Demo accounts. They are saved (with the password scrambled) in the app's database the first time it opens.
+     kind: "staff" or "visitor". Staff roles: "team" = field team member, "admin" = admin (there can be many of each),
+     "partner" = partner organisation (view only, for example a municipality supervisor).
+     Staff who register themselves wait as "pending" until an admin approves them and gives them a role and team.
+     Visitors never need an account. A free visitor account is optional, for people who visit places often. */
   demoAccounts: [
     { name: "Judge (demo)",          username: "judge",    password: "Judge@2026", roles: ["admin", "team"], team: "municipality" },
     { name: "Naqaa Admin",           username: "admin",    password: "Admin@2026", roles: ["admin", "team"], team: "municipality" },
     { name: "Mirfa crew member",     username: "team",     password: "Team@2026",  roles: ["team"],          team: "municipality" },
-    { name: "Wildlife rescuer",      username: "wildlife", password: "Wild@2026",  roles: ["team"],          team: "wildlife" }
+    { name: "Wildlife rescuer",      username: "wildlife", password: "Wild@2026",  roles: ["team"],          team: "wildlife" },
+    { name: "Municipality supervisor", username: "partner", password: "Partner@2026", roles: ["partner"],   team: "", org: "Al Dhafra Region Municipality (example)" },
+    { name: "Visitor (demo)",        username: "visitor",  password: "Visit@2026", kind: "visitor", mobile: "" }
   ],
   demoReports: [
     { place: "ruwais", type: "rubbish", note: "Plastic bags and bottles near the shaded seats.", hoursAgo: 30, status: "cleared", afterNote: "3 bags collected." },

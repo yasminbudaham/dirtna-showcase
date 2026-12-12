@@ -6,7 +6,9 @@
 <title>Naqaa | نقاء - Khalleeha Nadheefa</title>
 <meta name="description" content="Scan the QR sign at a beach or desert camp in Al Dhafra, send a photo of rubbish, a fire pit or an injured animal in under a minute, and follow it until it is cleared. No app, no account.">
 <meta name="theme-color" content="#0F5E5A">
-<link rel="icon" type="image/png" href="assets/app-icon-64.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/app-icon-64.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png?v=4">
+<link rel="shortcut icon" href="favicon.ico?v=4">
 <link rel="apple-touch-icon" href="assets/app-icon-180.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,20 +16,27 @@
 <meta name="apple-mobile-web-app-title" content="Naqaa">
 <meta property="og:title" content="Naqaa | نقاء - Khalleeha Nadheefa">
 <meta property="og:image" content="assets/logo-full.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="ld"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><img src="assets/logo-full.png" alt=""></div><div class="ldtxt">Naqaa <span>|</span> نقاء</div><div class="ldwave"></div></div>
+<script>(function(){var l=document.getElementById("loader");try{if(sessionStorage.getItem("nq_seen")){l.remove();return}sessionStorage.setItem("nq_seen","1")}catch(e){}
+var t0=Date.now();window.addEventListener("load",function(){setTimeout(function(){l.classList.add("out");setTimeout(function(){l.remove()},600)},Math.max(0,1500-(Date.now()-t0)))})})();</script>
 <header class="top">
   <a class="brand" href="#/" aria-label="Naqaa home"><img src="assets/logo-full.png" alt="Naqaa | نقاء - Khalleeha Nadheefa"></a>
   <nav id="navlinks"></nav>
 </header>
 <main id="main"></main>
-<footer>Naqaa | نقاء · Tatweer Hackathon Edition 2 · Al Dhafra · Yasmin Budaham</footer>
+<footer id="foot">Naqaa · Tatweer Hackathon Edition 2 · Al Dhafra · Yasmin 🍃 Budaham</footer>
 <nav class="bnav" id="bnav"></nav>
 <div class="toasts" id="toasts"></div>
 <div id="layer"></div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>window.LF = window.L;</script>
 <script src="vendor/qrcode.js"></script>
 <script src="data.js"></script>
+<script src="map.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
