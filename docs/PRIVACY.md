@@ -1,0 +1,65 @@
+# Naqaa privacy | خصوصية نقاء
+
+Last updated: 12 Dec 2026. Naqaa is a prototype for Tatweer Hackathon Edition 2.
+
+## In short
+- You can report **without an account, name or mobile**.
+- Today everything is saved **only in the browser of the device you use**. Nothing is sent to a server yet.
+- You can **delete your account and details** any time (My account, then Delete my account and data).
+
+## What Naqaa collects and why
+| What | When | Why | Who can see it |
+|---|---|---|---|
+| Place (from the QR sign), type of problem, note | Every report | So the right team can find and clear it | Admins, the team handling it, partner organisations (view only). Visitors see only clean or being cleaned for each place |
+| Photo before (and after, from the team) | Every report | To check the report and prove it was cleared | Admins, the team handling it, partners, and anyone with the reference number |
+| Mobile | Only if you type it | So the team can call you about this report | Admins and the team handling this report only. Never partners or the public |
+| Name, username, password | Only if you open an account | For My account (all your reports in one place) and for staff work | Admins. Passwords are scrambled (SHA-256) and never kept as plain text |
+| Organisation and position | Staff and partner accounts only | So admins can approve the right people | Admins |
+
+Naqaa does not collect your location from your phone, does not use cookies for ads, and does not sell or share data.
+
+## Photos
+Please do not take photos of people's faces or car plates. Photos are made smaller on the phone before they are saved.
+
+## How long it is kept
+- Prototype: until you delete it, or the browser data is cleared.
+- With the shared database (planned): mobiles are removed from reports 90 days after they are cleared; reports and photos without personal details are kept to show which places need help.
+
+## Delete your data
+- **Visitor account:** My account, then **Delete my account and data**. Your account is deleted, and your reports stay for the clean-up teams without your name or mobile.
+- **Report without an account, or staff and partner accounts:** email Yasmin Budaham, the team lead (the address will be added here before any real data is collected) with your reference number or username. Please don't put personal details in a public GitHub issue.
+
+## When the shared database is switched on
+Naqaa will use Supabase, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
+
+## Contact
+- Questions about the project: open an issue on this GitHub repository.
+- Private questions and deletion requests: email Yasmin Budaham, the team lead (the address will be added here before any real data is collected)
+
+This page is a plain-language summary for a prototype, not legal advice.
+
+---
+
+<div dir="rtl">
+
+## بالعربي
+آخر تحديث: 12 ديسمبر 2026. نقاء نموذج أولي لهاكاثون تطوير، النسخة الثانية.
+
+- يمكنك التبليغ **بدون حساب أو اسم أو رقم جوال**.
+- حالياً تُحفظ البيانات **في متصفح جهازك فقط** ولا تُرسل لأي خادم.
+- يمكنك **حذف حسابك وبياناتك** في أي وقت (حسابي ثم حذف حسابي وبياناتي).
+
+**ما نجمعه ولماذا:**
+- **المكان ونوع المشكلة والملاحظة والصورة:** حتى يجد الفريق المكان وينظفه. يراها المشرفون والفريق المسؤول والجهات الشريكة (عرض فقط). الزائر يرى فقط نظيف أو قيد التنظيف.
+- **رقم الجوال (اختياري):** ليتصل بك الفريق بخصوص بلاغك فقط. يراه المشرفون والفريق المسؤول فقط.
+- **الاسم واسم المستخدم وكلمة المرور:** عند فتح حساب فقط. كلمات المرور مشفرة.
+
+لا نأخذ موقعك من الجوال، ولا نبيع البيانات أو نشاركها. نرجو عدم تصوير الوجوه أو لوحات السيارات.
+
+**مدة الحفظ:** في النموذج الحالي حتى تحذفها أو تُمسح بيانات المتصفح. مع قاعدة البيانات المشتركة تُحذف أرقام الجوالات بعد 90 يوماً من معالجة البلاغ.
+
+**حذف بياناتك:** صاحب الحساب من صفحة حسابي. ولغير ذلك راسل ياسمين بودهام، قائدة الفريق (سيُضاف البريد هنا قبل جمع أي بيانات حقيقية) مع رقم البلاغ، وليس في GitHub العام.
+
+هذه الصفحة ملخص مبسط لنموذج أولي وليست استشارة قانونية.
+
+</div>

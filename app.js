@@ -157,7 +157,7 @@ function render() {
   const v = VIEWS[r.page] || VIEWS.home;
   MAPS = [];
   $("main").innerHTML = v(r);
-  $("foot").textContent = t("Naqaa · Tatweer Hackathon Edition 2 · Al Dhafra · Yasmin 🍃 Budaham", "نقاء · هاكاثون تطوير، النسخة الثانية · الظفرة · ياسمين 🍃 بودهام");
+  $("foot").innerHTML = t("Naqaa · Tatweer Hackathon Edition 2 · Al Dhafra · Yasmin 🍃 Budaham", "نقاء · هاكاثون تطوير، النسخة الثانية · الظفرة · ياسمين 🍃 بودهام") + ` · <a href="https://github.com/yasminbudaham/naqaa-showcase/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">${t("Privacy", "الخصوصية")}</a>`;
   document.body.dataset.page = r.page;
   window.scrollTo({ top: 0 });
   initMaps();
@@ -204,6 +204,7 @@ const VIEWS = {
       <textarea id="note" rows="3" placeholder="${t("e.g. near the parking, still burning", "مثال: قرب المواقف، ما زالت مشتعلة")}">${esc(F.note)}</textarea>
       <label>${t("Mobile, if the team may call you (optional)", "رقم الجوال إذا أردت تواصل الفريق (اختياري)")}</label>
       <input id="phone" inputmode="tel" value="${esc(F.phone || (isVisitor() ? me().mobile || "" : ""))}" placeholder="05x xxx xxxx">
+      <p class="note" style="margin-top:4px">🔒 ${t("Your mobile is seen only by the admins and the team handling this report, and only to update you about it.", "رقمك يراه المشرفون والفريق المسؤول عن هذا البلاغ فقط، ولتحديثك بخصوصه فقط.")}</p>
       ${isVisitor() ? `<p class="note">🙋 ${t(`Signed in as ${esc(me().name)}. This report will be saved to your account.`, `مسجّل باسم ${esc(me().name)}. سيُحفظ هذا البلاغ في حسابك.`)}</p>` : ""}
       <button class="btn big green" style="margin-top:14px" onclick="sendReport()">${t("Send report", "إرسال البلاغ")}</button>
       <p class="note" style="text-align:center;margin-bottom:0">${t("No app and no account needed. You will get a reference number to follow your report.", "بدون تطبيق ولا يلزم حساب. ستحصل على رقم لمتابعة بلاغك.")}</p></div></div>`;
@@ -300,7 +301,7 @@ const ROLES = {
 VIEWS.login = function () {
   const reg = !!S.showRegister, k = S.loginKind || "visitor", R = ROLES[k];
   const sel = `<label>${t("I am a", "أنا")}</label><select id="rKind" onchange="S.loginKind=this.value;render()">${Object.entries(ROLES).map(([v, x]) => `<option value="${v}" ${v === k ? "selected" : ""}>${x.ic} ${t(x.en, x.ar)}</option>`).join("")}</select>`;
-  const extra = !reg ? "" : k === "visitor" ? `<label>${t("Mobile (optional)", "الجوال (اختياري)")}</label><input id="rMobile" inputmode="tel" placeholder="05x xxx xxxx">`
+  const extra = !reg ? "" : k === "visitor" ? `<label>${t("Mobile (optional)", "الجوال (اختياري)")}</label><input id="rMobile" inputmode="tel" placeholder="05x xxx xxxx"><p class="note" style="margin:4px 0 0">🔒 ${t("Used only to fill in your reports. You can delete your account and data any time.", "يُستخدم فقط لتعبئة بلاغاتك. يمكنك حذف حسابك وبياناتك في أي وقت.")}</p>`
     : k === "team" ? `<label>${t("Your team", "فريقك")}</label><select id="rTeam">${Object.entries(NAQAA.teams).map(([v, x]) => `<option value="${v}">${esc(L(x))}</option>`).join("")}</select>`
     : `<label>${k === "admin" ? t("Organisation and position", "الجهة والمنصب") : t("Organisation name", "اسم الجهة")}</label><input id="rOrg" placeholder="${k === "admin" ? t("e.g. Naqaa team, coordinator", "مثال: فريق نقاء، منسقة") : t("e.g. Al Dhafra Region Municipality", "مثال: بلدية منطقة الظفرة")}">`;
   return `<div class="auth"><div class="authside"><img src="assets/logo-full.png" alt=""><div class="bigic">${R.ic}</div><h2>${t(R.en, R.ar)}</h2><p>${esc(t(...R.d))}</p></div>
@@ -370,9 +371,17 @@ VIEWS.me = function () {
     <div class="kpis" style="margin-top:12px"><div class="kpi"><b>${mine.length}</b>${t("reports sent", "بلاغات مرسلة")}</div><div class="kpi"><b>${cleared}</b>${t("cleared thanks to you", "تمت معالجتها بفضلك")}</div><div class="kpi"><b>${places}</b>${t("places helped", "أماكن ساعدت فيها")}</div></div>
     <label>${t("Mobile (optional, filled in on your reports)", "الجوال (اختياري، يُعبأ في بلاغاتك)")}</label>
     <div style="display:flex;gap:8px"><input id="meMobile" inputmode="tel" value="${esc(u.mobile || "")}" placeholder="05x xxx xxxx"><button class="btn" onclick="saveMobile()">${t("Save", "حفظ")}</button></div>
-    <p class="note">${t("Today your account is saved in this browser. When the shared database is switched on, it will work on any phone you sign in from.", "حالياً يُحفظ حسابك في هذا المتصفح. عند تشغيل قاعدة البيانات المشتركة سيعمل على أي جوال تدخل منه.")}</p></div>
+    <p class="note">${t("Today your account is saved in this browser. When the shared database is switched on, it will work on any phone you sign in from.", "حالياً يُحفظ حسابك في هذا المتصفح. عند تشغيل قاعدة البيانات المشتركة سيعمل على أي جوال تدخل منه.")}</p>
+    <div class="row" style="margin-top:6px"><a class="btn ghost sm" href="https://github.com/yasminbudaham/naqaa-showcase/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">🔒 ${t("Privacy", "الخصوصية")}</a><button class="btn ghost sm" style="color:#b23b2e" onclick="deleteMyData()">🗑️ ${t("Delete my account and data", "حذف حسابي وبياناتي")}</button></div></div>
   <div class="card"><h2>🧾 ${t("My reports", "بلاغاتي")}</h2>${mine.length ? mine.map(r => `<a style="display:block;text-decoration:none;color:inherit" href="#/track/${r.code}">${item(r)}</a>`).join("") : `<p>${t("No reports yet. Scan a Naqaa sign or press New report.", "لا توجد بلاغات بعد. امسح لوحة نقاء أو اضغط بلاغ جديد.")}</p>`}</div>`;
 };
+function deleteMyData() {
+  const u = me(); if (!u) return;
+  if (!confirm(t("Delete your account and your details? Your reports stay for the clean-up teams, but without your name or mobile. This cannot be undone.", "حذف حسابك وبياناتك؟ تبقى بلاغاتك لفرق التنظيف لكن بدون اسمك أو رقمك. لا يمكن التراجع."))) return;
+  DB.reports.forEach(r => { if (r.reporter === u.username) { r.reporter = null; r.phone = ""; } });
+  DB.users = DB.users.filter(x => x.username !== u.username); save();
+  logout(); toast("🗑️", t("Your account and details were deleted.", "تم حذف حسابك وبياناتك."));
+}
 function saveMobile() { const u = me(); u.mobile = $("meMobile").value.trim().slice(0, 20); save(); toast("✔", t("Saved.", "تم الحفظ.")); }
 /* ---------- admin: staff and visitor accounts ---------- */
 function setRoles(un, v) { const u = DB.users.find(x => x.username === un); if (un === S.session.username && !v.includes("admin")) return toast("⚠️", t("You can't remove your own admin role.", "لا يمكنك إزالة دور المشرف عن نفسك.")) || render(); u.roles = v ? v.split("+") : []; save(); render(); }

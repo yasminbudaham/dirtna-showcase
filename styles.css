@@ -194,3 +194,4 @@ h1,h2,h3,.ref,.step b,.kpi b,.welcome h2,.authside h2,.ldtxt{font-family:"NQ Ar 
 .map svg .plabel{font-size:16px}
 @media (max-width:860px){.homeg{grid-template-columns:1fr}}
 @media (max-width:760px){.authside{flex-direction:row;gap:10px;text-align:start;padding:10px 14px;justify-content:flex-start}.authside img{width:46px;border-radius:10px;padding:3px}.authside .bigic{font-size:32px;margin:0}.authside h2{font-size:20px;margin:0}.authside p{display:none}}
+#foot a{color:inherit;text-decoration:underline}

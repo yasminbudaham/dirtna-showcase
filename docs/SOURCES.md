@@ -9,7 +9,7 @@ Every outside fact used in Naqaa's proposal, README and pitch, with its link. Ch
 | [Gulf News: AI assistant for 800 government services in Abu Dhabi](https://gulfnews.com/uae/ai-assistant-launched-for-800-government-services-in-abu-dhabi-1.104414076) | TAMM detects the problem and location from a photo; a new photo is sent to the user after action |
 | [Gulf News: how to report community concerns in Abu Dhabi](https://gulfnews.com/living-in-uae/ask-us/heres-how-you-can-report-community-concerns-in-abu-dhabi-online-within-minutes-1.1670423873997) | "Take a photo and report" steps in the TAMM app |
 | [DMT: WhatsApp reporting service](https://www.dmt.gov.ae/en/adm/Media-Centre/News/09Aug2021) | Report environmental pollution with photos and location and track it; covers Al Dhafra |
-| [Yalla Abu Dhabi: EAD Environmental Eyes and SAHIM](https://yallaabudhabi.ae/?p=177970) | SAHIM is for trained volunteers |
+| [Yalla Abu Dhabi: EAD Environmental Eyes and SAHIM](https://yallaabudhabi.ae/?p=177970) | SAHIM (Sahim) is EAD's reporting app for its trained Environmental Eyes volunteers |
 | [DMT: Abu Dhabi Government Contact Centre 800555](https://dmt.gov.ae/en/adm/Media-Centre/News/30Jul2026) | Phone and TAMM channels for cleanliness issues |
 | [Abu Dhabi Media Office: Al Dhafra Region Municipality AI road sweeper](https://www.mediaoffice.abudhabi/en/transport/al-dhafra-region-municipality-utilises-ai-to-support-public-cleanliness-operations/) | The municipality already uses technology for cleanliness |
 
