@@ -42,7 +42,7 @@ At Check-in 2 the users were visitors, field teams and admins. **Registered visi
 ## How it works
 ![Naqaa flow](docs/naqaa-flow.png)
 
-The map uses the real Al Dhafra coastline. Visitors only see whether a place is **clean** or **being cleaned**; staff see the full details. Street and satellite views open when online.
+The map uses the real Al Dhafra coastline. Visitors only see whether a place is **clean** or **being cleaned**; staff see the full details. Street and satellite views open when online, and any place opens in Google Maps with directions. Tap the colours or Beach / Desert camp to filter the map.
 
 | Home and map | Sign in: I am a ... |
 |---|---|

@@ -1,3 +1,17 @@
+# Version 4 (12 Dec, afternoon) | النسخة 4
+
+| Area | Change |
+|---|---|
+| Tab | Tab title now also has the Arabic slogan: Naqaa - Khalleeha Nadheefa \| نقاء - خلّها نظيفة. Tab icon has a transparent background |
+| Menu | New line icons. The menu and the logo **stay in the same place in English and Arabic**; only the words change. Logo on the left, language button on the right |
+| Phone home | The first screen fits the phone. The bottom menu appears once you start scrolling |
+| Loader | Bigger logo, no rings and no repeated name, and a new wave that draws itself |
+| How it works | New icons, and each step opens something: Scan (example sign with a real QR), Snap (report page), Team acts (who handles what), Follow (track page) |
+| Numbers | Icons, numbers that count up, and each opens a list (latest, cleared or being handled reports, without names) or the places list |
+| Account invitation | Clearer: "Keep all your reports in one place", with Join free and Sign in |
+| Map | Removed the blue and yellow block (it came from the map library). New clean street style, a **Google Maps** button, and **Open in Google Maps** and **Directions** for each place. Tap the colours, Beach or Desert camp to filter |
+| Sign in | No repeated logo or icons: one icon for the account type |
+
 # What changed on 12 Dec | ما الذي تغيّر في 12 ديسمبر
 
 Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub only. Each picture shows **before** (Check-in 2) and **after**.

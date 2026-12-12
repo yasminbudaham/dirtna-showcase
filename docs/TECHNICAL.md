@@ -2,8 +2,8 @@
 
 ## Built with
 - Plain HTML, CSS and JavaScript. No build step, no server needed.
-- `index.html` app shell, loader and footer · `app.js` all pages, sign in and accounts · `data.js` places (with map coordinates), report types, teams and demo accounts (edit it to add places) · `map.js` the maps · `styles.css` design
-- `vendor/leaflet/` street and satellite maps (Leaflet 1.9.4, BSD-2 licence). Tiles: OpenStreetMap and Esri World Imagery, only when online
+- `index.html` app shell, loader and footer · `app.js` all pages, sign in and accounts · `data.js` places (with map coordinates), report types, teams and demo accounts (edit it to add places) · `map.js` the maps · `icons.js` the line icons used in the menu and buttons · `styles.css` design
+- `vendor/leaflet/` street and satellite maps (Leaflet 1.9.4, BSD-2 licence). Tiles: OpenStreetMap in the CARTO Voyager style (street) and Esri World Imagery (satellite), only when online. Each place can also open in Google Maps, with directions
 - The drawn map uses the real coastline from Natural Earth (public domain), so it works offline too
 - `vendor/qrcode.js` QR codes (MIT licence, Kazuhiko Arase)
 - `fonts/` Arabic fonts El Messiri (titles) and Tajawal (text), SIL Open Font Licence. They apply only to Arabic letters; English stays in Times New Roman
