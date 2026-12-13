@@ -1,8 +1,8 @@
 # Sources | المصادر
 
-Every outside fact used in Naqaa's proposal, README and pitch, with its link. Checked 11 December 2026.
+Every outside fact used in Dirtna's proposal, README and pitch, with its link. Checked 11 December 2026.
 
-## Existing government reporting services (how Naqaa fits)
+## Existing government reporting services (how Dirtna fits)
 | Source | What it supports |
 |---|---|
 | [Emirates 24/7: Abu Dhabi Snap and Report 2026 (TAMM)](https://www.emirates247.com/uae-guide/abu-dhabi-snap-and-report-2026-how-to-report-potholes-broken-streetlights-and-parking-issues-via-tamm/6313) | TAMM's AI reads a photo, identifies the issue and routes it to the right authority; sign-in with UAE PASS |
@@ -29,3 +29,5 @@ These shaped the first idea before it was narrowed to QR signs.
 
 ## Software
 - QR codes: `vendor/qrcode.js` by Kazuhiko Arase (MIT licence)
+- QR scanner inside the app: `vendor/jsQR.js` (jsQR 1.4.0 by Cosmo Wolfe, Apache-2.0, licence in `vendor/jsQR-LICENSE.txt`). Used only on phones and tablets when the browser has no built-in QR detector
+- Street map tiles: Esri World Street Map (© Esri, HERE, Garmin, © OpenStreetMap contributors)

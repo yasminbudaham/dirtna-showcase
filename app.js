@@ -1,4 +1,4 @@
-/* Naqaa | نقاء - Khalleeha Nadheefa
+/* Dirtna | ديرتنا - Khalleeha Nadheefa
    One-page web app. Works by double-clicking index.html, on GitHub Pages, and on phones.
    Pages: Home (visitors), Report (from the QR sign), Track, Team, Admin, QR signs.
    Data is saved in the browser (localStorage) of the device being used. */
@@ -11,6 +11,24 @@ const store = {
 const S = { lang: store.get("nq_lang", "en"), session: store.get("nq_session", null), adminTab: "action" };
 /* session = { username, role } where role is "visitor", "team" or "admin" */
 let DB = store.get("nq_db", null);
+/* which device: phone, tablet (iPad included) or desktop. Used to fit screens and to offer the camera only where it makes sense */
+const DEV = (() => { const touch = (window.matchMedia && matchMedia("(pointer:coarse)").matches) || navigator.maxTouchPoints > 1; const w = Math.min(screen.width, screen.height); return touch ? (w < 600 ? "phone" : "tablet") : "desktop"; })();
+document.documentElement.classList.add("dev-" + DEV);
+/* videos are big, so they are kept in this browser's IndexedDB (photos stay in the normal saved data) */
+const IDB = {
+  db: null,
+  open() { return this.db || (this.db = new Promise((res, rej) => { const q = indexedDB.open("naqaa-media", 1); q.onupgradeneeded = () => q.result.createObjectStore("m"); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); })); },
+  async put(k, v) { const d = await this.open(); return new Promise((res, rej) => { const tx = d.transaction("m", "readwrite"); tx.objectStore("m").put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+  async get(k) { try { const d = await this.open(); return await new Promise(res => { const q = d.transaction("m").objectStore("m").get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); } catch (e) { return null; } },
+  async del(k) { try { const d = await this.open(); d.transaction("m", "readwrite").objectStore("m").delete(k); } catch (e) {} }
+};
+/* tapping the logo plays the opening screen again, then shows the home page */
+function replayLoader() {
+  if (window.__ld) { const d = document.createElement("div"); d.innerHTML = window.__ld; const l = d.firstElementChild; l.classList.remove("out"); document.body.appendChild(l);
+    setTimeout(() => { l.classList.add("out"); setTimeout(() => l.remove(), 600); }, 1500); }
+  if (location.hash && location.hash !== "#/") location.hash = "#/"; else render();
+  return false;
+}
 /* small SHA-256 so passwords are never saved as plain text */
 function sha256(s) {
   const K = [], H = []; let n = 2, c = 0;
@@ -34,7 +52,7 @@ function sha256(s) {
 }
 const hashPw = (u, p) => sha256("naqaa:" + u.toLowerCase() + ":" + p);
 function seedUsers() {
-  DB.users = NAQAA.demoAccounts.map(makeDemoUser);
+  DB.users = DIRTNA.demoAccounts.map(makeDemoUser);
 }
 function makeDemoUser(a) {
   const kind = a.kind || "staff";
@@ -44,29 +62,33 @@ function makeDemoUser(a) {
 /* older saved data: mark existing accounts as active staff and add the demo visitor */
 function upgradeUsers() {
   let changed = false;
+  /* old demo accounts that are no longer used (the judge account and the old demo visitor) */
+  const gone = ["judge", "visitor"], n0 = DB.users.length; DB.users = DB.users.filter(u => !(u.demo && gone.includes(u.username))); if (DB.users.length !== n0) changed = true;
   DB.users.forEach(u => { if (!u.kind) { u.kind = "staff"; changed = true; } if (!u.status) { u.status = "active"; changed = true; } if (!u.roles) { u.roles = []; changed = true; } });
-  NAQAA.demoAccounts.filter(d => !DB.users.some(u => u.username === d.username)).forEach(d => { DB.users.push(makeDemoUser(d)); changed = true; });
+  DIRTNA.demoAccounts.filter(d => !DB.users.some(u => u.username === d.username)).forEach(d => { DB.users.push(makeDemoUser(d)); changed = true; });
   if (changed) save();
 }
 function seed() {
   DB = { seq: 1000, reports: [] }; seedUsers();
-  NAQAA.demoReports.forEach(d => {
+  DIRTNA.demoReports.forEach(d => {
     const at = new Date(Date.now() - d.hoursAgo * 3600e3).toISOString();
     const r = newReport({ place: d.place, type: d.type, note: d.note }, at);
     const order = ["received", "checked", "onway", "cleared"];
     for (let i = 1; i <= order.indexOf(d.status); i++) {
       const t = new Date(new Date(at).getTime() + i * 40 * 60000).toISOString();
-      r.history.push({ status: order[i], at: t, by: i === 1 ? "Admin" : L(NAQAA.teams[r.team], "en"), note: order[i] === "cleared" ? d.afterNote || "" : "" });
+      r.history.push({ status: order[i], at: t, by: i === 1 ? "Admin" : L(DIRTNA.teams[r.team], "en"), note: order[i] === "cleared" ? d.afterNote || "" : "" });
       r.status = order[i];
     }
   });
+  DB.reports.forEach(r => { r.demo = true; });
   save();
 }
-function save() { store.set("nq_db", DB); }
+function save() { try { store.set("nq_db", DB); } catch (e) { toast("⚠️", t("Storage is full. Use fewer photos.", "المساحة ممتلئة. استخدم صوراً أقل.")); } }
 function newReport(b, at) {
-  const r = { code: "NQ-" + (++DB.seq), place: b.place, type: b.type, note: (b.note || "").slice(0, 500), photo: b.photo || null,
+  const photos = (b.photos || (b.photo ? [b.photo] : [])).slice(0, 4);
+  const r = { code: "DR-" + (++DB.seq), place: b.place, type: b.type, note: (b.note || "").slice(0, 500), photo: photos[0] || null, photos, videos: 0,
     phone: (b.phone || "").slice(0, 20), createdAt: at || new Date().toISOString(), status: "received",
-    team: NAQAA.types[b.type].team, urgent: b.type === "fire" || b.type === "animal", afterPhoto: null,
+    team: DIRTNA.types[b.type].team, urgent: b.type === "fire" || b.type === "animal", afterPhoto: null,
     reporter: b.reporter || null,
     history: [{ status: "received", at: at || new Date().toISOString(), by: b.reporter ? "Registered visitor" : "Visitor", note: "" }] };
   DB.reports.push(r); save(); return r;
@@ -77,11 +99,11 @@ const $ = id => document.getElementById(id);
 const t = (en, ar) => S.lang === "ar" ? ar : en;
 const L = (o, lang) => o ? ((lang || S.lang) === "ar" ? o.ar : o.en) : "";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const place = id => NAQAA.places.find(p => p.id === id);
-const type = id => NAQAA.types[id] || NAQAA.types.other;
-const stIdx = s => NAQAA.status.findIndex(x => x.id === s);
+const place = id => DIRTNA.places.find(p => p.id === id);
+const type = id => DIRTNA.types[id] || DIRTNA.types.other;
+const stIdx = s => DIRTNA.status.findIndex(x => x.id === s);
 const stColor = s => ({ received: "#2b6cb0", checked: "#0F5E5A", onway: "#d68910", cleared: "#2e8b57", rejected: "#888" }[s]);
-const stName = s => s === "rejected" ? t("Not valid", "بلاغ غير صحيح") : L(NAQAA.status.find(x => x.id === s));
+const stName = s => s === "rejected" ? t("Not valid", "بلاغ غير صحيح") : L(DIRTNA.status.find(x => x.id === s));
 const badge = s => `<span class="badge" style="background:${stColor(s)}">${esc(stName(s))}</span>`;
 function when(iso) {
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
@@ -95,7 +117,7 @@ function toast(title, body) {
   $("toasts").prepend(d); setTimeout(() => d.remove(), 5000);
 }
 function modal(html) { $("layer").innerHTML = `<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`; }
-function closeModal() { $("layer").innerHTML = ""; }
+function closeModal() { stopScan(); $("layer").innerHTML = ""; }
 function compress(file, max = 1000) {
   return new Promise((res, rej) => { const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
@@ -107,7 +129,7 @@ function setLang(l) { S.lang = l; store.set("nq_lang", l); document.documentElem
 function siteBase() {
   const saved = store.get("nq_base", "");
   if (saved) return saved;
-  if (location.protocol === "file:") return "https://yasminbudaham.github.io/naqaa-showcase/";
+  if (location.protocol === "file:") return "https://yasminbudaham.github.io/dirtna-showcase/";
   return location.origin + location.pathname;
 }
 const trackLink = code => siteBase().replace(/#.*$/, "") + "#/track/" + code;
@@ -115,12 +137,12 @@ function copyRef(code) { const done = () => toast("📋", t(`${code} copied`, `�
 function refImage(code) {
   const rep = find(code), c = document.createElement("canvas"); c.width = 900; c.height = 500; const x = c.getContext("2d");
   const g = x.createLinearGradient(0, 0, 900, 500); g.addColorStop(0, "#0F5E5A"); g.addColorStop(1, "#2E8B57"); x.fillStyle = g; x.fillRect(0, 0, 900, 500);
-  x.fillStyle = "#fff"; x.textAlign = "center"; x.font = "bold 44px 'Times New Roman'"; x.fillText("Naqaa | نقاء", 450, 80);
+  x.fillStyle = "#fff"; x.textAlign = "center"; x.font = "bold 44px 'Times New Roman'"; x.fillText("Dirtna | ديرتنا", 450, 80);
   x.font = "26px 'Times New Roman'"; x.fillText(t("My report reference", "رقم بلاغي"), 450, 150);
   x.font = "bold 110px 'Times New Roman'"; x.fillText(code, 450, 270);
   x.font = "28px 'Times New Roman'"; x.fillText(`${type(rep.type).icon} ${L(type(rep.type))} · ${L(place(rep.place))}`, 450, 340);
   x.font = "22px 'Times New Roman'"; x.fillText(new Date(rep.createdAt).toLocaleString(), 450, 385); x.fillText(trackLink(code), 450, 440);
-  const a = document.createElement("a"); a.download = `naqaa-${code}.png`; a.href = c.toDataURL("image/png"); a.click();
+  const a = document.createElement("a"); a.download = `dirtna-${code}.png`; a.href = c.toDataURL("image/png"); a.click();
 }
 const reportLink = id => siteBase().replace(/#.*$/, "") + "#/report?p=" + id;
 function placeStatus(id) {
@@ -158,13 +180,14 @@ function render() {
   const v = VIEWS[r.page] || VIEWS.home;
   MAPS = [];
   $("main").innerHTML = v(r);
-  $("foot").innerHTML = t("Naqaa · Tatweer Hackathon Edition 2 · Al Dhafra · Yasmin 🍃 Budaham", "نقاء · هاكاثون تطوير، النسخة الثانية · الظفرة · ياسمين 🍃 بودهام") + ` · <a href="https://github.com/yasminbudaham/naqaa-showcase/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">${t("Privacy", "الخصوصية")}</a>`;
+  $("foot").innerHTML = `<div class="fline"><b>Dirtna | ديرتنا</b><span aria-hidden="true">·</span><a href="#/privacy">${t("Privacy", "الخصوصية")}</a><span aria-hidden="true">·</span><a href="https://github.com/yasminbudaham/dirtna-showcase" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="fline small">${t("Tatweer Hackathon Edition 2 · Al Dhafra · Made by Yasmin Budaham", "هاكاثون تطوير، النسخة الثانية · الظفرة · إعداد ياسمين بودهام")}</div>`;
   document.body.dataset.page = r.page;
   window.scrollTo({ top: 0 }); document.body.classList.remove("scrolled");
-  initMaps(); countUp();
+  initMaps(); countUp(); hydrateVideos();
   if (S.after) { const f = S.after; S.after = null; f(); }
 }
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => { if (S.skip) { S.skip = false; return; } render(); });
 window.addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 40), { passive: true });
 function setTopH() { const h = document.querySelector(".top"); if (h) document.documentElement.style.setProperty("--toph", h.offsetHeight + "px"); }
 window.addEventListener("resize", setTopH); window.addEventListener("load", setTopH);
@@ -174,36 +197,56 @@ function countUp() {
     const step = now => { const k = Math.min(1, (now - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step); });
 }
+const exTag = r => r.demo ? ` <span class="extag" title="${t("Made-up example report for the prototype", "بلاغ تجريبي من إعداد الفريق للنموذج")}">${t("Example", "مثال")}</span>` : (place(r.place) || {}).test ? ` <span class="extag test">${t("Test", "تجربة")}</span>` : "";
 const tIcon = k => ({ rubbish: "trash", fire: "fire", animal: "paw", other: "dots" }[k] || "dots");
 const kindIcon = p => p.kind === "beach" ? "beach" : "tent";
 window.addEventListener("storage", e => { if (e.key === "nq_db") { DB = store.get("nq_db", DB); render(); } }); // other tabs on this device
 
 /* ---------- report form state ---------- */
-const F = { place: "", type: "", note: "", photo: null, phone: "" };
+const F = { place: "", type: "", note: "", photos: [], videos: [], phone: "" };
 
 /* ---------- views ---------- */
 const VIEWS = {
   home() {
     const R = DB.reports, open = R.filter(r => !["cleared", "rejected"].includes(r.status)).length;
     const cleared = R.filter(r => r.status === "cleared").length;
+    const vis = isVisitor(), staff = S.session && !vis;
     const step = (n, i, en, ar, den, dar, go) => `<button class="step" onclick="${go}"><span class="sn">${n}</span><span class="sic">${ic(i)}</span><b>${t(en, ar)}</b><span class="sd">${t(den, dar)}</span><span class="sgo">${ic("arrow")}</span></button>`;
     const kpi = (n, i, en, ar, go, cls) => `<button class="kpi click ${cls || ""}" onclick="${go}"><span class="kic">${ic(i)}</span><b data-count="${n}">${n}</b><span>${t(en, ar)}</span><small>${t("View", "عرض")} ${ic("arrow")}</small></button>`;
+    const tip = (i, en, ar, den, dar, cls) => `<div class="tip ${cls || ""}"><span class="tic2">${ic(i)}</span><div><b>${t(en, ar)}</b><p>${t(den, dar)}</p></div></div>`;
+    let middle;
+    if (staff) middle = `<div class="kpis home">${kpi(R.length, "receipt", "reports sent", "بلاغات مرسلة", "latest('all')")}${kpi(cleared, "check", "cleared", "تمت معالجتها", "latest('cleared')", "ok")}${kpi(open, "team", "being handled", "قيد المعالجة", "latest('open')", "warn")}${kpi(DIRTNA.places.length, "qr", "places with QR signs", "أماكن فيها لوحات", "document.getElementById('placelist').scrollIntoView({behavior:'smooth'})")}</div>`;
+    else if (vis) {
+      const u = me(), mine = R.filter(r => r.reporter === u.username), done = mine.filter(r => r.status === "cleared").length, last = mine[mine.length - 1];
+      const lvl = done >= 10 ? [t("Al Dhafra guardian", "حارس الظفرة"), 10] : done >= 3 ? [t("Beach hero", "بطل الشاطئ"), 10] : done >= 1 ? [t("Clean-up friend", "صديق النظافة"), 3] : [t("New helper", "مساعد جديد"), 1];
+      middle = `<div class="impact card"><div class="imphead"><span class="jic">${ic("leaf")}</span><div><b>${t(`Your impact, ${esc(u.name.split(" ")[0])}`, `أثرك يا ${esc(u.name.split(" ")[0])}`)}</b><span class="note">${lvl[0]}</span></div></div>
+        <div class="impnums"><div><b data-count="${mine.length}">${mine.length}</b><span>${t("reports sent", "بلاغات أرسلتها")}</span></div><div><b data-count="${done}">${done}</b><span>${t("places cleared", "أماكن نُظّفت")}</span></div><div><b data-count="${mine.length - done}">${mine.length - done}</b><span>${t("in progress", "قيد المعالجة")}</span></div></div>
+        <div class="impbar"><i style="width:${Math.min(100, done / lvl[1] * 100)}%"></i></div>
+        <p class="note" style="margin:6px 0 0">${done >= 10 ? t("Top level reached. Thank you!", "وصلت لأعلى مستوى. شكراً لك!") : t(`${lvl[1] - done} more cleared reports to the next level.`, `باقي ${lvl[1] - done} بلاغات تتم معالجتها للمستوى التالي.`)}</p>
+        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${last ? `<a class="btn sm" href="#/track/${last.code}">${ic("search")} ${t(`Your last report: ${stName(last.status)}`, `آخر بلاغ: ${stName(last.status)}`)}</a>` : ""}<a class="btn sm ghost" href="#/me">${ic("user")} ${t("My account", "حسابي")}</a></div></div>`;
+    } else middle = `<h2 class="sect">${t("Good to know before you go", "قبل ما تطلع، اعرف هذي")}</h2><div class="tips">
+      ${tip("leaf", "Leave no trace", "لا تترك أثراً", "Take your rubbish home or use the bins. Wind carries bags into the sea and the dunes.", "خذ نفاياتك معك أو استخدم الحاويات. الرياح تنقل الأكياس للبحر والكثبان.")}
+      ${tip("fire", "Put fires out properly", "أطفئ النار جيداً", "Cover fire pits with sand before you leave. If a fire is spreading, call Civil Defence on 997.", "غطِّ موقد النار بالرمل قبل أن تغادر. إذا كانت النار تنتشر، اتصل بالدفاع المدني ٩٩٧.", "warm")}
+      ${tip("paw", "Injured animal?", "حيوان مصاب؟", "Don't touch it or move it. Keep your distance, take a photo and report it: it goes to wildlife rescue as urgent.", "لا تلمسه ولا تحركه. ابتعد عنه، صوّره وبلّغ: يصل لفريق إنقاذ الحياة البرية كبلاغ عاجل.")}
+      ${tip("phone", "Emergency first", "الطوارئ أولاً", "If someone is in danger, call 999 first. Dirtna is for caring for the place.", "إذا كان أحد في خطر، اتصل بـ ٩٩٩ أولاً. ديرتنا للعناية بالمكان.", "alert")}</div>
+      <div class="joincard"><span class="jic">${ic("user")}</span><div><b>${t("Save all your reports in one place", "احفظ كل بلاغاتك في مكان واحد")}</b><p>${t("Join free to follow every report you send, see the team's after photo, and grow your impact. Optional: you can always report without an account.", "سجّل مجاناً لتتابع كل بلاغ ترسله، وترى صورة الفريق بعد التنظيف، وتشوف أثرك يكبر. اختياري: تقدر تبلّغ دائماً بدون حساب.")}</p></div>
+      <div class="jbtns"><a class="btn green sm" href="#/login" onclick="S.showRegister=true;S.staffReq=false">${t("Join free", "سجّل مجاناً")}</a><a class="btn ghost sm" href="#/login" onclick="S.showRegister=false">${t("Sign in", "الدخول")}</a></div></div>`;
+    const plist = DIRTNA.places.map(p => { const st = placeStatus(p.id); return `<a class="pchip ${st.cls}" href="#/report?p=${p.id}" title="${t("Report here", "بلّغ هنا")}"><span class="pk">${ic(kindIcon(p))}</span><span class="pn"><b>${esc(L(p))}</b>${p.test ? `<em class="testb">${t("Test place", "مكان للتجربة")}</em>` : ""}</span><span class="pst"><i style="background:${ST[st.cls].c}"></i>${esc(t(...ST[st.cls].pub))}</span></a>`; }).join("");
     return `<section class="hero"><div class="herotxt"><h1>${t("See it? Snap it. We'll clear it.", "شفتها؟ صوّرها. وخلّها نظيفة.")}</h1>
-      <p>${t("Rubbish, a fire pit left burning, or an injured animal at a beach or desert camp in Al Dhafra? Scan the Naqaa QR sign there, send a photo in under a minute, and follow it until it is cleared. No app needed, no account needed.", "نفايات، موقد نار مشتعل، أو حيوان مصاب في شاطئ أو مخيم صحراوي في الظفرة؟ امسح لوحة نقاء في المكان، أرسل صورة خلال أقل من دقيقة، وتابع البلاغ حتى تتم المعالجة. بدون تطبيق، ولا يلزم حساب.")}</p>
-      <div class="herobtns"><a class="btn green" href="#/report">${ic("camera")} ${t("Report now", "بلّغ الآن")}</a> <a class="btn ghost" href="#/track">${t("Track my report", "تتبع بلاغي")}</a></div></div>
-      <img src="assets/logo-full.png" alt="Naqaa | نقاء - Khalleeha Nadheefa">
+      <p>${t("Rubbish, a fire pit left burning, or an injured animal at a beach or desert camp in Al Dhafra? Scan the Dirtna QR sign there, send a photo in under a minute, and follow it until it is cleared. No app needed, no account needed.", "نفايات، موقد نار مشتعل، أو حيوان مصاب في شاطئ أو مخيم صحراوي في الظفرة؟ امسح لوحة ديرتنا في المكان، أرسل صورة خلال أقل من دقيقة، وتابع البلاغ حتى تتم المعالجة. بدون تطبيق، ولا يلزم حساب.")}</p>
+      <div class="herobtns"><button class="btn green" onclick="snapNow()">${ic("camera")} ${t("Report now", "بلّغ الآن")}</button> <a class="btn ghost" href="#/track">${t("Track my report", "تتبع بلاغي")}</a></div></div>
+      <img src="assets/logo-loader.webp" alt="Dirtna | ديرتنا - Khalleeha Nadheefa">
       <button class="scrollhint" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})" aria-label="${t("See how it works", "شاهد كيف يعمل")}"><span>${t("How it works", "كيف يعمل")}</span>${ic("down")}</button></section>
     <h2 class="sect" id="how">${t("How it works", "كيف يعمل")}</h2>
     <div class="steps">
       ${step(1, "scan", "Scan", "امسح", "the QR sign at the place", "لوحة QR في المكان", "howScan()")}
-      ${step(2, "camera", "Snap", "صوّر", "a photo and pick what it is", "وحدد نوع البلاغ", "location.hash='#/report'")}
+      ${step(2, "camera", "Snap", "صوّر", "photos or a video, pick what it is", "صور أو فيديو، وحدد نوع البلاغ", "snapNow()")}
       ${step(3, "team", "Team acts", "الفريق يتحرك", "the right team gets it", "يصل للفريق المختص", "howTeam()")}
       ${step(4, "check", "Follow", "تابع", "until it is cleared", "حتى تتم المعالجة", "location.hash='#/track'")}</div>
-    ${S.session ? "" : `<div class="joincard"><span class="jic">${ic("user")}</span><div><b>${t("Keep all your reports in one place", "احفظ كل بلاغاتك في مكان واحد")}</b><p>${t("Join Naqaa for free to see every report you send, its status and the team's after photo, on any visit. It is optional: you can always report without an account.", "سجّل في نقاء مجاناً لترى كل بلاغ ترسله وحالته وصورة الفريق بعد التنظيف في كل زيارة. التسجيل اختياري، ويمكنك دائماً التبليغ بدون حساب.")}</p></div>
-      <div class="jbtns"><a class="btn green sm" href="#/login" onclick="S.loginKind='visitor';S.showRegister=true">${t("Join free", "سجّل مجاناً")}</a><a class="btn ghost sm" href="#/login" onclick="S.loginKind='visitor';S.showRegister=false">${t("Sign in", "الدخول")}</a></div></div>`}
-    <div class="kpis home">${kpi(R.length, "receipt", "reports sent", "بلاغات مرسلة", "latest('all')")}${kpi(cleared, "check", "cleared", "تمت معالجتها", "latest('cleared')", "ok")}${kpi(open, "team", "being handled", "قيد المعالجة", "latest('open')", "warn")}${kpi(NAQAA.places.length, "qr", "places with QR signs", "أماكن فيها لوحات", "document.getElementById('placelist').scrollIntoView({behavior:'smooth'})")}</div>
-    <div class="g2 homeg"><div class="card"><h2>${ic("map")} ${t("Places now", "حالة الأماكن الآن")}</h2>${mapView("public")}</div>
-    <div class="card" id="placelist"><h2>${ic("pin")} ${t("Beaches and camps", "الشواطئ والمخيمات")}</h2><div class="places">${NAQAA.places.map(p => { const s = placeStatus(p.id); return `<a class="place ${s.cls}" href="#/report?p=${p.id}"><span class="pk">${ic(kindIcon(p))}</span><span class="pt"><b>${esc(L(p))}</b><span>${ST[s.cls].shape} ${esc(t(...ST[s.cls].pub))}</span></span><span class="pgo">${ic("camera")}</span></a>`; }).join("")}</div></div></div>`;
+    ${middle}
+    <div class="g2 homeg"><div class="card"><h2>${ic("map")} ${t("Places now", "حالة الأماكن الآن")}</h2>${mapView(staff ? "staff" : "public")}
+      <p class="note exnote">${ic("dots")} ${t("Statuses come from example reports while Dirtna is a prototype.", "الحالات مأخوذة من بلاغات تجريبية لأن ديرتنا نموذج أولي.")}</p></div>
+    <div class="card" id="placelist"><h2>${ic("pin")} ${t("Beaches and camps", "الشواطئ والمخيمات")}</h2><p class="note" style="margin-top:0">${t("Tap a place to report there.", "اضغط على المكان للتبليغ فيه.")}</p><div class="pgrid">${plist}</div></div></div>`;
   },
 
   report(r) {
@@ -211,12 +254,17 @@ const VIEWS = {
     const p = place(F.place);
     return `<div class="card rep"><div class="repcol">
       ${p ? `<div class="placebar"><span class="pbic">${ic(kindIcon(p))}</span> <div><span class="note">${t("You are at", "أنت في")}</span><br><b>${esc(L(p))}</b></div><a class="note" style="margin-inline-start:auto" href="#/report" onclick="F.place=''">${t("change", "تغيير")}</a></div>`
-        : `<label style="margin-top:0">${t("Where are you?", "أين أنت؟")}</label><select onchange="F.place=this.value;render()"><option value="">${t("Choose the place", "اختر المكان")}</option>${NAQAA.places.map(x => `<option value="${x.id}">${esc(L(x))}</option>`).join("")}</select>`}
+        : `<label style="margin-top:0">${t("Where are you?", "أين أنت؟")}</label><select onchange="F.place=this.value;render()"><option value="">${t("Choose the place", "اختر المكان")}</option>${DIRTNA.places.map(x => `<option value="${x.id}">${esc(L(x))}</option>`).join("")}</select>`}
       <label>${t("What did you see?", "ماذا رأيت؟")}</label>
-      <div class="types">${Object.entries(NAQAA.types).map(([k, v]) => `<button class="type ${F.type === k ? "on" : ""}" onclick="F.type='${k}';document.querySelectorAll('.type').forEach(b=>b.classList.remove('on'));this.classList.add('on')"><span class="tic" style="color:${v.color}">${ic(tIcon(k))}</span>${esc(L(v))}</button>`).join("")}</div>
-      <label>${t("Take or choose a photo", "التقط أو اختر صورة")}</label>
-      <input type="file" accept="image/*" capture="environment" onchange="pickPhoto(this)">
-      <img id="prev" src="${F.photo || ""}" style="${F.photo ? "" : "display:none;"}max-height:150px;border-radius:12px;margin-top:8px" alt=""></div>
+      <div class="types">${Object.entries(DIRTNA.types).map(([k, v]) => `<button class="type ${F.type === k ? "on" : ""}" onclick="F.type='${k}';document.querySelectorAll('.type').forEach(b=>b.classList.remove('on'));this.classList.add('on')"><span class="tic" style="color:${v.color}">${ic(tIcon(k))}</span>${esc(L(v))}</button>`).join("")}</div>
+      <label>${t("Photos and videos", "الصور والفيديو")}</label>
+      <div class="mbtns">${DEV !== "desktop" ? `<button type="button" class="btn sm" onclick="$('camIn').click()">${ic("camera")} ${t("Take photo", "التقط صورة")}</button><button type="button" class="btn sm ghost" onclick="$('vidIn').click()">${ic("video")} ${t("Record video", "صوّر فيديو")}</button>` : ""}
+        <button type="button" class="btn sm ghost" onclick="$('galIn').click()">${ic("image")} ${DEV === "desktop" ? t("Upload photos or videos", "ارفع صوراً أو فيديو") : t("From gallery", "من المعرض")}</button></div>
+      <input id="camIn" type="file" accept="image/*" capture="environment" hidden onchange="pickMedia(this)">
+      <input id="vidIn" type="file" accept="video/*" capture="environment" hidden onchange="pickMedia(this)">
+      <input id="galIn" type="file" accept="image/*,video/*" multiple hidden onchange="pickMedia(this)">
+      <div id="mprev" class="mgrid">${mediaThumbs()}</div>
+      <p class="note" style="margin-top:4px">${t("Up to 4 photos and 2 short videos (30 seconds each). No faces or car plates, please.", "حتى ٤ صور وفيديوهين قصيرين (٣٠ ثانية لكل واحد). بدون وجوه أو لوحات سيارات من فضلك.")}</p></div>
       <div class="repcol"><label style="margin-top:0">${t("Anything to add? (optional)", "أي تفاصيل؟ (اختياري)")}</label>
       <textarea id="note" rows="3" placeholder="${t("e.g. near the parking, still burning", "مثال: قرب المواقف، ما زالت مشتعلة")}">${esc(F.note)}</textarea>
       <label>${t("Mobile, if the team may call you (optional)", "رقم الجوال إذا أردت تواصل الفريق (اختياري)")}</label>
@@ -236,7 +284,7 @@ const VIEWS = {
       <h2>${t("Thank you! Your report was sent.", "شكراً لك! تم إرسال بلاغك.")}</h2>
       <p style="margin:4px 0">${t("Your reference number:", "رقم بلاغك:")}</p><div class="ref" id="refno">${esc(rep.code)}</div>
       <p class="savenote">${reg ? t("It is also saved in My account.", "وهو محفوظ أيضاً في حسابي.") : t("Save this number now. For your privacy it is not kept on this phone, and you need it to follow your report.", "احفظ هذا الرقم الآن. لخصوصيتك لا يُحفظ على هذا الجهاز، وتحتاجه لمتابعة بلاغك.")}</p>
-      <div class="savebtns"><button class="btn ghost" onclick="copyRef('${rep.code}')">${ic("copy")} ${t("Copy", "نسخ")}</button><button class="btn ghost" onclick="refImage('${rep.code}')">${ic("image")} ${t("Save as image", "حفظ كصورة")}</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t("My Naqaa report: ", "بلاغي في نقاء: ") + rep.code + "\n" + trackLink(rep.code))}">${ic("chat")} ${t("Send to my WhatsApp", "أرسله لواتسابي")}</a></div>
+      <div class="savebtns"><button class="btn ghost" onclick="copyRef('${rep.code}')">${ic("copy")} ${t("Copy", "نسخ")}</button><button class="btn ghost" onclick="refImage('${rep.code}')">${ic("image")} ${t("Save as image", "حفظ كصورة")}</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t("My Dirtna report: ", "بلاغي في ديرتنا: ") + rep.code + "\n" + trackLink(rep.code))}">${ic("chat")} ${t("Send to my WhatsApp", "أرسله لواتسابي")}</a></div>
       <a class="btn w green" href="#/track/${rep.code}">${ic("search")} ${t("Follow my report", "تابع بلاغي")}</a></div>`;
   },
 
@@ -244,24 +292,24 @@ const VIEWS = {
     const code = (r.arg || "").toUpperCase();
     const rep = code && DB.reports.find(x => x.code === code);
     const form = `<div class="card" style="max-width:560px;margin:0 auto"><h2>${ic("search")} ${t("Track a report", "تتبع بلاغ")}</h2>
-      <div style="display:flex;gap:8px"><input id="code" placeholder="NQ-1004" value="${esc(code)}"><button class="btn" onclick="location.hash='#/track/'+document.getElementById('code').value.trim().toUpperCase()">${t("Track", "تتبع")}</button></div>
+      <div style="display:flex;gap:8px"><input id="code" placeholder="DR-1004" value="${esc(code)}"><button class="btn" onclick="location.hash='#/track/'+document.getElementById('code').value.trim().toUpperCase()">${t("Track", "تتبع")}</button></div>
       ${code && !rep ? `<p class="note" style="color:#c0392b">${t("No report with this number on this device.", "لا يوجد بلاغ بهذا الرقم على هذا الجهاز.")}</p>` : ""}</div>`;
     if (!rep) return form;
     const idx = stIdx(rep.status);
     const tl = rep.status === "rejected" ? `<li class="done"><b>${stName("rejected")}</b><small>${esc((rep.history[rep.history.length - 1] || {}).note || "")}</small></li>` :
-      NAQAA.status.map((s, i) => { const h = rep.history.filter(x => x.status === s.id).pop();
+      DIRTNA.status.map((s, i) => { const h = rep.history.filter(x => x.status === s.id).pop();
         return `<li class="${i < idx ? "done" : i === idx ? (s.id === "cleared" ? "done" : "now") : ""}"><b>${esc(L(s))}</b>${h ? `<small>${when(h.at)}${h.by && s.id !== "received" ? " · " + esc(h.by) : ""}${h.note ? " · " + esc(h.note) : ""}</small>` : ""}</li>`; }).join("");
     return form + `<div class="card" style="max-width:560px;margin:14px auto 0"><div class="row" style="display:flex;gap:8px;align-items:center"><b style="font-size:20px" class="tline"><span style="color:${type(rep.type).color}">${ic(tIcon(rep.type))}</span> ${esc(L(type(rep.type)))}</b><span style="margin-inline-start:auto">${badge(rep.status)}</span></div>
-      <div class="note">${esc(rep.code)} · ${esc(L(place(rep.place)))} · ${when(rep.createdAt)}</div>
+      <div class="note">${esc(rep.code)} · ${esc(L(place(rep.place)))} · ${when(rep.createdAt)}${exTag(rep)}</div>
       ${rep.note ? `<p>${esc(rep.note)}</p>` : ""}<ul class="timeline">${tl}</ul>
-      <div>${rep.photo ? `<img class="ph" style="width:46%;border-radius:12px" src="${rep.photo}" alt="before">` : ""}${rep.afterPhoto ? `<img class="ph" style="width:46%;border-radius:12px;margin-inline-start:4%" src="${rep.afterPhoto}" alt="after">` : ""}</div>
+      <div class="gallery">${gallery(rep)}</div>
       ${rep.status === "cleared" ? `<p style="text-align:center;font-size:19px;color:#2e8b57"><b>${t("Thank you for keeping Al Dhafra clean! 💚", "شكراً لأنك ساهمت في نظافة الظفرة! 💚")}</b></p>` : ""}</div>`;
   },
 
   team() {
     const u = me(); if (!u || S.session.role !== "team") return VIEWS.login();
     S.team = u.team;
-    const tm = NAQAA.teams[S.team];
+    const tm = DIRTNA.teams[S.team];
     const tasks = DB.reports.filter(r => r.team === S.team && ["checked", "onway"].includes(r.status)).sort((a, b) => b.urgent - a.urgent);
     const done = DB.reports.filter(r => r.team === S.team && r.status === "cleared").length;
     return `<div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${ic("team")} ${esc(L(tm))}</h2><span class="note">${tasks.length} ${t("open tasks", "مهام مفتوحة")} · ${done} ${t("cleared", "منجزة")}</span><span class="note" style="margin-inline-start:auto">${ic("user")} ${esc(me().name)}</span></div></div>
@@ -279,9 +327,9 @@ const VIEWS = {
     return `<div class="kpis"><div class="kpi"><b>${R.length}</b>${t("all reports", "كل البلاغات")}</div><div class="kpi bad"><b>${R.filter(r => r.status === "received").length}</b>${t("waiting for check", "بانتظار التحقق")}</div><div class="kpi bad"><b>${open.filter(r => r.urgent).length}</b>${t("urgent open", "عاجلة مفتوحة")}</div><div class="kpi"><b>${clearedR.length}</b>${t("cleared", "تمت معالجتها")}</div><div class="kpi"><b>${avg ? avg.toFixed(1) + " h" : "-"}</b>${t("average time to clear", "متوسط وقت المعالجة")}</div></div>
     <div class="g2"><div>
       <div class="tabs">${[["action", "Needs check", "بحاجة للتحقق"], ["open", "Open", "مفتوحة"], ["cleared", "Cleared", "منجزة"], ["all", "All", "الكل"], ["accounts", "Accounts", "الحسابات"]].map(([k, en, ar]) => `<button class="tab ${tab === k ? "on" : ""}" onclick="S.adminTab='${k}';render()">${t(en, ar)}</button>`).join("")}</div>
-      ${tab === "accounts" ? accountsTable() : list.length ? list.slice().reverse().map(r => item(r, r.status === "received" ? `<div class="row" style="margin-top:10px"><select id="tm-${r.code}" style="width:auto">${Object.entries(NAQAA.teams).map(([k, v]) => `<option value="${k}" ${r.team === k ? "selected" : ""}>${esc(L(v))}</option>`).join("")}</select><button class="btn" onclick="adminCheck('${r.code}')">${ic("check")} ${t("Check and send to team", "تحقق وأرسل للفريق")}</button><button class="btn ghost" onclick="adminReject('${r.code}')">${ic("close")} ${t("Not valid", "غير صحيح")}</button></div>` : "", true)).join("") : `<div class="card"><p class="note">${t("Nothing here.", "لا شيء هنا.")}</p></div>`}
+      ${tab === "accounts" ? accountsTable() : list.length ? list.slice().reverse().map(r => item(r, r.status === "received" ? `<div class="row" style="margin-top:10px"><select id="tm-${r.code}" style="width:auto">${Object.entries(DIRTNA.teams).map(([k, v]) => `<option value="${k}" ${r.team === k ? "selected" : ""}>${esc(L(v))}</option>`).join("")}</select><button class="btn" onclick="adminCheck('${r.code}')">${ic("check")} ${t("Check and send to team", "تحقق وأرسل للفريق")}</button><button class="btn ghost" onclick="adminReject('${r.code}')">${ic("close")} ${t("Not valid", "غير صحيح")}</button></div>` : "", true)).join("") : `<div class="card"><p class="note">${t("Nothing here.", "لا شيء هنا.")}</p></div>`}
     </div><div><div class="card"><h2>${ic("map")} ${t("Map", "الخريطة")}</h2>${mapView("staff")}</div>
-      <div class="card"><h2>${ic("chart")} ${t("Reports by type", "البلاغات حسب النوع")}</h2>${Object.entries(NAQAA.types).map(([k, v]) => { const n = R.filter(r => r.type === k).length; return `<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:150px" class="tline"><span style="color:${v.color}">${ic(tIcon(k))}</span> ${esc(L(v))}</span><span style="flex:1;background:#eef3f0;border-radius:6px;height:16px;overflow:hidden"><span style="display:block;height:100%;width:${R.length ? n / R.length * 100 : 0}%;background:${v.color}"></span></span><b>${n}</b></div>`; }).join("")}</div>
+      <div class="card"><h2>${ic("chart")} ${t("Reports by type", "البلاغات حسب النوع")}</h2>${Object.entries(DIRTNA.types).map(([k, v]) => { const n = R.filter(r => r.type === k).length; return `<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:150px" class="tline"><span style="color:${v.color}">${ic(tIcon(k))}</span> ${esc(L(v))}</span><span style="flex:1;background:#eef3f0;border-radius:6px;height:16px;overflow:hidden"><span style="display:block;height:100%;width:${R.length ? n / R.length * 100 : 0}%;background:${v.color}"></span></span><b>${n}</b></div>`; }).join("")}</div>
       <div class="card"><h2>${ic("control")} ${t("Demo tools", "أدوات العرض")}</h2><p class="note">${t("Reports are saved in this browser. Reset brings back the demo data.", "البلاغات محفوظة في هذا المتصفح. إعادة الضبط تعيد البيانات التجريبية.")}</p>
         <button class="btn ghost sm" onclick="if(confirm('Reset demo data?')){seed();render();}">${ic("repeat")} ${t("Reset demo data", "إعادة ضبط البيانات")}</button> <a class="btn ghost sm" href="#/signs">${ic("qr")} ${t("QR signs", "لوحات QR")}</a></div></div></div>`;
   },
@@ -289,7 +337,7 @@ const VIEWS = {
   partner() {
     const u = me(); if (!u || S.session.role !== "partner") return VIEWS.login();
     const R = DB.reports, open = R.filter(r => !["cleared", "rejected"].includes(r.status)), cl = R.filter(r => r.status === "cleared");
-    return `<div class="card"><h2 style="margin:0">${ic("users")} ${esc(u.org || u.name)}</h2><p class="note" style="margin:4px 0 0">${t("Partner view: you can see every report, the map and the numbers. Only Naqaa admins can change reports.", "عرض الشريك: ترى كل البلاغات والخريطة والأرقام. تعديل البلاغات للمشرفين فقط.")}</p></div>
+    return `<div class="card"><h2 style="margin:0">${ic("users")} ${esc(u.org || u.name)}</h2><p class="note" style="margin:4px 0 0">${t("Partner view: you can see every report, the map and the numbers. Only Dirtna admins can change reports.", "عرض الشريك: ترى كل البلاغات والخريطة والأرقام. تعديل البلاغات للمشرفين فقط.")}</p></div>
     <div class="kpis"><div class="kpi"><b>${R.length}</b>${t("all reports", "كل البلاغات")}</div><div class="kpi bad"><b>${open.length}</b>${t("open now", "مفتوحة الآن")}</div><div class="kpi bad"><b>${open.filter(r => r.urgent).length}</b>${t("urgent open", "عاجلة مفتوحة")}</div><div class="kpi"><b>${cl.length}</b>${t("cleared", "تمت معالجتها")}</div></div>
     <div class="g2"><div>${R.slice().reverse().map(r => item(r, "", false)).join("")}</div><div class="card"><h2>${ic("map")} ${t("Map", "الخريطة")}</h2>${mapView("staff")}</div></div>`;
   },
@@ -299,7 +347,7 @@ const VIEWS = {
     return `<div class="demo-note noprint">${ic("lock")} ${t("Only staff (team and admin) can see this page. Visitors never see it: they only scan the printed sign at the beach or camp.", "هذه الصفحة للموظفين فقط (الفريق والمشرف). الزوار لا يرونها، بل يمسحون اللوحة المطبوعة في الشاطئ أو المخيم.")}</div><div class="card noprint"><h2>${ic("qr")} ${t("QR signs for each place", "لوحات QR لكل مكان")}</h2>
       <p>${t("Print these and place them at each beach or camp. Scanning a sign opens the report page with the place already filled in.", "اطبعيها وضعيها في كل شاطئ أو مخيم. مسح اللوحة يفتح صفحة البلاغ والمكان محدد مسبقاً.")}</p>
       <button class="btn green" style="margin-top:10px" onclick="window.print()">${ic("print")} ${t("Print signs", "طباعة اللوحات")}</button></div>
-      <div class="signs">${NAQAA.places.map(p => `<div class="sign"><img class="logo" src="assets/logo-full.png" alt="Naqaa"><h3>${esc(p.en)}<br>${esc(p.ar)}</h3>
+      <div class="signs">${DIRTNA.places.map(p => `<div class="sign"><img class="logo" src="assets/logo-full.png" alt="Dirtna"><h3>${esc(p.en)}<br>${esc(p.ar)}</h3>
         <div class="icons">${ic("trash")}${ic("fire")}${ic("paw")}</div>
         <p><b>Saw rubbish, a fire pit or an injured animal?</b><br>Scan, snap, send. No app needed.</p>
         <p class="ar"><b>شفت نفايات أو موقد نار أو حيوان مصاب؟</b><br>امسح، صوّر، أرسل. بدون تطبيق.</p>
@@ -308,11 +356,40 @@ const VIEWS = {
 };
 /* ---------- home: step and number pop-ups ---------- */
 function howScan() {
-  const p = NAQAA.places[0];
+  const site = siteBase().replace(/#.*$/, "");
+  if (DEV === "desktop") return modal(`<div class="how"><span class="hic">${ic("scan", "big")}</span><h2>${t("Scan works best on a phone or iPad", "المسح أفضل على الجوال أو الآيباد")}</h2>
+    <p>${t("Every beach and camp has its own Dirtna sign. Laptop cameras face you, not the place, so open Dirtna on your phone or iPad: scan this code with its camera.", "لكل شاطئ ومخيم لوحة ديرتنا خاصة. كاميرا اللابتوب تكون باتجاهك وليس باتجاه المكان، فافتح ديرتنا على جوالك أو الآيباد: امسح هذا الرمز بكاميرته.")}</p>
+    <div class="minisign"><b>Dirtna | ديرتنا</b><div class="qr">${qrSVG(site)}</div><small>${t("Open Dirtna on your phone", "افتح ديرتنا على جوالك")}</small></div>
+    <div class="row"><a class="btn green" href="#/report" onclick="closeModal()">${ic("image")} ${t("Report from this laptop with a photo you have", "بلّغ من اللابتوب بصورة عندك")}</a></div></div>`);
   modal(`<div class="how"><span class="hic">${ic("scan", "big")}</span><h2>${t("1. Scan the sign", "1. امسح اللوحة")}</h2>
-    <p>${t("Every beach and camp has its own Naqaa sign. Open your phone camera and point it at the QR code: the report page opens with the place already filled in.", "لكل شاطئ ومخيم لوحة نقاء خاصة. افتح كاميرا الجوال ووجّهها إلى رمز QR، فتفتح صفحة البلاغ والمكان محدد مسبقاً.")}</p>
-    <div class="minisign"><b>${esc(p.en)} | ${esc(p.ar)}</b><div class="qr">${qrSVG(reportLink(p.id))}</div><small>${t("Try it: scan this with your phone", "جرّب: امسح هذا الرمز بجوالك")}</small></div>
-    <div class="row"><a class="btn green" href="#/report?p=${p.id}" onclick="closeModal()">${ic("camera")} ${t("Open this place's report page", "افتح صفحة بلاغ هذا المكان")}</a></div></div>`);
+    <p>${t("Every beach and camp has its own Dirtna sign. Point your camera at the QR code: the report page opens with the place already filled in.", "لكل شاطئ ومخيم لوحة ديرتنا خاصة. وجّه الكاميرا إلى رمز QR فتفتح صفحة البلاغ والمكان محدد مسبقاً.")}</p>
+    <div class="row" style="flex-direction:column"><button class="btn green w" onclick="scanSign()">${ic("scan")} ${t("Open camera and scan the sign", "افتح الكاميرا وامسح اللوحة")}</button>
+    <button class="btn ghost w" onclick="snapNow()">${ic("camera")} ${t("No sign here? Take a photo and choose the place", "ما في لوحة؟ صوّر واختر المكان")}</button></div></div>`);
+}
+/* in-app QR scanner: the browser's own detector where there is one, otherwise jsQR (loaded only when needed) */
+const SCAN = { t: null, stream: null };
+function loadScript(src) { return new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
+function stopScan() { clearInterval(SCAN.t); SCAN.t = null; if (SCAN.stream) SCAN.stream.getTracks().forEach(k => k.stop()); SCAN.stream = null; }
+async function scanSign() {
+  modal(`<div class="how"><h2>${t("Point at the Dirtna sign", "وجّه الكاميرا إلى لوحة ديرتنا")}</h2><div class="scanbox"><video id="scv" playsinline muted></video><span class="scanframe"></span></div>
+    <p class="note" id="scmsg">${t("Hold steady, about 30 cm from the sign.", "ثبّت الجوال على بعد ٣٠ سم تقريباً من اللوحة.")}</p><button class="btn ghost" onclick="closeModal()">${t("Cancel", "إلغاء")}</button></div>`);
+  try { SCAN.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }); }
+  catch (e) { $("scmsg").textContent = t("The camera is blocked. Allow camera access for this site, or scan the sign with your phone's camera app.", "الكاميرا محجوبة. اسمح باستخدام الكاميرا لهذا الموقع، أو امسح اللوحة بتطبيق الكاميرا في جوالك."); return; }
+  const v = $("scv"); if (!v) return stopScan(); v.srcObject = SCAN.stream; try { await v.play(); } catch (e) {}
+  let det = null; try { if ("BarcodeDetector" in window) det = new BarcodeDetector({ formats: ["qr_code"] }); } catch (e) {}
+  if (!det) { try { await loadScript("vendor/jsQR.js"); } catch (e) {} }
+  const c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
+  SCAN.t = setInterval(async () => {
+    if (!v.videoWidth || !SCAN.stream) return; let txt = null;
+    if (det) { try { const r = await det.detect(v); if (r[0]) txt = r[0].rawValue; } catch (e) {} }
+    else if (window.jsQR) { const w = Math.min(640, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth); c.width = w; c.height = h; x.drawImage(v, 0, 0, w, h); const r = jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: "dontInvert" }); if (r) txt = r.data; }
+    if (txt) handleScan(txt);
+  }, 300);
+}
+function handleScan(txt) {
+  const m = txt.match(/#\/report\?p=([a-z0-9_-]+)/i);
+  if (m && place(m[1])) { closeModal(); location.hash = "#/report?p=" + m[1]; toast("✔", t(`You are at ${L(place(m[1]))}`, `أنت في ${L(place(m[1]))}`)); }
+  else { const e = $("scmsg"); if (e) e.textContent = t("This code is not a Dirtna sign. Try the sign at the place.", "هذا الرمز ليس لوحة ديرتنا. جرّب اللوحة الموجودة في المكان."); }
 }
 function howTeam() {
   const row = (i, en, ar) => `<li><span>${ic(i)}</span>${t(en, ar)}</li>`;
@@ -337,64 +414,105 @@ const ROLES = {
   admin:   { ic: "🎛️", i: "control", en: "Admin", ar: "مشرف", d: ["Checks reports and sends them to teams. Needs approval by another admin.", "يراجع البلاغات ويرسلها للفرق. يحتاج موافقة مشرف آخر."] },
   partner: { ic: "🤝", i: "users", en: "Partner organisation", ar: "جهة شريكة", d: ["For example a municipality supervisor. View only: reports, map and numbers.", "مثل مشرف في البلدية. للعرض فقط: البلاغات والخريطة والأرقام."] }
 };
+/* privacy, inside the app (the full version stays in docs/PRIVACY.md) */
+VIEWS.privacy = function () {
+  const row = (i, en, ar, den, dar) => `<div class="prow"><span class="tic2">${ic(i)}</span><div><b>${t(en, ar)}</b><p>${t(den, dar)}</p></div></div>`;
+  return `<div class="card privacy"><h1>${ic("lock")} ${t("Privacy", "الخصوصية")}</h1><p class="note">${t("Last updated 13 Dec 2026. Dirtna is a prototype for Tatweer Hackathon Edition 2.", "آخر تحديث ١٣ ديسمبر ٢٠٢٦. ديرتنا نموذج أولي لهاكاثون تطوير، النسخة الثانية.")}</p>
+    <h2>${t("In short", "باختصار")}</h2>
+    ${row("user", "No account needed", "لا يلزم حساب", "You can report without an account, name or mobile.", "تقدر تبلّغ بدون حساب أو اسم أو رقم جوال.")}
+    ${row("phone", "Saved on your device only", "محفوظ على جهازك فقط", "Today everything stays in this browser. Nothing is sent to a server yet.", "حالياً كل شيء يبقى في هذا المتصفح. لا يُرسل شيء لأي خادم بعد.")}
+    ${row("close", "Delete any time", "احذف في أي وقت", "Visitors: My account, then Delete my account and data.", "الزوار: حسابي، ثم حذف حسابي وبياناتي.")}
+    <h2>${t("What Dirtna keeps and why", "ما يحفظه ديرتنا ولماذا")}</h2>
+    ${row("pin", "Place, type and note", "المكان والنوع والملاحظة", "So the right team can find and clear it. Visitors only see if a place is clean or being cleaned.", "حتى يجد الفريق المختص المكان وينظفه. الزوار يرون فقط إن كان المكان نظيفاً أو قيد التنظيف.")}
+    ${row("camera", "Photos and videos", "الصور والفيديو", "To check the report and prove it was cleared. Please no faces or car plates. Photos are made smaller; videos stay on the phone that recorded them in this prototype.", "للتحقق من البلاغ وإثبات المعالجة. بدون وجوه أو لوحات سيارات من فضلك. الصور تُصغّر، والفيديو يبقى على الجوال الذي صوّره في هذا النموذج.")}
+    ${row("phone", "Mobile (optional)", "الجوال (اختياري)", "Only so the team can call you about that report. Admins and that team only. When live, a text may send your username, never your password.", "فقط ليتصل بك الفريق بخصوص بلاغك. يراه المشرفون والفريق المسؤول فقط. عند الإطلاق قد تصلك رسالة باسم المستخدم فقط، وليس كلمة المرور.")}
+    ${row("lock", "Name, username, password", "الاسم واسم المستخدم وكلمة المرور", "Only if you open an account. Passwords are scrambled (SHA-256), never kept as plain text.", "فقط عند فتح حساب. كلمات المرور مشفّرة (SHA-256) ولا تُحفظ كنص عادي.")}
+    <p>${t("Dirtna does not take your phone's location, does not use advertising cookies, and does not sell or share data.", "ديرتنا لا يأخذ موقع جوالك، ولا يستخدم ملفات تعريف إعلانية، ولا يبيع البيانات أو يشاركها.")}</p>
+    <h2>${t("When the shared database is switched on", "عند تشغيل قاعدة البيانات المشتركة")}</h2>
+    <p>${t("Dirtna will use Supabase with rules so each person sees only what is listed above. Mobiles are removed 90 days after a report is cleared. This page will be updated before any real data is collected.", "سيستخدم ديرتنا Supabase بقواعد تجعل كل شخص يرى فقط ما ذُكر أعلاه. تُحذف أرقام الجوالات بعد ٩٠ يوماً من معالجة البلاغ. سيتم تحديث هذه الصفحة قبل جمع أي بيانات حقيقية.")}</p>
+    <p class="note">${t("A plain-language summary for a prototype, not legal advice.", "ملخص مبسط لنموذج أولي، وليس استشارة قانونية.")} <a href="https://github.com/yasminbudaham/dirtna-showcase/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">${t("Full version", "النسخة الكاملة")}</a></p>
+    <div class="row"><a class="btn ghost" href="#/">${t("Back to home", "رجوع للرئيسية")}</a></div></div>`;
+};
+/* one sign-in for everyone: username and password only. What the account can open comes from the account itself */
 VIEWS.login = function () {
-  const reg = !!S.showRegister, k = S.loginKind || "visitor", R = ROLES[k];
-  const sel = `<label>${t("I am a", "أنا")}</label><select id="rKind" onchange="S.loginKind=this.value;render()">${Object.entries(ROLES).map(([v, x]) => `<option value="${v}" ${v === k ? "selected" : ""}>${t(x.en, x.ar)}</option>`).join("")}</select>`;
-  const extra = !reg ? "" : k === "visitor" ? `<label>${t("Mobile (optional)", "الجوال (اختياري)")}</label><input id="rMobile" inputmode="tel" placeholder="05x xxx xxxx"><p class="note" style="margin:4px 0 0">${ic("lock")} ${t("Used only to fill in your reports. You can delete your account and data any time.", "يُستخدم فقط لتعبئة بلاغاتك. يمكنك حذف حسابك وبياناتك في أي وقت.")}</p>`
-    : k === "team" ? `<label>${t("Your team", "فريقك")}</label><select id="rTeam">${Object.entries(NAQAA.teams).map(([v, x]) => `<option value="${v}">${esc(L(x))}</option>`).join("")}</select>`
-    : `<label>${k === "admin" ? t("Organisation and position", "الجهة والمنصب") : t("Organisation name", "اسم الجهة")}</label><input id="rOrg" placeholder="${k === "admin" ? t("e.g. Naqaa team, coordinator", "مثال: فريق نقاء، منسقة") : t("e.g. Al Dhafra Region Municipality", "مثال: بلدية منطقة الظفرة")}">`;
-  return `<div class="auth"><div class="authside"><div class="bigic">${ic(R.i)}</div><h2>${t(R.en, R.ar)}</h2><p>${esc(t(...R.d))}</p></div>
-    <div class="authform"><div class="authtabs"><button class="${reg ? "" : "on"}" onclick="S.showRegister=false;render()">${t("Sign in", "الدخول")}</button><button class="${reg ? "on" : ""}" onclick="S.showRegister=true;render()">${t("Join", "تسجيل جديد")}</button></div>
-    ${sel}<div class="two">${reg ? `<div><label>${t("Full name", "الاسم الكامل")}</label><input id="rName" autocomplete="name"></div>` : ""}<div><label>${t("Username", "اسم المستخدم")}</label><input id="lUser" autocomplete="username" autocapitalize="none"></div>
-    <div><label>${t("Password", "كلمة المرور")}</label><input id="lPass" type="password" autocomplete="${reg ? "new-password" : "current-password"}" onkeydown="if(event.key==='Enter')${reg ? "doRegister()" : "doLogin()"}"></div>${extra ? `<div>${extra}</div>` : ""}</div>
-    <button class="btn w ${k === "visitor" ? "green" : ""}" style="margin-top:12px" onclick="${reg ? "doRegister()" : "doLogin()"}">${reg ? (k === "visitor" ? t("Create my free account", "أنشئ حسابي المجاني") : t("Send request for approval", "إرسال الطلب للموافقة")) : t("Sign in", "دخول")}</button>
-    ${k === "visitor" ? `<p class="note" style="text-align:center;margin:8px 0 0">${t("You can always report without an account.", "يمكنك دائماً التبليغ بدون حساب.")} <a href="#/report">${t("Report now", "بلّغ الآن")}</a></p>` : ""}</div></div>`;
+  const mode = S.staffReq ? "staff" : S.showRegister ? "join" : "in", k = S.loginKind && S.loginKind !== "visitor" ? S.loginKind : "team";
+  const tabs = `<div class="authtabs"><button class="${mode === "in" ? "on" : ""}" onclick="S.showRegister=false;S.staffReq=false;render()">${t("Sign in", "الدخول")}</button><button class="${mode === "join" ? "on" : ""}" onclick="S.showRegister=true;S.staffReq=false;render()">${t("Join free", "سجّل مجاناً")}</button></div>`;
+  const user = `<label>${t("Username", "اسم المستخدم")}</label><input id="lUser" autocomplete="username" autocapitalize="none" spellcheck="false">`;
+  const pass = ev => `<label>${t("Password", "كلمة المرور")}</label><div class="pw"><input id="lPass" type="password" autocomplete="${mode === "in" ? "current-password" : "new-password"}" onkeydown="if(event.key==='Enter')${ev}"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>`;
+  let head, body;
+  if (mode === "in") {
+    head = [ic("lock", "big"), t("Welcome back", "أهلاً بعودتك"), t("Sign in with your username and password. Dirtna opens the right page for your account.", "ادخل باسم المستخدم وكلمة المرور. ديرتنا يفتح الصفحة المناسبة لحسابك.")];
+    body = `${user}${pass("doLogin()")}<button class="btn w green" style="margin-top:14px" onclick="doLogin()">${t("Sign in", "الدخول")}</button>
+      <p class="note center">${t("No account? You can still report.", "ما عندك حساب؟ تقدر تبلّغ عادي.")} <a href="#/report">${t("Report now", "بلّغ الآن")}</a></p>`;
+  } else if (mode === "join") {
+    head = [ic("leaf", "big"), t("Join Dirtna free", "انضم إلى ديرتنا مجاناً"), t("For visitors: keep all your reports in one place, see the after photos and your impact.", "للزوار: احفظ بلاغاتك في مكان واحد، وشوف صور ما بعد التنظيف وأثرك.")];
+    body = `<label>${t("Your name", "اسمك")}</label><input id="rName" autocomplete="name">${user}${pass("doRegister()")}
+      <label>${t("Mobile (optional)", "الجوال (اختياري)")}</label><input id="rMobile" inputmode="tel" autocomplete="tel" placeholder="05x xxx xxxx">
+      <p class="note" style="margin:4px 0 0">${ic("lock")} ${t("When Dirtna is live, we will text you your username only, never your password. Prototype: no messages are sent.", "عند إطلاق ديرتنا، نرسل لك رسالة فيها اسم المستخدم فقط، وليس كلمة المرور أبداً. في النموذج الحالي: لا تُرسل رسائل.")}</p>
+      <button class="btn w green" style="margin-top:14px" onclick="doRegister()">${t("Create my free account", "أنشئ حسابي المجاني")}</button>
+      <p class="note center">${t("You can delete your account any time from My account.", "تقدر تحذف حسابك في أي وقت من صفحة حسابي.")}</p>`;
+  } else {
+    head = [ic("team", "big"), t("Request staff or partner access", "طلب دخول للفريق أو الجهات الشريكة"), t("For field teams, admins and partner organisations. An admin checks every request before it works.", "للفرق الميدانية والمشرفين والجهات الشريكة. المشرف يراجع كل طلب قبل تفعيله.")];
+    const opt = r => `<button type="button" class="seg ${k === r ? "on" : ""}" onclick="S.loginKind='${r}';render()">${ic(ROLES[r].i)} ${t(ROLES[r].en, ROLES[r].ar)}</button>`;
+    body = `<label>${t("Access needed", "نوع الدخول")}</label><div class="segs">${opt("team")}${opt("admin")}${opt("partner")}</div><p class="note" style="margin:4px 0 0">${esc(t(...ROLES[k].d))}</p>
+      <label>${t("Full name", "الاسم الكامل")}</label><input id="rName" autocomplete="name">
+      ${k === "team" ? `<label>${t("Your team", "فريقك")}</label><select id="rTeam">${Object.entries(DIRTNA.teams).map(([v, x]) => `<option value="${v}">${esc(L(x))}</option>`).join("")}</select>`
+        : `<label>${k === "admin" ? t("Organisation and position", "الجهة والمنصب") : t("Organisation name", "اسم الجهة")}</label><input id="rOrg">`}
+      ${user}${pass("doRegister()")}<button class="btn w" style="margin-top:14px" onclick="doRegister()">${t("Send request", "أرسل الطلب")}</button>`;
+  }
+  return `<div class="auth"><div class="authcard"><div class="authhead"><span class="bigic">${head[0]}</span><h2>${head[1]}</h2><p>${head[2]}</p></div>
+    ${mode === "staff" ? `<button class="linkbtn" onclick="S.staffReq=false;render()">${ic("arrow")} ${t("Back to sign in", "رجوع للدخول")}</button>` : tabs}
+    <div class="authform">${body}</div>
+    ${mode !== "staff" ? `<button class="linkbtn small" onclick="S.staffReq=true;S.showRegister=false;render()">${t("Staff or partner? Request access", "من الفريق أو جهة شريكة؟ اطلب الدخول")}</button>` : ""}</div></div>`;
 };
 function doLogin() {
-  const k = S.loginKind || "visitor", un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value;
+  const un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value;
   const u = (DB.users || []).find(x => x.username === un);
   if (!u || u.hash !== hashPw(un, pw)) return toast(t("Sign in", "الدخول"), t("Wrong username or password.", "اسم المستخدم أو كلمة المرور غير صحيحة."));
-  if (u.status === "pending") return toast(t("Not approved yet", "لم تتم الموافقة بعد"), t("An admin still needs to approve your account.", "ما زال حسابك بانتظار موافقة المشرف."));
+  if (u.status === "pending") return toast(t("Not approved yet", "لم تتم الموافقة بعد"), t("An admin still needs to approve your request.", "ما زال طلبك بانتظار موافقة المشرف."));
   if (u.status === "disabled") return toast(t("Account stopped", "الحساب موقوف"), t("This account was stopped by an admin.", "تم إيقاف هذا الحساب من المشرف."));
-  const ok = k === "visitor" ? u.kind === "visitor" : u.kind === "staff" && u.roles.includes(k);
-  if (!ok) return toast("⚠️", t(`This is not a ${ROLES[k].en.toLowerCase()} account. Choose the right type above.`, `هذا ليس حساب ${ROLES[k].ar}. اختر النوع الصحيح في الأعلى.`));
-  if (u.username === "judge") return chooseRole(u); // judges keep the role pop-up
-  startAs(u.username, k);
+  if (u.kind === "visitor") return startAs(un, "visitor");
+  const roles = ["admin", "team", "partner"].filter(r => u.roles.includes(r));
+  if (!roles.length) return toast("⚠️", t("This account has no access yet. Ask an admin.", "هذا الحساب ما له صلاحية بعد. تواصل مع المشرف."));
+  if (roles.length > 1) return chooseRole(u);
+  startAs(un, roles[0]);
 }
 function doRegister() {
-  const k = S.loginKind || "visitor";
+  const staff = !!S.staffReq, k = staff ? (S.loginKind && S.loginKind !== "visitor" ? S.loginKind : "team") : "visitor";
   const name = $("rName").value.trim(), un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value;
   if (!name || !un || !pw) return toast(t("Almost there", "باقي خطوة"), t("Fill in name, username and password.", "اكتب الاسم واسم المستخدم وكلمة المرور."));
   if (!/^[a-z0-9._-]{3,20}$/.test(un)) return toast(t("Username", "اسم المستخدم"), t("Use 3 to 20 English letters or numbers.", "استخدم من 3 إلى 20 حرفاً إنجليزياً أو رقماً."));
   if (pw.length < 6) return toast(t("Password", "كلمة المرور"), t("At least 6 characters.", "6 أحرف على الأقل."));
   if (DB.users.some(x => x.username === un)) return toast(t("Username", "اسم المستخدم"), t("This username is taken.", "اسم المستخدم مستخدم من قبل."));
   const base = { name: name.slice(0, 60), username: un, hash: hashPw(un, pw), createdAt: new Date().toISOString() };
-  S.showRegister = false;
+  S.showRegister = false; S.staffReq = false;
   if (k === "visitor") {
-    DB.users.push(Object.assign(base, { kind: "visitor", roles: [], team: "", mobile: (($("rMobile") || {}).value || "").trim().slice(0, 20), status: "active" })); save();
-    return startAs(un, "visitor");
+    const mob = (($("rMobile") || {}).value || "").trim().slice(0, 20);
+    DB.users.push(Object.assign(base, { kind: "visitor", roles: [], team: "", mobile: mob, status: "active" })); save();
+    startAs(un, "visitor");
+    if (mob) setTimeout(() => toast("✉️", t(`When live, a text to ${mob} would say: "Your Dirtna username is ${un}". Never your password.`, `عند الإطلاق، تصل رسالة إلى ${mob}: "اسم المستخدم في ديرتنا هو ${un}". بدون كلمة المرور أبداً.`)), 2600);
+    return;
   }
-  /* staff and partners ask for an account: it waits until an admin approves it */
   DB.users.push(Object.assign(base, { kind: "staff", roles: [], wants: k, team: k === "team" ? $("rTeam").value : "", org: (($("rOrg") || {}).value || "").trim().slice(0, 80), mobile: "", status: "pending" })); save();
-  modal(`<div class="welcome"><div class="wic">📨</div><h2>${t("Request sent", "تم إرسال الطلب")}</h2><p>${t(`An admin will check your request to join as ${ROLES[k].en.toLowerCase()} and turn your account on. Then sign in with the same username.`, `سيراجع المشرف طلب انضمامك كـ${ROLES[k].ar} ويفعّل حسابك، ثم ادخل بنفس اسم المستخدم.`)}</p><button class="btn w" onclick="closeModal();render()">${t("OK", "حسناً")}</button></div>`);
+  modal(`<div class="welcome"><div class="wic">📨</div><h2>${t("Request sent", "تم إرسال الطلب")}</h2><p>${t(`An admin will check your request (${ROLES[k].en.toLowerCase()}) and turn your account on. Then sign in with the same username and password.`, `سيراجع المشرف طلبك (${ROLES[k].ar}) ويفعّل حسابك. بعدها ادخل بنفس اسم المستخدم وكلمة المرور.`)}</p><button class="btn w" onclick="closeModal();location.hash='#/'">${t("OK", "حسناً")}</button></div>`);
 }
 function chooseRole(u) {
   const opt = (r, sub) => u.roles.includes(r) ? `<button class="type" style="width:100%;margin-bottom:10px" onclick="startAs('${u.username}','${r}')"><span class="ric">${ic(ROLES[r].i)}</span><b>${t(ROLES[r].en, ROLES[r].ar)}</b><br><small class="note">${sub}</small></button>` : "";
   modal(`<h2>${t(`Welcome, ${esc(u.name)}`, `أهلاً ${esc(u.name)}`)}</h2><p>${t("Continue as:", "تابع بصفتك:")}</p>
-    ${opt("team", esc(L(NAQAA.teams[u.team])))}${opt("admin", t("Check reports, send them to teams, manage accounts", "تحقق من البلاغات ووزعها وأدر الحسابات"))}`);
+    ${opt("team", esc(L(DIRTNA.teams[u.team])))}${opt("admin", t("Check reports, send them to teams, manage accounts", "تحقق من البلاغات ووزعها وأدر الحسابات"))}${opt("partner", t("View reports, map and numbers", "عرض البلاغات والخريطة والأرقام"))}`);
 }
 function greet() { const h = new Date().getHours(); return h < 12 ? t("Good morning", "صباح الخير") : h < 17 ? t("Good afternoon", "مساء الخير") : t("Good evening", "مساء الخير"); }
 function startAs(un, role) {
   S.session = { username: un, role }; store.set("nq_session", S.session); closeModal();
   location.hash = { admin: "#/admin", team: "#/team", partner: "#/partner", visitor: "#/me" }[role];
   render();
-  if (un !== "judge") welcome(role);
+  welcome(role);
 }
 function welcome(role) {
   const u = me(), R = DB.reports, open = R.filter(r => !["cleared", "rejected"].includes(r.status)), first = esc(u.name.split(" ")[0]);
   const body = {
     visitor: () => { const mine = R.filter(r => r.reporter === u.username); return [t(`${greet()}, ${first}!`, `${greet()} يا ${first}!`), t(`You have sent ${mine.length} reports and ${mine.filter(r => r.status === "cleared").length} are cleared. Thank you for keeping Al Dhafra clean.`, `أرسلت ${mine.length} بلاغات، وتمت معالجة ${mine.filter(r => r.status === "cleared").length} منها. شكراً لأنك تحافظ على نظافة الظفرة.`), `<a class="btn green" href="#/report" onclick="closeModal()">${ic("camera")} ${t("New report", "بلاغ جديد")}</a><button class="btn ghost" onclick="closeModal()">${ic("user")} ${t("My account", "حسابي")}</button>`]; },
-    team: () => { const n = R.filter(r => r.team === u.team && ["checked", "onway"].includes(r.status)).length; return [t(`Ready, ${first}?`, `جاهز يا ${first}؟`), t(`${n} open tasks for ${L(NAQAA.teams[u.team], "en")}.`, `${n} مهام مفتوحة لـ${L(NAQAA.teams[u.team], "ar")}.`), `<button class="btn green" onclick="closeModal()">${ic("team")} ${t("Go to my tasks", "مهامي")}</button>`]; },
+    team: () => { const n = R.filter(r => r.team === u.team && ["checked", "onway"].includes(r.status)).length; return [t(`Ready, ${first}?`, `جاهز يا ${first}؟`), t(`${n} open tasks for ${L(DIRTNA.teams[u.team], "en")}.`, `${n} مهام مفتوحة لـ${L(DIRTNA.teams[u.team], "ar")}.`), `<button class="btn green" onclick="closeModal()">${ic("team")} ${t("Go to my tasks", "مهامي")}</button>`]; },
     admin: () => { const w = R.filter(r => r.status === "received").length, p = DB.users.filter(x => x.status === "pending").length; return [t(`${greet()}, ${first}`, `${greet()} يا ${first}`), t(`${w} reports wait for checking, ${open.filter(r => r.urgent).length} urgent. ${p} accounts wait for approval.`, `${w} بلاغات بانتظار التحقق، و${open.filter(r => r.urgent).length} عاجلة. و${p} حسابات بانتظار الموافقة.`), `<button class="btn" onclick="closeModal()">${ic("control")} ${t("Open the control room", "افتح غرفة التحكم")}</button>`]; },
     partner: () => [t(`Welcome, ${u.org || first}`, `أهلاً ${u.org || first}`), t(`${open.length} reports open now, ${R.filter(r => r.status === "cleared").length} cleared.`, `${open.length} بلاغات مفتوحة الآن، و${R.filter(r => r.status === "cleared").length} تمت معالجتها.`), `<button class="btn" onclick="closeModal()">${ic("users")} ${t("Open partner view", "افتح عرض الشريك")}</button>`]
   }[role]();
@@ -411,8 +529,8 @@ VIEWS.me = function () {
     <label>${t("Mobile (optional, filled in on your reports)", "الجوال (اختياري، يُعبأ في بلاغاتك)")}</label>
     <div style="display:flex;gap:8px"><input id="meMobile" inputmode="tel" value="${esc(u.mobile || "")}" placeholder="05x xxx xxxx"><button class="btn" onclick="saveMobile()">${t("Save", "حفظ")}</button></div>
     <p class="note">${t("Today your account is saved in this browser. When the shared database is switched on, it will work on any phone you sign in from.", "حالياً يُحفظ حسابك في هذا المتصفح. عند تشغيل قاعدة البيانات المشتركة سيعمل على أي جوال تدخل منه.")}</p>
-    <div class="row" style="margin-top:6px"><a class="btn ghost sm" href="https://github.com/yasminbudaham/naqaa-showcase/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">${ic("lock")} ${t("Privacy", "الخصوصية")}</a><button class="btn ghost sm" style="color:#b23b2e" onclick="deleteMyData()">${ic("trash")} ${t("Delete my account and data", "حذف حسابي وبياناتي")}</button></div></div>
-  <div class="card"><h2>${ic("receipt")} ${t("My reports", "بلاغاتي")}</h2>${mine.length ? mine.map(r => `<a style="display:block;text-decoration:none;color:inherit" href="#/track/${r.code}">${item(r)}</a>`).join("") : `<p>${t("No reports yet. Scan a Naqaa sign or press New report.", "لا توجد بلاغات بعد. امسح لوحة نقاء أو اضغط بلاغ جديد.")}</p>`}</div>`;
+    <div class="row" style="margin-top:6px"><a class="btn ghost sm" href="#/privacy">${ic("lock")} ${t("Privacy", "الخصوصية")}</a><button class="btn ghost sm" style="color:#b23b2e" onclick="deleteMyData()">${ic("trash")} ${t("Delete my account and data", "حذف حسابي وبياناتي")}</button></div></div>
+  <div class="card"><h2>${ic("receipt")} ${t("My reports", "بلاغاتي")}</h2>${mine.length ? mine.map(r => `<a style="display:block;text-decoration:none;color:inherit" href="#/track/${r.code}">${item(r)}</a>`).join("") : `<p>${t("No reports yet. Scan a Dirtna sign or press New report.", "لا توجد بلاغات بعد. امسح لوحة ديرتنا أو اضغط بلاغ جديد.")}</p>`}</div>`;
 };
 function deleteMyData() {
   const u = me(); if (!u) return;
@@ -435,7 +553,7 @@ function accountsTable() {
   const staff = DB.users.filter(u => u.kind === "staff"), vis = DB.users.filter(u => u.kind === "visitor");
   const stName = s => ({ active: t("Active", "فعّال"), pending: t("Waiting for approval", "بانتظار الموافقة"), disabled: t("Stopped", "موقوف") }[s]);
   const roleSel = u => `<select style="width:auto" onchange="setRoles('${u.username}',this.value)">${[["", "-", "-"], ["team", "Team", "فريق"], ["admin", "Admin", "مشرف"], ["team+admin", "Team + Admin", "فريق + مشرف"], ["partner", "Partner (view only)", "شريك (عرض فقط)"]].map(([v, en, ar]) => `<option value="${v}" ${[...u.roles].sort().join("+") === v.split("+").sort().join("+") ? "selected" : ""}>${t(en, ar)}</option>`).join("")}</select>`;
-  const teamSel = u => `<select style="width:auto" onchange="setTeam('${u.username}',this.value)">${Object.entries(NAQAA.teams).map(([k, v]) => `<option value="${k}" ${u.team === k ? "selected" : ""}>${esc(L(v))}</option>`).join("")}</select>`;
+  const teamSel = u => `<select style="width:auto" onchange="setTeam('${u.username}',this.value)">${Object.entries(DIRTNA.teams).map(([k, v]) => `<option value="${k}" ${u.team === k ? "selected" : ""}>${esc(L(v))}</option>`).join("")}</select>`;
   const act = u => u.status === "pending" ? `<button class="btn sm green" onclick="setStatus('${u.username}','active')">${ic("check")} ${t("Approve", "موافقة")}</button> <button class="btn sm ghost" onclick="setStatus('${u.username}','disabled')">${t("Refuse", "رفض")}</button>`
     : u.status === "active" ? `<button class="btn sm ghost" onclick="setStatus('${u.username}','disabled')">${t("Stop", "إيقاف")}</button>` : `<button class="btn sm" onclick="setStatus('${u.username}','active')">${t("Turn on", "تفعيل")}</button>`;
   const pend = staff.filter(u => u.status === "pending").length;
@@ -450,10 +568,10 @@ function accountsTable() {
 }
 function item(r, actions, admin) {
   const tp = type(r.type), p = place(r.place);
-  return `<div class="item"><div class="row"><b style="font-size:17px" class="tline"><span style="color:${tp.color}">${ic(tIcon(r.type))}</span> ${esc(L(tp))}</b> · ${esc(L(p))} ${r.urgent ? `<span class="tag-urgent">${t("URGENT", "عاجل")}</span>` : ""}<span style="margin-inline-start:auto">${badge(r.status)}</span></div>
-    <div class="meta">${esc(r.code)} · ${when(r.createdAt)}${admin ? " · " + t("team", "الفريق") + ": " + esc(L(NAQAA.teams[r.team])) : ""}${r.phone && admin ? " · 📞 " + esc(r.phone) : ""}${r.reporter && admin ? " · 👤 " + esc((DB.users.find(u => u.username === r.reporter) || {}).name || r.reporter) : ""}</div>
+  return `<div class="item"><div class="row"><b style="font-size:17px" class="tline"><span style="color:${tp.color}">${ic(tIcon(r.type))}</span> ${esc(L(tp))}</b> · ${esc(L(p))}${exTag(r)} ${r.urgent ? `<span class="tag-urgent">${t("URGENT", "عاجل")}</span>` : ""}<span style="margin-inline-start:auto">${badge(r.status)}</span></div>
+    <div class="meta">${esc(r.code)} · ${when(r.createdAt)}${admin ? " · " + t("team", "الفريق") + ": " + esc(L(DIRTNA.teams[r.team])) : ""}${r.phone && admin ? " · 📞 " + esc(r.phone) : ""}${r.reporter && admin ? " · 👤 " + esc((DB.users.find(u => u.username === r.reporter) || {}).name || r.reporter) : ""}</div>
     ${r.note ? `<div>${esc(r.note)}</div>` : ""}
-    ${r.photo ? `<img class="ph" src="${r.photo}" alt="photo">` : ""}${r.afterPhoto ? `<img class="ph" src="${r.afterPhoto}" alt="after">` : ""}${actions || ""}</div>`;
+    <div class="gallery">${gallery(r)}</div>${actions || ""}</div>`;
 }
 function qrSVG(text) {
   try { const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
@@ -461,29 +579,71 @@ function qrSVG(text) {
 }
 
 /* ---------- actions ---------- */
-async function pickPhoto(inp) { if (!inp.files[0]) return; try { F.photo = await compress(inp.files[0]); const i = $("prev"); i.src = F.photo; i.style.display = "block"; } catch (e) { toast("Photo", t("Could not read this photo.", "تعذر قراءة الصورة.")); } }
-function sendReport() {
+/* photos are made smaller on the phone; videos are kept as they are, up to 2 short ones */
+async function pickMedia(inp) {
+  const files = [...(inp.files || [])]; inp.value = "";
+  for (const f of files) {
+    if (f.type.startsWith("image/")) {
+      if (F.photos.length >= 4) { toast(t("Photos", "الصور"), t("Up to 4 photos.", "حتى ٤ صور.")); break; }
+      try { F.photos.push(await compress(f, 900)); } catch (e) { toast(t("Photo", "صورة"), t("Could not read this photo.", "تعذر قراءة الصورة.")); }
+    } else if (f.type.startsWith("video/")) {
+      if (F.videos.length >= 2) { toast(t("Videos", "الفيديو"), t("Up to 2 videos.", "حتى فيديوهين.")); continue; }
+      if (f.size > 40 * 1024 * 1024) { toast(t("Video", "فيديو"), t("This video is too big. Keep it under 30 seconds.", "الفيديو كبير جداً. خلّه أقل من ٣٠ ثانية.")); continue; }
+      const url = URL.createObjectURL(f), dur = await new Promise(res => { const v = document.createElement("video"); v.preload = "metadata"; v.onloadedmetadata = () => res(v.duration); v.onerror = () => res(0); v.src = url; });
+      if (dur > 31) { URL.revokeObjectURL(url); toast(t("Video", "فيديو"), t("Keep videos to 30 seconds or less.", "خلّ الفيديو ٣٠ ثانية أو أقل.")); continue; }
+      F.videos.push({ blob: f, url });
+    }
+  }
+  const m = $("mprev"); if (m) m.innerHTML = mediaThumbs();
+}
+function mediaThumbs() {
+  return F.photos.map((p, i) => `<div class="mth"><img src="${p}" alt=""><button type="button" onclick="F.photos.splice(${i},1);$('mprev').innerHTML=mediaThumbs()" aria-label="${t("Remove", "حذف")}">${ic("close")}</button></div>`).join("")
+    + F.videos.map((v, i) => `<div class="mth"><video src="${v.url}" muted playsinline></video><span class="vtag">${ic("video")}</span><button type="button" onclick="F.videos.splice(${i},1);$('mprev').innerHTML=mediaThumbs()" aria-label="${t("Remove", "حذف")}">${ic("close")}</button></div>`).join("");
+}
+function gallery(r) {
+  const ph = r.photos && r.photos.length ? r.photos : (r.photo ? [r.photo] : []);
+  let h = ph.map((p, i) => `<img class="ph" src="${p}" alt="${t("Photo", "صورة")} ${i + 1}">`).join("");
+  for (let i = 0; i < (r.videos || 0); i++) h += `<video class="ph" data-vid="${r.code}-v${i}" controls playsinline preload="metadata"></video>`;
+  if (r.afterPhoto) h += `<figure class="after"><img class="ph" src="${r.afterPhoto}" alt="${t("After", "بعد")}"><figcaption>${t("After", "بعد المعالجة")}</figcaption></figure>`;
+  return h;
+}
+function hydrateVideos() {
+  document.querySelectorAll("video[data-vid]:not([src])").forEach(async v => { const b = await IDB.get(v.dataset.vid);
+    if (b) v.src = URL.createObjectURL(b); else { const n = document.createElement("p"); n.className = "note"; n.textContent = t("A video is saved on the phone that sent this report.", "يوجد فيديو محفوظ على الجهاز الذي أرسل البلاغ."); v.replaceWith(n); } });
+}
+async function sendReport() {
   F.note = ($("note") || {}).value || ""; F.phone = ($("phone") || {}).value || "";
   if (!F.place) return toast(t("Where?", "أين؟"), t("Choose the place first.", "اختر المكان أولاً."));
   if (!F.type) return toast(t("What?", "ماذا؟"), t("Choose what you saw.", "اختر ما رأيت."));
   const r = newReport(Object.assign({}, F, { reporter: isVisitor() ? me().username : null }));
+  for (let i = 0; i < F.videos.length; i++) { try { await IDB.put(r.code + "-v" + i, F.videos[i].blob); r.videos++; } catch (e) {} }
+  save();
   S.justSent = r.code;
-  Object.assign(F, { place: "", type: "", note: "", photo: null, phone: "" });
+  F.videos.forEach(v => URL.revokeObjectURL(v.url));
+  Object.assign(F, { place: "", type: "", note: "", photos: [], videos: [], phone: "" });
   location.hash = "#/sent/" + r.code;
 }
+/* "Report now" and "Snap": on phones and iPads the camera opens straight away */
+function snapNow() {
+  closeModal();
+  if (location.hash.split("?")[0] !== "#/report") { S.skip = true; location.hash = "#/report"; render(); }
+  if (DEV !== "desktop") { const i = $("camIn"); if (i) i.click(); }
+}
 function find(code) { return DB.reports.find(r => r.code === code); }
-function adminCheck(code) { const r = find(code); r.team = $("tm-" + code).value; r.status = "checked"; r.history.push({ status: "checked", at: new Date().toISOString(), by: "Admin", note: t("Sent to ", "أُرسل إلى ") + L(NAQAA.teams[r.team]) }); save(); toast("✔", t(`${code} sent to the team`, `${code} أُرسل للفريق`)); render(); }
+function adminCheck(code) { const r = find(code); r.team = $("tm-" + code).value; r.status = "checked"; r.history.push({ status: "checked", at: new Date().toISOString(), by: "Admin", note: t("Sent to ", "أُرسل إلى ") + L(DIRTNA.teams[r.team]) }); save(); toast("✔", t(`${code} sent to the team`, `${code} أُرسل للفريق`)); render(); }
 function adminReject(code) { const r = find(code); r.status = "rejected"; r.history.push({ status: "rejected", at: new Date().toISOString(), by: "Admin", note: t("Could not be confirmed", "لم يتم التأكد من البلاغ") }); save(); render(); }
-function teamAct(code, st) { const r = find(code); r.status = st; r.history.push({ status: st, at: new Date().toISOString(), by: L(NAQAA.teams[S.team], "en"), note: "" }); save(); toast("🚗", t("Visitor can see you are on the way", "الزائر يرى أنكم في الطريق")); render(); }
+function teamAct(code, st) { const r = find(code); r.status = st; r.history.push({ status: st, at: new Date().toISOString(), by: L(DIRTNA.teams[S.team], "en"), note: "" }); save(); toast("🚗", t("Visitor can see you are on the way", "الزائر يرى أنكم في الطريق")); render(); }
 let afterPhoto = null;
 function clearModal(code) { afterPhoto = null;
   modal(`<h2>${ic("check")} ${t("Mark as cleared", "تأكيد المعالجة")}</h2><label>${t("What did the team do?", "ماذا فعل الفريق؟")}</label><textarea id="cnote">${t("Area cleaned and checked.", "تم تنظيف المكان والتأكد منه.")}</textarea>
   <label>${ic("camera")} ${t("After photo (optional)", "صورة بعد المعالجة (اختياري)")}</label><input type="file" accept="image/*" capture="environment" onchange="compress(this.files[0]).then(p=>afterPhoto=p)">
   <button class="btn w green" style="margin-top:12px" onclick="doClear('${code}')">${t("Confirm", "تأكيد")}</button>`); }
-function doClear(code) { const r = find(code); r.status = "cleared"; r.afterPhoto = afterPhoto; r.history.push({ status: "cleared", at: new Date().toISOString(), by: L(NAQAA.teams[S.team], "en"), note: $("cnote").value }); save(); closeModal(); toast("✅", t(`${code} cleared. The visitor will see it.`, `${code} تمت معالجته. سيظهر ذلك للزائر.`)); render(); }
+function doClear(code) { const r = find(code); r.status = "cleared"; r.afterPhoto = afterPhoto; r.history.push({ status: "cleared", at: new Date().toISOString(), by: L(DIRTNA.teams[S.team], "en"), note: $("cnote").value }); save(); closeModal(); toast("✅", t(`${code} cleared. The visitor will see it.`, `${code} تمت معالجته. سيظهر ذلك للزائر.`)); render(); }
 
 if (!DB) seed();
 if (!DB.users) { seedUsers(); save(); }
 upgradeUsers();
+/* older saved data: the first reports were made-up examples, mark them so they show an "Example" badge */
+(() => { let ch = false; const n = DIRTNA.demoReports.length; DB.reports.forEach(r => { const k = +r.code.slice(3); if (r.demo === undefined && !r.reporter && k <= 1000 + n) { r.demo = true; ch = true; } if (!r.photos) { r.photos = r.photo ? [r.photo] : []; r.videos = r.videos || 0; ch = true; } }); if (ch) save(); })();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 render();

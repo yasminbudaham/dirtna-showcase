@@ -1,4 +1,4 @@
-# Naqaa database plan | خطة قاعدة البيانات
+# Dirtna database plan | خطة قاعدة البيانات
 
 Today the demo saves everything in the browser of each device. The next step is one shared online database (Supabase, free plan), so a report sent on a visitor's phone reaches the admin's laptop and the team's phone at once.
 
@@ -48,26 +48,26 @@ Passwords are **not** in this table. Supabase keeps them safely in its own sign-
 | name_en, name_ar | text | Al Dhafra Municipality crew |
 | handles | text list | rubbish, fire / animal |
 
-### 4. `reports` (the heart of Naqaa)
+### 4. `reports` (the heart of Dirtna)
 | Field | Type | Example | Who writes it |
 |---|---|---|---|
-| code | text, unique | NQ-1005 | The database, automatically |
+| code | text, unique | DR-1005 | The database, automatically |
 | place_id | text | moreeb | Visitor (from the QR sign) |
 | type | text | rubbish / fire / animal / other | Visitor |
 | note | text, up to 500 letters | still burning | Visitor |
-| photo_path | text | reports/NQ-1005/before.jpg | Visitor (the photo goes to Storage) |
+| photo_path | text | reports/DR-1005/before.jpg | Visitor (the photo goes to Storage) |
 | phone | text | optional | Visitor |
 | reporter_id | uuid or empty | | Filled only for registered visitors |
 | urgent | boolean | true for fire and animal | The app |
 | team_id | text | municipality | Admin |
 | status | text | received / checked / onway / cleared / rejected | Admin and team |
-| after_photo_path | text | reports/NQ-1005/after.jpg | Team |
+| after_photo_path | text | reports/DR-1005/after.jpg | Team |
 | created_at, updated_at | timestamp | | Automatically |
 
 ### 5. `report_history` (every step, with time and person)
 | Field | Type | Example |
 |---|---|---|
-| report_code | text | NQ-1005 |
+| report_code | text | DR-1005 |
 | status | text | checked |
 | by_id | uuid | the admin |
 | by_label | text | Admin / Al Dhafra Municipality crew |

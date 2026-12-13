@@ -1,6 +1,6 @@
-/* Naqaa data: places with QR signs, report types, statuses, teams, and demo reports.
+/* Dirtna data: places with QR signs, report types, statuses, teams, and demo reports.
    Edit this file to add your own places. lat/lng are approximate positions. */
-const NAQAA = {
+const DIRTNA = {
   places: [
     { id: "mirfa",   en: "Mirfa beach",               ar: "شاطئ المرفأ",          kind: "beach", lat: 24.115, lng: 53.435 },
     { id: "ruwais",  en: "Ruwais beach",              ar: "شاطئ الرويس",          kind: "beach", lat: 24.11, lng: 52.73 },
@@ -8,6 +8,8 @@ const NAQAA = {
     { id: "sila",    en: "Sila beach",                ar: "شاطئ السلع",           kind: "beach", lat: 24.03, lng: 51.76 },
     { id: "moreeb",  en: "Moreeb dune camp, Liwa",    ar: "مخيم تل مرعب، ليوا",   kind: "camp", lat: 22.987, lng: 54.226 },
     { id: "hameem",  en: "Hameem desert camp",        ar: "مخيم حميم الصحراوي",   kind: "camp", lat: 22.95, lng: 54.6 },
+    /* test place for recording the demo: a real spot near Al Warqa'a 1 in Dubai, not part of Al Dhafra. Remove it before going live */
+    { id: "warqa",   en: "Al Warqa'a 1 test spot",    ar: "موقع تجربة الورقاء ١",  kind: "camp", lat: 25.1945, lng: 55.4125, test: true },
     { id: "zayed",   en: "Madinat Zayed camp area",   ar: "منطقة مخيمات مدينة زايد", kind: "camp", lat: 23.68, lng: 53.705 }
   ],
   types: {
@@ -32,12 +34,11 @@ const NAQAA = {
      Staff who register themselves wait as "pending" until an admin approves them and gives them a role and team.
      Visitors never need an account. A free visitor account is optional, for people who visit places often. */
   demoAccounts: [
-    { name: "Judge (demo)",          username: "judge",    password: "Judge@2026", roles: ["admin", "team"], team: "municipality" },
-    { name: "Naqaa Admin",           username: "admin",    password: "Admin@2026", roles: ["admin", "team"], team: "municipality" },
+    { name: "Dirtna Admin",           username: "admin",    password: "Admin@2026", roles: ["admin", "team"], team: "municipality" },
     { name: "Mirfa crew member",     username: "team",     password: "Team@2026",  roles: ["team"],          team: "municipality" },
     { name: "Wildlife rescuer",      username: "wildlife", password: "Wild@2026",  roles: ["team"],          team: "wildlife" },
     { name: "Municipality supervisor", username: "partner", password: "Partner@2026", roles: ["partner"],   team: "", org: "Al Dhafra Region Municipality (example)" },
-    { name: "Visitor (demo)",        username: "visitor",  password: "Visit@2026", kind: "visitor", mobile: "" }
+    { name: "Yasmin Budaham",        username: "yasmin",   password: "Yasmin@2026", kind: "visitor", mobile: "" }
   ],
   demoReports: [
     { place: "ruwais", type: "rubbish", note: "Plastic bags and bottles near the shaded seats.", hoursAgo: 30, status: "cleared", afterNote: "3 bags collected." },

@@ -1,25 +1,25 @@
-# Naqaa privacy | خصوصية نقاء
+# Dirtna privacy | خصوصية ديرتنا
 
-Last updated: 12 Dec 2026. Naqaa is a prototype for Tatweer Hackathon Edition 2.
+Last updated: 13 Dec 2026. Dirtna is a prototype for Tatweer Hackathon Edition 2.
 
 ## In short
 - You can report **without an account, name or mobile**.
 - Today everything is saved **only in the browser of the device you use**. Nothing is sent to a server yet.
 - You can **delete your account and details** any time (My account, then Delete my account and data).
 
-## What Naqaa collects and why
+## What Dirtna collects and why
 | What | When | Why | Who can see it |
 |---|---|---|---|
 | Place (from the QR sign), type of problem, note | Every report | So the right team can find and clear it | Admins, the team handling it, partner organisations (view only). Visitors see only clean or being cleaned for each place |
-| Photo before (and after, from the team) | Every report | To check the report and prove it was cleared | Admins, the team handling it, partners, and anyone with the reference number |
-| Mobile | Only if you type it | So the team can call you about this report | Admins and the team handling this report only. Never partners or the public |
+| Photos and short videos (up to 4 photos and 2 videos of 30 seconds), and the team's after photo | Every report | To check the report and prove it was cleared | Admins, the team handling it, partners, and anyone with the reference number |
+| Mobile | Only if you type it | So the team can call you about this report. When live, a visitor who adds a mobile at sign-up may get a text with their username only, never the password | Admins and the team handling this report only. Never partners or the public |
 | Name, username, password | Only if you open an account | For My account (all your reports in one place) and for staff work | Admins. Passwords are scrambled (SHA-256) and never kept as plain text |
 | Organisation and position | Staff and partner accounts only | So admins can approve the right people | Admins |
 
-Naqaa does not collect your location from your phone, does not use cookies for ads, and does not sell or share data.
+Dirtna does not collect your location from your phone, does not use cookies for ads, and does not sell or share data.
 
 ## Photos
-Please do not take photos of people's faces or car plates. Photos are made smaller on the phone before they are saved.
+Please do not take photos or videos of people's faces or car plates. Photos are made smaller on the phone before they are saved. In this prototype, videos stay only on the phone that recorded them.
 
 ## How long it is kept
 - Prototype: until you delete it, or the browser data is cleared.
@@ -30,7 +30,7 @@ Please do not take photos of people's faces or car plates. Photos are made small
 - **Report without an account, or staff and partner accounts:** email Yasmin Budaham, the team lead (the address will be added here before any real data is collected) with your reference number or username. Please don't put personal details in a public GitHub issue.
 
 ## When the shared database is switched on
-Naqaa will use Supabase, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
+Dirtna will use Supabase, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
 
 ## Contact
 - Questions about the project: open an issue on this GitHub repository.
@@ -43,7 +43,7 @@ This page is a plain-language summary for a prototype, not legal advice.
 <div dir="rtl">
 
 ## بالعربي
-آخر تحديث: 12 ديسمبر 2026. نقاء نموذج أولي لهاكاثون تطوير، النسخة الثانية.
+آخر تحديث: 13 ديسمبر 2026. ديرتنا نموذج أولي لهاكاثون تطوير، النسخة الثانية.
 
 - يمكنك التبليغ **بدون حساب أو اسم أو رقم جوال**.
 - حالياً تُحفظ البيانات **في متصفح جهازك فقط** ولا تُرسل لأي خادم.

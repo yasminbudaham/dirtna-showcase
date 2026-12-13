@@ -1,3 +1,22 @@
+# Version 5 (13 Dec) | النسخة 5
+
+| Area | Change |
+|---|---|
+| Name | **Naqaa is now Dirtna \| ديرتنا** ("our homeland" in Emirati), because the name Naqaa is used by other companies. New logo and icons. The slogan stays: Khalleeha Nadheefa \| خلّها نظيفة |
+| Sign in | One card on every device: username and password only, and the account decides which page opens. Join is for visitors; staff and partners use "Staff or partner? Request access" |
+| Judge account | Removed. The registered visitor demo is now **yasmin / Yasmin@2026** |
+| Home | Visitors see "Good to know before you go" tips instead of report numbers; signed-in visitors see **Your impact**; staff keep their numbers. Beaches and camps is a compact list |
+| Scan | On phones and tablets Scan opens the camera and reads the sign inside the app. On a laptop it explains why and shows a QR code to open Dirtna on a phone |
+| Reports | Up to 4 photos and 2 short videos (30 seconds) per report |
+| Map | Street map works again (Esri). Name labels no longer overlap. A test place near Al Warqa'a 1 for recording real tests, with a Test place badge |
+| Examples | Made-up reports show an **Example** badge, and the map says statuses come from example reports |
+| Footer and privacy | Clean footer without the leaf, and privacy opens inside the app |
+| Logo | Tapping the logo plays the opening screen again, then goes home |
+| Devices | Screens fit phone, tablet and laptop; the tab icon loads at once |
+| Link | The repository is now **dirtna-showcase**: yasminbudaham.github.io/dirtna-showcase. QR signs updated |
+| Team | Team name is now **Team Nakhla \| فريق نخلة** |
+| Videos | New demo video and how-to videos with the new name, logo and features |
+
 # Version 4 (12 Dec, afternoon) | النسخة 4
 
 | Area | Change |
