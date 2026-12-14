@@ -66,6 +66,8 @@ function upgradeUsers() {
   const gone = ["judge", "visitor"], n0 = DB.users.length; DB.users = DB.users.filter(u => !(u.demo && gone.includes(u.username))); if (DB.users.length !== n0) changed = true;
   DB.users.forEach(u => { if (!u.kind) { u.kind = "staff"; changed = true; } if (!u.status) { u.status = "active"; changed = true; } if (!u.roles) { u.roles = []; changed = true; } });
   DIRTNA.demoAccounts.filter(d => !DB.users.some(u => u.username === d.username)).forEach(d => { DB.users.push(makeDemoUser(d)); changed = true; });
+  if (!DB.v7) { const fix = x => typeof x === "string" ? (/^data:/.test(x) ? x : x.replace(/Naqaa/g, "Dirtna").replace(/NAQAA/g, "DIRTNA").replace(/نقاء/g, "ديرتنا")) : Array.isArray(x) ? x.map(fix) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "hash" ? v : fix(v)])) : x;
+    DB.users = fix(DB.users); DB.reports = fix(DB.reports); DIRTNA.demoReports.forEach((d, i) => { const r = DB.reports.find(x => x.demo && x.place === d.place && x.type === d.type); if (d.by && r && !r.reporter) r.reporter = d.by; }); DB.v7 = true; changed = true; }
   if (changed) save();
 }
 function seed() {
@@ -73,6 +75,7 @@ function seed() {
   DIRTNA.demoReports.forEach(d => {
     const at = new Date(Date.now() - d.hoursAgo * 3600e3).toISOString();
     const r = newReport({ place: d.place, type: d.type, note: d.note }, at);
+    if (d.by) r.reporter = d.by; // two example reports belong to the demo visitor, so My reports is not empty
     const order = ["received", "checked", "onway", "cleared"];
     for (let i = 1; i <= order.indexOf(d.status); i++) {
       const t = new Date(new Date(at).getTime() + i * 40 * 60000).toISOString();
@@ -115,7 +118,7 @@ function when(iso) {
 }
 function toast(title, body) {
   const d = document.createElement("div"); d.className = "toast";
-  d.innerHTML = `<img src="assets/app-icon-64.png" alt=""><div><b>${esc(title)}</b><span>${esc(body || "")}</span></div>`;
+  d.innerHTML = `<img src="assets/tab-v7-64.png" alt=""><div><b>${esc(title)}</b><span>${esc(body || "")}</span></div>`;
   $("toasts").prepend(d); setTimeout(() => d.remove(), 5000);
 }
 function modal(html) { $("layer").innerHTML = `<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`; }
@@ -164,13 +167,15 @@ function route() {
 }
 function nav(active) {
   const se = S.session;
-  const items = [["home", "home", "Home", "الرئيسية"], ["report", "camera", "Report", "بلّغ"], ["track", "search", "Track", "تتبع"]];
+  /* visitors report and track; the field team works from My tasks; admins and partners follow everything from their own pages */
+  const items = [["home", "home", "Home", "الرئيسية"]];
+  if (!se || se.role === "visitor") items.push(["report", "camera", "Report", "بلّغ"], ["track", "search", "Track", "تتبع"]);
   if (!se) items.push(["login", "login", "Sign in", "الدخول"]);
   else if (se.role === "visitor") items.push(["me", "user", "My account", "حسابي"]);
   else if (se.role === "team") items.push(["team", "tasks", "My tasks", "مهامي"], ["signs", "qr", "QR signs", "لوحات QR"]);
   else if (se.role === "partner") items.push(["partner", "users", "Partner view", "عرض الشريك"]);
   else items.push(["admin", "control", "Control room", "غرفة التحكم"], ["signs", "qr", "QR signs", "لوحات QR"]);
-  const link = ([k, i, en, ar]) => `<a href="#/${k === "home" ? "" : k}" class="${active === k ? "on" : ""}" ${active === k ? 'aria-current="page"' : ""}>${ic(i)}<span>${t(en, ar)}</span></a>`;
+  const link = ([k, i, en, ar]) => `<a href="#/${k === "home" ? "" : k}" ${k === "track" ? `onclick="event.preventDefault();trackModal()"` : ""} class="${active === k ? "on" : ""}" ${active === k ? 'aria-current="page"' : ""}>${ic(i)}<span>${t(en, ar)}</span></a>`;
   $("navlinks").innerHTML = items.map(link).join("");
   $("tools").innerHTML = `<button class="langbtn" onclick="setLang('${S.lang === "ar" ? "en" : "ar"}')" aria-label="${S.lang === "ar" ? "English" : "العربية"}">${ic("globe")}<span lang="${S.lang === "ar" ? "en" : "ar"}">${S.lang === "ar" ? "English" : "عربي"}</span></button>` +
     (se ? `<button class="iconbtn" onclick="logout()" title="${t("Log out", "خروج")}" aria-label="${t("Log out", "خروج")}">${ic("logout")}</button>` : "");
@@ -208,6 +213,31 @@ window.addEventListener("storage", e => { if (e.key === "nq_db") { DB = store.ge
 const F = { place: "", type: "", note: "", photos: [], videos: [], phone: "" };
 
 /* ---------- views ---------- */
+/* ---------- track pop-up: the DR- part is fixed, people type only the number ---------- */
+function codeBox(id, val, go) { return `<label class="codebox" for="${id}"><span class="cpre" aria-hidden="true">DR-</span><input id="${id}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" value="${esc(val || "")}" placeholder="1004" aria-label="${t("Report number after DR-", "رقم البلاغ بعد DR-")}" oninput="this.value=this.value.replace(/\\D/g,'')" onkeydown="if(event.key==='Enter'){${go}}"></label>`; }
+function trackModal(num) {
+  const mine = isVisitor() ? DB.reports.filter(r => r.reporter === me().username).slice(-3).reverse() : [];
+  modal(`<div class="trk"><span class="hic">${ic("search", "big")}</span><h2>${t("Track your report", "تتبع بلاغك")}</h2><p class="note">${t("Type only the number of your report.", "اكتب رقم البلاغ فقط.")}</p>
+    <div class="trkrow">${codeBox("trk", num, "trackFind()")}<button class="btn" onclick="trackFind()">${t("Track", "تتبع")}</button></div><div id="trkres"></div>
+    ${mine.length ? `<p class="note" style="margin-bottom:4px">${t("Your latest reports", "آخر بلاغاتك")}</p>${mine.map(r => `<button class="trkmine" onclick="$('trk').value='${r.code.slice(3)}';trackFind()"><b>${esc(r.code)}</b><span>${esc(typeLabel(r))} · ${esc(L(place(r.place)))}</span>${badge(r.status)}</button>`).join("")}` : isVisitor() ? "" : `<p class="note">${t("Lost the number? Join free and all your reports stay in one place.", "ضيّعت الرقم؟ سجّل مجاناً وتبقى كل بلاغاتك في مكان واحد.")}</p>`}</div>`);
+  setTimeout(() => { const i = $("trk"); if (i) { i.focus(); if (num) trackFind(); } }, 60);
+}
+function trackFind() {
+  const n = ($("trk").value || "").replace(/\D/g, ""), box = $("trkres"); if (!n) return toast("🔎", t("Type the report number.", "اكتب رقم البلاغ."));
+  const rep = DB.reports.find(x => x.code === "DR-" + n);
+  if (!rep) { box.innerHTML = `<p class="trkerr">${t(`No report DR-${n} on this device. Check the number.`, `لا يوجد بلاغ DR-${n} على هذا الجهاز. تأكد من الرقم.`)}</p>`; return; }
+  const idx = stIdx(rep.status), steps = rep.status === "rejected" ? "" : `<ol class="tsteps">${DIRTNA.status.map((s, i) => `<li class="${i < idx || rep.status === "cleared" ? "done" : i === idx ? "now" : ""}"><i></i>${esc(L(s))}</li>`).join("")}</ol>`;
+  box.innerHTML = `<div class="tcard"><div class="tchead"><span class="tic" style="color:${type(rep.type).color}">${ic(tIcon(rep.type))}</span><div><b>${esc(typeLabel(rep))}</b><small>${esc(rep.code)} · ${esc(L(place(rep.place)))} · ${when(rep.createdAt)}</small></div>${badge(rep.status)}</div>${steps}
+    <a class="btn sm ghost" href="#/track/${rep.code}" onclick="closeModal()">${t("Full details and photos", "كل التفاصيل والصور")} ${ic("arrow")}</a></div>`;
+}
+/* signed-in visitors: their reports first, then a button for a new one */
+function myReportsList() {
+  const u = me(), mine = DB.reports.filter(r => r.reporter === u.username).slice().reverse(), done = mine.filter(r => r.status === "cleared").length;
+  const row = r => `<a class="myrep" href="#/track/${r.code}"><span class="tic" style="color:${type(r.type).color}">${ic(tIcon(r.type))}</span><div><b>${esc(typeLabel(r))}</b><small>${esc(r.code)} · ${esc(L(place(r.place)))}</small><small>${ic("clock")} ${t("Sent", "أُرسل")} ${when(r.createdAt)}${r.history.length > 1 ? " · " + t("last update", "آخر تحديث") + " " + when(r.history[r.history.length - 1].at) : ""}</small></div>${badge(r.status)}</a>`;
+  return `<div class="card myreps"><div class="myrhead"><div><h2 style="margin:0">${ic("receipt")} ${t("My reports", "بلاغاتي")}</h2><p class="note" style="margin:2px 0 0">${t(`${mine.length} sent · ${done} cleared · ${mine.length - done - mine.filter(r => r.status === "rejected").length} in progress`, `${mine.length} مرسلة · ${done} تمت معالجتها · ${mine.length - done - mine.filter(r => r.status === "rejected").length} قيد المعالجة`)}</p></div>
+    <button class="btn green" onclick="F.newMode=true;render()">${ic("camera")} ${t("Report something new", "بلّغ عن شيء جديد")}</button></div>
+    ${mine.length ? mine.map(row).join("") : `<div class="empty"><p>${t("No reports yet. When you see rubbish, a fire left burning or an injured animal, report it here.", "لا توجد بلاغات بعد. إذا شفت نفايات أو ناراً مشتعلة أو حيواناً مصاباً، بلّغ هنا.")}</p></div>`}</div>`;
+}
 const VIEWS = {
   home() {
     const R = DB.reports, open = R.filter(r => !["cleared", "rejected"].includes(r.status)).length;
@@ -236,7 +266,7 @@ const VIEWS = {
     const plist = DIRTNA.places.map(p => { const st = placeStatus(p.id); return `<a class="pchip ${st.cls}" href="#/report?p=${p.id}" title="${t("Report here", "بلّغ هنا")}"><span class="pk">${ic(kindIcon(p))}</span><span class="pn"><b>${esc(L(p))}</b>${p.test ? `<em class="testb">${t("Test place", "مكان للتجربة")}</em>` : ""}</span><span class="pst"><i style="background:${ST[st.cls].c}"></i>${esc(t(...ST[st.cls].pub))}</span></a>`; }).join("");
     return `<section class="hero"><div class="herotxt"><h1>${t("See it? Snap it. We'll clear it.", "شفتها؟ صوّرها. وخلّها نظيفة.")}</h1>
       <p>${t("Rubbish, a fire pit left burning, or an injured animal at a beach or desert camp in Al Dhafra? Scan the Dirtna QR sign there, send a photo in under a minute, and follow it until it is cleared. No app needed, no account needed.", "نفايات، موقد نار مشتعل، أو حيوان مصاب في شاطئ أو مخيم صحراوي في الظفرة؟ امسح لوحة ديرتنا في المكان، أرسل صورة خلال أقل من دقيقة، وتابع البلاغ حتى تتم المعالجة. بدون تطبيق، ولا يلزم حساب.")}</p>
-      <div class="herobtns"><button class="btn green" onclick="snapNow()">${ic("camera")} ${t("Report now", "بلّغ الآن")}</button> <a class="btn ghost" href="#/track">${t("Track my report", "تتبع بلاغي")}</a></div></div>
+      ${staff ? `<div class="herobtns"><a class="btn green" href="${{ admin: "#/admin", team: "#/team", partner: "#/partner" }[S.session.role]}">${ic("arrow")} ${t({ admin: "Go to the control room", team: "Go to my tasks", partner: "Go to the partner view" }[S.session.role], { admin: "إلى غرفة التحكم", team: "إلى مهامي", partner: "إلى عرض الشريك" }[S.session.role])}</a></div>` : `<div class="herobtns"><button class="btn green" onclick="snapNow()">${ic("camera")} ${t("Report now", "بلّغ الآن")}</button> <button class="btn ghost" onclick="trackModal()">${t("Track my report", "تتبع بلاغي")}</button></div>`}</div>
       <img src="assets/logo-loader.webp" alt="Dirtna | ديرتنا - Khalleeha Nadheefa">
       <button class="scrollhint" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})" aria-label="${t("See how it works", "شاهد كيف يعمل")}"><span>${t("How it works", "كيف يعمل")}</span>${ic("down")}</button></section>
     <h2 class="sect" id="how">${t("How it works", "كيف يعمل")}</h2>
@@ -252,7 +282,9 @@ const VIEWS = {
   },
 
   report(r) {
-    if (r.q.p && place(r.q.p) && F.fromSign !== r.q.p && !F.picking) { F.place = r.q.p; F.fromSign = r.q.p; }
+    if (S.session && S.session.role !== "visitor") { setTimeout(() => location.replace({ admin: "#/admin", team: "#/team", partner: "#/partner" }[S.session.role]), 0); return ""; }
+    if (r.q.p && place(r.q.p) && F.fromSign !== r.q.p && !F.picking) { F.place = r.q.p; F.fromSign = r.q.p; F.newMode = true; }
+    if (isVisitor() && !F.newMode) return myReportsList();
     const p = place(F.place);
     return `<div class="card rep"><div class="repcol">
       ${p ? `<div class="placebar"><span class="pbic">${ic(kindIcon(p))}</span> <div><span class="note">${t("You are at", "أنت في")}</span><br><b>${esc(L(p))}</b></div><button type="button" class="chgbtn" onclick="changePlace()">${ic("edit")} ${t("Change place", "غيّر المكان")}</button></div>`
@@ -273,7 +305,7 @@ const VIEWS = {
       <label>${t("Mobile, if the team may call you (optional)", "رقم الجوال إذا أردت تواصل الفريق (اختياري)")}</label>
       <input id="phone" inputmode="tel" value="${esc(F.phone || (isVisitor() ? me().mobile || "" : ""))}" placeholder="05x xxx xxxx">
       <p class="note" style="margin-top:4px">${ic("lock")} ${t("Your mobile is seen only by the admins and the team handling this report, and only to update you about it.", "رقمك يراه المشرفون والفريق المسؤول عن هذا البلاغ فقط، ولتحديثك بخصوصه فقط.")}</p>
-      ${isVisitor() ? `<p class="note">${ic("user")} ${t(`Signed in as ${esc(me().name)}. This report will be saved to your account.`, `مسجّل باسم ${esc(me().name)}. سيُحفظ هذا البلاغ في حسابك.`)}</p>` : ""}
+      ${isVisitor() ? `<button type="button" class="linkbtn" onclick="F.newMode=false;render()">${ic("arrow", "flip")} ${t("Back to my reports", "رجوع لبلاغاتي")}</button><p class="note">${ic("user")} ${t(`Signed in as ${esc(me().name)}. This report will be saved to your account.`, `مسجّل باسم ${esc(me().name)}. سيُحفظ هذا البلاغ في حسابك.`)}</p>` : ""}
       <button class="btn big green" style="margin-top:14px" onclick="sendReport()">${t("Send report", "إرسال البلاغ")}</button>
       <p class="note" style="text-align:center;margin-bottom:0">${t("No app and no account needed. You will get a reference number to follow your report.", "بدون تطبيق ولا يلزم حساب. ستحصل على رقم لمتابعة بلاغك.")}</p></div></div>`;
   },
@@ -294,6 +326,7 @@ const VIEWS = {
   track(r) {
     const code = (r.arg || "").toUpperCase();
     const rep = code && DB.reports.find(x => x.code === code);
+    if (!rep) { setTimeout(() => trackModal(code ? code.replace(/^DR-?/, "") : ""), 30); return VIEWS.home(r); }
     const form = `<div class="card" style="max-width:560px;margin:0 auto"><h2>${ic("search")} ${t("Track a report", "تتبع بلاغ")}</h2>
       <div style="display:flex;gap:8px"><input id="code" placeholder="DR-1004" value="${esc(code)}"><button class="btn" onclick="location.hash='#/track/'+document.getElementById('code').value.trim().toUpperCase()">${t("Track", "تتبع")}</button></div>
       ${code && !rep ? `<p class="note" style="color:#c0392b">${t("No report with this number on this device.", "لا يوجد بلاغ بهذا الرقم على هذا الجهاز.")}</p>` : ""}</div>`;
@@ -302,7 +335,8 @@ const VIEWS = {
     const tl = rep.status === "rejected" ? `<li class="done"><b>${stName("rejected")}</b><small>${esc((rep.history[rep.history.length - 1] || {}).note || "")}</small></li>` :
       DIRTNA.status.map((s, i) => { const h = rep.history.filter(x => x.status === s.id).pop();
         return `<li class="${i < idx ? "done" : i === idx ? (s.id === "cleared" ? "done" : "now") : ""}"><b>${esc(L(s))}</b>${h ? `<small>${when(h.at)}${h.by && s.id !== "received" ? " · " + esc(h.by) : ""}${h.note ? " · " + esc(h.note) : ""}</small>` : ""}</li>`; }).join("");
-    return form + `<div class="card" style="max-width:560px;margin:14px auto 0"><div class="row" style="display:flex;gap:8px;align-items:center"><b style="font-size:20px" class="tline"><span style="color:${type(rep.type).color}">${ic(tIcon(rep.type))}</span> ${esc(typeLabel(rep))}</b><span style="margin-inline-start:auto">${badge(rep.status)}</span></div>
+    const head = `<div class="trkhead"><h2 style="margin:0">${ic("search")} ${t("Report", "البلاغ")} ${esc(rep.code)}</h2><button class="btn sm ghost" onclick="trackModal()">${ic("search")} ${t("Track another", "تتبع بلاغاً آخر")}</button></div>`;
+    return head + `<div class="card" style="max-width:560px;margin:14px auto 0"><div class="row" style="display:flex;gap:8px;align-items:center"><b style="font-size:20px" class="tline"><span style="color:${type(rep.type).color}">${ic(tIcon(rep.type))}</span> ${esc(typeLabel(rep))}</b><span style="margin-inline-start:auto">${badge(rep.status)}</span></div>
       <div class="note">${esc(rep.code)} · ${esc(L(place(rep.place)))} · ${when(rep.createdAt)}${exTag(rep)}</div>
       ${rep.note ? `<p>${esc(rep.note)}</p>` : ""}<ul class="timeline">${tl}</ul>
       <div class="gallery">${gallery(rep)}</div>
@@ -420,7 +454,7 @@ function howFollow() {
   modal(`<div class="how wide"><span class="hic">${ic("check", "big")}</span><h2>${t("Follow it until it is cleared", "تابعه لين تتم معالجته")}</h2>
     <ol class="followdemo">${steps}</ol>
     <div class="fstats"><div><b>${done.length}</b><span>${t("reports cleared", "بلاغات تمت معالجتها")}</span></div><div><b>${avg ? (avg < 48 ? avg + " " + t("h", "س") : Math.round(avg / 24) + " " + t("days", "أيام")) : "-"}</b><span>${t("average time to clear", "متوسط وقت المعالجة")}</span></div><div><b>${ic("image")}</b><span>${t("you see the after photo", "تشوف صورة بعد التنظيف")}</span></div></div>
-    <label>${t("Your reference number", "رقم البلاغ")}</label><div style="display:flex;gap:8px"><input id="trk" placeholder="DR-1001" onkeydown="if(event.key==='Enter'){closeModal();location.hash='#/track/'+this.value.trim().toUpperCase()}"><button class="btn" onclick="const v=$('trk').value.trim().toUpperCase();closeModal();location.hash='#/track/'+v">${ic("search")} ${t("Track", "تتبع")}</button></div>
+    <label>${t("Your reference number", "رقم البلاغ")}</label><div style="display:flex;gap:8px">${codeBox("trk", "", "const v=$('trk').value;closeModal();trackModal(v)")}<button class="btn" onclick="const v=$('trk').value;closeModal();trackModal(v)">${ic("search")} ${t("Track", "تتبع")}</button></div>
     ${mine.length ? `<div class="row"><a class="btn ghost" href="#/me" onclick="closeModal()">${ic("user")} ${t(`My ${mine.length} reports`, `بلاغاتي (${mine.length})`)}</a></div>` : `<p class="note">${t("Lost the number? Join free and all your reports stay in one place.", "ضيّعت الرقم؟ سجّل مجاناً وتبقى كل بلاغاتك في مكان واحد.")}</p>`}</div>`);
 }
 function latest(f) {
@@ -542,14 +576,14 @@ function welcome(role) {
     admin: () => { const w = R.filter(r => r.status === "received").length, p = DB.users.filter(x => x.status === "pending").length; return [t(`${greet()}, ${first}`, `${greet()} يا ${first}`), t(`${w} reports wait for checking, ${open.filter(r => r.urgent).length} urgent. ${p} accounts wait for approval.`, `${w} بلاغات بانتظار التحقق، و${open.filter(r => r.urgent).length} عاجلة. و${p} حسابات بانتظار الموافقة.`), `<button class="btn" onclick="closeModal()">${ic("control")} ${t("Open the control room", "افتح غرفة التحكم")}</button>`]; },
     partner: () => [t(`Welcome, ${u.org || first}`, `أهلاً ${u.org || first}`), t(`${open.length} reports open now, ${R.filter(r => r.status === "cleared").length} cleared.`, `${open.length} بلاغات مفتوحة الآن، و${R.filter(r => r.status === "cleared").length} تمت معالجتها.`), `<button class="btn" onclick="closeModal()">${ic("users")} ${t("Open partner view", "افتح عرض الشريك")}</button>`]
   }[role]();
-  modal(`<div class="welcome"><div class="wic">${ic(ROLES[role].i, "big")}</div><div class="note">${t(ROLES[role].en, ROLES[role].ar)}</div><h2>${body[0]}</h2><p>${body[1]}</p><div class="row" style="justify-content:center">${body[2]}</div></div>`);
+  modal(`<div class="welcome"><div class="wic">${ic(ROLES[role].i, "big")}</div>${role === "visitor" ? "" : `<div class="note">${t(ROLES[role].en, ROLES[role].ar)}</div>`}<h2>${body[0]}</h2><p>${body[1]}</p><div class="row" style="justify-content:center">${body[2]}</div></div>`);
 }
 function logout() { closeModal(); S.session = null; store.set("nq_session", null); location.hash = "#/"; render(); }
 VIEWS.me = function () {
   const u = me(); if (!u || S.session.role !== "visitor") return VIEWS.login();
   const mine = DB.reports.filter(r => r.reporter === u.username).slice().reverse();
   const cleared = mine.filter(r => r.status === "cleared").length, places = new Set(mine.map(r => r.place)).size;
-  return `<div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${ic("user")} ${esc(u.name)}</h2><span class="note">@${esc(u.username)} · ${t("visitor account", "حساب زائر")}</span>
+  return `<div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${ic("user")} ${esc(u.name)}</h2><span class="note">@${esc(u.username)}</span>
       <a class="btn green sm" style="margin-inline-start:auto" href="#/report">${ic("camera")} ${t("New report", "بلاغ جديد")}</a></div>
     <div class="kpis" style="margin-top:12px"><div class="kpi"><b>${mine.length}</b>${t("reports sent", "بلاغات مرسلة")}</div><div class="kpi"><b>${cleared}</b>${t("cleared thanks to you", "تمت معالجتها بفضلك")}</div><div class="kpi"><b>${places}</b>${t("places helped", "أماكن ساعدت فيها")}</div></div>
     <label>${t("Mobile (optional, filled in on your reports)", "الجوال (اختياري، يُعبأ في بلاغاتك)")}</label>
@@ -646,7 +680,7 @@ async function sendReport() {
   const r = newReport(Object.assign({}, F, { reporter: isVisitor() ? me().username : null }));
   for (let i = 0; i < F.videos.length; i++) { try { await IDB.put(r.code + "-v" + i, F.videos[i].blob); r.videos++; } catch (e) {} }
   save();
-  S.justSent = r.code;
+  S.justSent = r.code; F.newMode = false;
   F.videos.forEach(v => URL.revokeObjectURL(v.url));
   Object.assign(F, { place: "", type: "", note: "", photos: [], videos: [], phone: "", what: "", picking: false });
   location.hash = "#/sent/" + r.code;

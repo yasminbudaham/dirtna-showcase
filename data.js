@@ -41,8 +41,8 @@ const DIRTNA = {
     { name: "Yasmin Budaham",        username: "yasmin",   password: "Yasmin@2026", kind: "visitor", mobile: "" }
   ],
   demoReports: [
-    { place: "ruwais", type: "rubbish", note: "Plastic bags and bottles near the shaded seats.", hoursAgo: 30, status: "cleared", afterNote: "3 bags collected." },
-    { place: "moreeb", type: "fire",    note: "Fire pit left burning after a camp, near the parking.", hoursAgo: 5, status: "onway" },
+    { place: "ruwais", type: "rubbish", note: "Plastic bags and bottles near the shaded seats.", hoursAgo: 30, status: "cleared", afterNote: "3 bags collected.", by: "yasmin" },
+    { place: "moreeb", type: "fire",    note: "Fire pit left burning after a camp, near the parking.", hoursAgo: 5, status: "onway", by: "yasmin" },
     { place: "mirfa",  type: "animal",  note: "Turtle on the sand, not moving much.", hoursAgo: 2, status: "checked" },
     { place: "hameem", type: "rubbish", note: "Camp left with food waste and cans.", hoursAgo: 1, status: "received" }
   ]

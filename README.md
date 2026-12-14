@@ -48,7 +48,7 @@ At Check-in 2 the users were visitors, field teams and admins. **Registered visi
 The map uses the real Al Dhafra coastline. Visitors only see whether a place is **clean** or **being cleaned**; staff see the full details. Street and satellite views open when online, and any place opens in Google Maps with directions. Tap the colours or Beach / Desert camp to filter the map.
 
 ### Flows by type of user
-Each page shows what that user can see and do, with its own flow and screenshot:
+Each page has its own flow chart (in the same style as the main chart), what that user can see and do, and a screenshot:
 - [Visitor (guest, no account)](docs/flows/visitor.md)
 - [Registered visitor](docs/flows/registered-visitor.md)
 - [Field team member](docs/flows/field-team.md)
@@ -79,10 +79,11 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | **Update** | 12&nbsp;Dec | Real coastline map (clean or being cleaned for visitors), one sign-in page with "I am a", partner organisations, a welcome card for each user type, reference number shown once with copy, image and WhatsApp, new Arabic font and loader. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 13&nbsp;Dec | Renamed from Naqaa to Dirtna with a new logo. One sign-in card (username and password only), in-app QR scanner on phones, up to 4 photos and 2 videos per report, tips for visitors and Your impact for registered visitors, Example badges, test place, street map fixed, in-app privacy page, phone/tablet/laptop fit. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 14&nbsp;Dec | Version 6: Change place works on the report page; Other opens a box to write what it is; the 4 home boxes each do something different (Scan, Snap, Team acts with live numbers, Follow); transparent tab icon; Arabic menu starts from Home on the right. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Update** | 14&nbsp;Dec (night) | Version 7: track pop-up with a fixed DR- prefix; My reports first for signed-in visitors; menus by account (field team, admin and partner without Report and Track); the map stays under pop-ups; old Naqaa names renamed; shared database ready in `config.js`. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Next** | 14&#8209;19&nbsp;Dec | Shared online database, surveys at the souq, pilot with real QR signs, first real numbers. |
 
-**Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, tracking with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts, partner view, staff approval.
-**Planned:** shared online database (reports reach other phones), alerts to teams, pilot with real signs, numbers for the municipality. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf).
+**Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared database ready to switch on.
+**Planned:** shared online database (reports reach other phones), alerts to teams, pilot with real signs, numbers for the municipality. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
 ## Project files
 | What | Link |
@@ -94,8 +95,9 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Dirtna_Guide_for_Judges.docx](docs/Dirtna_Guide_for_Judges.docx) |
-| What changed (12 and 13 Dec) | [docs/CHANGES.md](docs/CHANGES.md) |
-| Database plan | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) |
+| What changed (each version) | [docs/CHANGES.md](docs/CHANGES.md) |
+| Database plan | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) · how to switch it on: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md) |
+| Messages idea (phase 2) | [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md) |
 | QR signs for 7 places | [docs/QR_Signs_Dirtna.pdf](docs/QR_Signs_Dirtna.pdf) · [images](docs/qr/) |
 | Evidence log (real contacts and tests) | [docs/evidence-log.csv](docs/evidence-log.csv) |
 | Sources | [docs/SOURCES.md](docs/SOURCES.md) |
