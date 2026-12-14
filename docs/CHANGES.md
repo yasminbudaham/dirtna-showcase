@@ -1,3 +1,12 @@
+# Version 6 (14 Dec) | النسخة 6
+
+| Area | Change |
+|---|---|
+| Report | **Change place** is now a button that works, and keeps what you already typed. Choosing **Other** opens a box to write what it is (required), and it shows on the report as "Other: ..." for the visitor, admins and the team |
+| Home | The 4 boxes each do something different: **Scan** opens the camera, **Snap** shows what you can report (tap one to start with it chosen), **Team acts** shows each team and how many reports they are working on, **Follow** shows how a report moves, the average time to clear, and a box for your reference number. No step numbers: start with any of them |
+| Look | Tab icon with a transparent background. In Arabic the menu keeps its place and starts from Home on the right |
+| Videos | New demo video and how-to videos for Version 6 |
+
 # Version 5 (13 Dec) | النسخة 5
 
 | Area | Change |

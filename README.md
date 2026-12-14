@@ -78,6 +78,7 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | **Update** | 11&nbsp;Dec | Optional visitor accounts, staff approval by admin with roles and teams, flowchart, updated proposal. Visitors still report without an account. |
 | **Update** | 12&nbsp;Dec | Real coastline map (clean or being cleaned for visitors), one sign-in page with "I am a", partner organisations, a welcome card for each user type, reference number shown once with copy, image and WhatsApp, new Arabic font and loader. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 13&nbsp;Dec | Renamed from Naqaa to Dirtna with a new logo. One sign-in card (username and password only), in-app QR scanner on phones, up to 4 photos and 2 videos per report, tips for visitors and Your impact for registered visitors, Example badges, test place, street map fixed, in-app privacy page, phone/tablet/laptop fit. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Update** | 14&nbsp;Dec | Version 6: Change place works on the report page; Other opens a box to write what it is; the 4 home boxes each do something different (Scan, Snap, Team acts with live numbers, Follow); transparent tab icon; Arabic menu starts from Home on the right. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Next** | 14&#8209;19&nbsp;Dec | Shared online database, surveys at the souq, pilot with real QR signs, first real numbers. |
 
 **Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, tracking with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts, partner view, staff approval.
@@ -89,7 +90,7 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | Live prototype | https://yasminbudaham.github.io/dirtna-showcase/ |
 | Demo video (1 minute) | [docs/Dirtna_Demo_Video.mp4](docs/Dirtna_Demo_Video.mp4) |
 | How-to videos: visitor, field team, admin, registered visitor | [docs/videos/](docs/videos/) |
-| Proposal (updated 12 Dec, renamed 13 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
+| Proposal (updated 14 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Dirtna_Guide_for_Judges.docx](docs/Dirtna_Guide_for_Judges.docx) |

@@ -391,3 +391,33 @@ html.dev-desktop .step:hover{transform:translateY(-2px)}
 img,video,svg{max-width:100%}
 @media (max-width:420px){.segs{grid-template-columns:1fr}.seg{flex-direction:row;justify-content:center}.impnums b{font-size:24px}}
 @media (max-width:420px){.pchip .pst{white-space:normal;max-width:42%;text-align:end;line-height:1.2}}
+
+/* v6: in Arabic the menu keeps its place, but reads from the right (Home first on the right) */
+html[dir=rtl] .top nav{direction:rtl;margin-left:auto;margin-right:0}
+html[dir=rtl] .bnav{direction:rtl}
+.step .sn{display:none}
+
+/* ===== 14 Dec: report form and home boxes ===== */
+.chgbtn{margin-inline-start:auto;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:20px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}
+.chgbtn:hover{background:var(--teal);color:#fff}
+.otherbox{background:#f4f7f5;border:1px dashed #9cc3b4;border-radius:14px;padding:4px 12px 12px;margin-top:8px;animation:popIn .25s ease-out}.otherbox[hidden]{display:none}
+@keyframes popIn{from{transform:scale(.97);opacity:0}}
+.req{color:#b23b2e}
+.modal .box:has(.how.wide){max-width:640px}
+.snapgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;text-align:start}@media(max-width:520px){.snapgrid{grid-template-columns:1fr}}
+.snapcard{position:relative;display:flex;flex-direction:column;gap:4px;align-items:flex-start;border:2px solid var(--line);border-top:5px solid var(--tc);background:#fff;border-radius:16px;padding:12px;font:inherit;text-align:start;cursor:pointer;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.snapcard:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,94,90,.14)}
+.snapcard .sci{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--tc) 14%,#fff);color:var(--tc);display:flex;align-items:center;justify-content:center}
+.snapcard small{color:var(--muted);font-size:14px;line-height:1.35}.steam{font-size:13px;color:var(--teal);display:inline-flex;gap:4px;align-items:center;margin-top:auto}.steam .ic{width:14px;height:14px}
+.surg{position:absolute;top:10px;inset-inline-end:10px;background:#c0392b;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}
+.route{display:flex;align-items:center;gap:4px;margin:12px 0}.route span{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--teal);flex:none}.route small{font-size:12px;color:var(--muted)}
+.route i{flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--teal),#2E8B57);opacity:.5}
+.teamcard{border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;text-align:start;background:linear-gradient(110deg,#f3f8f6,#fff)}.teamcard.wildlife{background:linear-gradient(110deg,#f5f0f8,#fff)}
+.tch{display:flex;gap:10px;align-items:center}.tch small{display:block;color:var(--muted);font-size:14px}.tci{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.wildlife .tci{background:#7d3c98}
+.tnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}.tnums b{display:block;font-size:24px;color:var(--teal)}.tnums span{font-size:13px;color:var(--muted)}
+.followdemo{display:flex;list-style:none;padding:0;margin:14px 0}.followdemo li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.25;animation:fstep 3.6s var(--d) infinite}
+.followdemo li span{width:42px;height:42px;border-radius:50%;background:#2E8B57;color:#fff;display:flex;align-items:center;justify-content:center;z-index:1}.followdemo small{font-size:13px}
+.followdemo li::after{content:"";position:absolute;top:20px;left:50%;width:100%;height:3px;background:#2E8B57}.followdemo li:last-child::after{display:none}html[dir=rtl] .followdemo li::after{left:auto;right:50%}
+@keyframes fstep{0%,8%{opacity:.25;transform:scale(.9)}18%,85%{opacity:1;transform:scale(1)}100%{opacity:.25}}
+.fstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}.fstats div{background:#f3f8f6;border-radius:12px;padding:8px}.fstats b{display:block;font-size:22px;color:var(--teal)}.fstats span{font-size:13px;color:var(--muted)}
+.how label{text-align:start}

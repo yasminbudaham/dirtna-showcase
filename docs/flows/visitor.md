@@ -17,6 +17,7 @@ flowchart LR
 - Their own report, only with its reference number
 
 ## What they can do
+- Change the place with **Change place**; choose **Other** and write what it is
 - Scan the QR sign at the place (the place is filled in)
 - Report: type, note, up to 4 photos and 2 short videos, optional mobile
 - Copy, save as image or WhatsApp the reference number (shown once)

@@ -1,5 +1,5 @@
 // Keeps Dirtna working offline after the first visit.
-const CACHE = "dirtna-v7";
+const CACHE = "dirtna-v8";
 const FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "vendor/qrcode.js", "manifest.json", "assets/app-icon-64.png", "assets/logo-full.png", "assets/logo-loader.webp", "assets/logo-header.webp", "vendor/jsQR.js", "assets/app-icon-192.png", "map.js", "icons.js", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   "fonts/el-messiri-arabic-400-normal.woff2", "fonts/el-messiri-arabic-700-normal.woff2", "fonts/tajawal-arabic-400-normal.woff2", "fonts/tajawal-arabic-500-normal.woff2", "fonts/tajawal-arabic-700-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
