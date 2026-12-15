@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirtna - Feedback | رأيك</title>
+<link rel="icon" type="image/png" href="../assets/tab-v8-64.png">
+<meta name="robots" content="noindex">
+<style>
+:root{--c:#0F5E5A;--bg:#faf6ef;--ink:#2b211b;--line:#e4d8c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Times New Roman",Times,serif}
+header{background:var(--c);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;background:#fff;border-radius:12px;padding:3px}
+header h1{font-size:20px;margin:0;flex:1}
+#lang{background:#fff;color:var(--c);border:0;border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.q{font-weight:bold;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:1px solid var(--line);border-radius:22px;padding:7px 14px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.opts input:checked + span{color:var(--c);font-weight:bold}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}
+.stars{display:flex;gap:6px;font-size:30px}
+.stars button{background:none;border:0;cursor:pointer;color:#d9cbb3;font-size:30px;padding:0}
+.stars button.on{color:#e0a100}
+.note{color:#6b5d50;font-size:15px}
+.btn{background:var(--c);color:#fff;border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:bold;width:100%;cursor:pointer}
+.btn[disabled]{opacity:.6}
+.err{color:#9a3b2e;font-weight:bold}
+.done{text-align:center}
+.done .big{font-size:52px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="../assets/tab-v8-192.png" alt=""><h1 data-en="Dirtna - your feedback" data-ar="ديرتنا - رأيك">ديرتنا - رأيك</h1><button id="lang" type="button">English</button></header>
+<main>
+<form id="f">
+<div class="card"><p data-en="Thank you for trying Dirtna. This takes about 2 minutes. No sign-in, and please don't write your name or number." data-ar="شكراً لتجربتك ديرتنا. ياخذ حوالي دقيقتين. بدون تسجيل دخول، ورجاءً لا تكتب اسمك أو رقمك.">شكراً لتجربتك ديرتنا. ياخذ حوالي دقيقتين. بدون تسجيل دخول، ورجاءً لا تكتب اسمك أو رقمك.</p></div>
+<div id="qs"></div>
+<div class="card"><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="ok" required style="margin-top:6px"><span data-en="I agree that my answers can be used in this hackathon project, without my name or number." data-ar="أوافق على استخدام إجاباتي في مشروع الهاكاثون، بدون اسمي أو رقمي.">أوافق على استخدام إجاباتي في مشروع الهاكاثون، بدون اسمي أو رقمي.</span></label></div>
+<p id="err" class="err" hidden></p>
+<button class="btn" id="send" type="submit" data-en="Send my feedback" data-ar="أرسل رأيي">أرسل رأيي</button>
+<p class="note" data-en="Answers are saved in the project's test database. Don't write private details." data-ar="الإجابات تُحفظ في قاعدة بيانات المشروع التجريبية. لا تكتب معلومات خاصة.">الإجابات تُحفظ في قاعدة بيانات المشروع التجريبية. لا تكتب معلومات خاصة.</p>
+</form>
+<div id="done" class="card done" hidden><div class="big">🌴</div><h2 data-en="Thank you!" data-ar="شكراً لك!">شكراً لك!</h2><p data-en="Your feedback was sent. Your reference:" data-ar="تم إرسال رأيك. رقم المرجع:">تم إرسال رأيك. رقم المرجع:</p><p><b id="ref"></b></p><p><a href="../" data-en="Back to Dirtna" data-ar="رجوع إلى ديرتنا">رجوع إلى ديرتنا</a></p></div>
+</main>
+<script src="../config.js"></script>
+<script>
+const Q = [{"id": "tried", "type": "one", "en": "Did you send a report and track it?", "ar": "هل أرسلت بلاغ وتابعته؟", "opts": [["Yes", "نعم"], ["Partly", "جزئياً"], ["No", "لا"]]}, {"id": "ease", "type": "stars", "en": "How easy was it overall? (1 to 5)", "ar": "كم كان سهل بشكل عام؟ (من 1 إلى 5)"}, {"id": "easy", "type": "text", "en": "What was easy?", "ar": "شو كان سهل؟"}, {"id": "hard", "type": "text", "en": "What was hard or confusing?", "ar": "شو كان صعب أو محيّر؟"}, {"id": "would_report", "type": "one", "en": "If you saw a Dirtna QR sign at a beach or desert camp, would you report with it?", "ar": "لو شفت لوحة QR لديرتنا في شاطئ أو مخيم، بتبلّغ فيها؟", "opts": [["Yes", "نعم"], ["Maybe", "ربما"], ["No", "لا"]]}, {"id": "why", "type": "text", "en": "What would make you report, or not report?", "ar": "شو بيخليك تبلّغ أو ما تبلّغ؟"}, {"id": "other", "type": "text", "en": "Anything else?", "ar": "شي ثاني تحب تقوله؟"}];
+let lang = "ar"; const A = {};
+const t = (en, ar) => lang === "ar" ? ar : en;
+function draw() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-en]").forEach(e => e.textContent = lang === "ar" ? e.dataset.ar : e.dataset.en);
+  document.getElementById("lang").textContent = lang === "ar" ? "English" : "عربي";
+  document.getElementById("qs").innerHTML = Q.map(q => {
+    let body = "";
+    if (q.type === "one" || q.type === "many") body = `<div class="opts">${q.opts.map(o => `<label><input type="${q.type === "one" ? "radio" : "checkbox"}" name="${q.id}" value="${o[0]}" ${[].concat(A[q.id] || []).includes(o[0]) ? "checked" : ""}><span>${t(o[0], o[1])}</span></label>`).join("")}</div>`;
+    if (q.type === "stars") body = `<div class="stars">${[1,2,3,4,5].map(n => `<button type="button" data-n="${n}" class="${(A[q.id] || 0) >= n ? "on" : ""}" aria-label="${n}">★</button>`).join("")}</div>`;
+    if (q.type === "text") body = `<textarea name="${q.id}">${A[q.id] || ""}</textarea>`;
+    return `<div class="card" data-q="${q.id}"><p class="q">${t(q.en, q.ar)}</p>${body}</div>`;
+  }).join("");
+  document.querySelectorAll("[data-q]").forEach(card => { const id = card.dataset.q, q = Q.find(x => x.id === id);
+    card.querySelectorAll("input").forEach(i => i.onchange = () => { A[id] = q.type === "one" ? i.value : [...card.querySelectorAll("input:checked")].map(x => x.value); });
+    card.querySelectorAll("textarea").forEach(i => i.oninput = () => A[id] = i.value);
+    card.querySelectorAll(".stars button").forEach(b => b.onclick = () => { A[id] = +b.dataset.n; draw(); }); });
+}
+document.getElementById("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; draw(); };
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault(); const err = document.getElementById("err"), btn = document.getElementById("send"); err.hidden = true;
+  if (!Object.keys(A).some(k => [].concat(A[k]).join("").trim())) { err.textContent = t("Please answer at least one question.", "رجاءً جاوب على سؤال واحد على الأقل."); err.hidden = false; return; }
+  const C = window.CLOUD_CONFIG || {};
+  if (!C.url || !C.key) { err.textContent = t("Sending is not set up yet. Please send your answers on WhatsApp instead.", "الإرسال غير مفعّل حالياً. رجاءً أرسل إجاباتك على واتساب."); err.hidden = false; return; }
+  const id = "fb-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), now = new Date().toISOString();
+  const v = Object.assign({ id, at: now, lang, device: /Mobi|Android|iPhone/.test(navigator.userAgent) ? "phone" : "computer", consent: true }, A);
+  const H = { apikey: C.key, "Content-Type": "application/json", Prefer: "return=minimal" }; if (/^eyJ/.test(C.key)) H.Authorization = "Bearer " + C.key;
+  btn.disabled = true;
+  try {
+    const r = await fetch(C.url.replace(/\/+$/, "") + "/rest/v1/items", { method: "POST", headers: H, body: JSON.stringify([{ app: C.app, kind: "feedback", id, data: { o: Date.now(), v } }]) });
+    if (!r.ok) throw new Error(r.status);
+    document.getElementById("f").hidden = true; document.getElementById("done").hidden = false; document.getElementById("ref").textContent = id.toUpperCase(); scrollTo(0, 0);
+  } catch (x) { btn.disabled = false; err.textContent = t("It couldn't be sent. Check your internet and try again.", "ما تم الإرسال. تأكد من الإنترنت وحاول مرة ثانية."); err.hidden = false; }
+};
+if (/[?&]lang=en/.test(location.search)) lang = "en";
+draw();
+</script>
+</body>
+</html>

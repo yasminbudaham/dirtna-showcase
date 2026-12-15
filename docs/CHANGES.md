@@ -14,6 +14,17 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
 
+# Version 9.1 (15 Dec, afternoon) | النسخة 9.1
+
+| What changed | Why |
+|---|---|
+| **Videos updated**: the demo video and the 4 how-to videos show the latest screens (feedback form at the end) | So the videos match the app |
+| **Feedback form** at https://yasminbudaham.github.io/dirtna-showcase/feedback/: no sign-in, English and Arabic, no names or numbers, with a consent tick. Answers are saved in the shared database (kind "feedback") | So friends who test can send their feedback the same way |
+| **Survey removed**: the field survey app and the plan for souq surveys were taken out of the app, README and proposal | The souq visit did not happen; testing is now with real people remotely |
+| **Proposal updated** to what really happened (Versions 4 to 9, shared database on from 15 Dec, remote testing) | So the plan matches the facts |
+
+نموذج آراء بدون تسجيل دخول، وحذف الاستبيان، وتحديث المقترح حسب ما تم فعلاً.
+
 # Version 8 (15 Dec, midday) | النسخة 8
 
 | What changed | Why |
