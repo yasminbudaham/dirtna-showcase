@@ -10,8 +10,8 @@
 - `manifest.json` + `sw.js` install on phones and work offline after the first visit
 
 ## Where data is saved
-- Today: in the browser of each device (localStorage, key `nq_db`). Reports, accounts and statuses stay on that device. Passwords are scrambled with SHA-256.
-- Next: a shared online database (Supabase), so reports reach the teams' phones and accounts work on any phone. The account types (guest, registered visitor, field team, admin, partner) and the admin approval step carry over as they are. Full plan: [DATABASE_PLAN.md](DATABASE_PLAN.md).
+- Since 15 Dec: a shared online database (Supabase, `cloud.js`), so a report sent on one phone reaches the team's phone within seconds. Each device also keeps a copy in the browser (localStorage, key `nq_db`), so it still opens offline. Passwords are scrambled with SHA-256. Setup: [DATABASE_SETUP.md](DATABASE_SETUP.md) · plan: [DATABASE_PLAN.md](DATABASE_PLAN.md).
+- Version 11 adds to each report: `confirmed` (a visitor said it is clean) and `reopened` (a visitor reopened it with a photo).
 
 ## Run it
 - **On a computer:** double-click `index.html`, or open the live link.

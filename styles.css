@@ -484,3 +484,28 @@ html,body{overflow-x:clip}
 .howfoot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
 .howfoot div{background:#fff;border:1px dashed #d8c8ad;border-radius:16px;padding:12px}.howfoot span{font-size:24px}.howfoot b{display:block}.howfoot p{margin:4px 0 0;font-size:14px;color:#6b5d50}
 @media (max-width:640px){.howarrow{display:none}.howbig{flex-basis:44%}}
+
+/* v11: form rules and errors on the form */
+.pwrules{list-style:none;margin:6px 0 0;padding:0;font-size:14px;line-height:1.7;color:#777}
+.pwrules li:before{content:"○ "}.pwrules li.ok{color:#2e7d32}.pwrules li.ok:before{content:"✓ "}.pwrules li.no{color:#c0392b}.pwrules li.no:before{content:"✗ "}
+.unrule{margin:4px 0 0}input.good{border-color:#2e7d32!important}input.bad{border-color:#c0392b!important}
+.ferr{margin:12px 0 0;background:#fdecea;border:1px solid #e0a39b;color:#8a1f11;border-radius:12px;padding:10px 12px;font-size:15px}.ferr b{display:block}.ferr a{color:#8a1f11;text-decoration:underline}
+/* v11: Is it really clean? */
+.cleanbox{margin:12px 0 0;padding:14px;border:2px solid #0F5E5A;border-radius:14px;background:#eef7f5;text-align:center}.cleanbox b{font-size:18px;display:block}
+.cleanbox.ok{border-color:#2e8b57;background:#eaf6ee;color:#2e8b57;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.cleanbox.ok b{font-size:16px;display:inline}
+.tag-ok{background:#2e8b57;color:#fff;border-radius:20px;padding:2px 8px;font-size:12px;margin-inline-start:6px}
+.ropics{display:flex;gap:8px;margin:6px 0}.ropics img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+/* v11: Guardian card */
+.khatm .kpass{background:linear-gradient(135deg,#0F5E5A,#2e8b57);color:#fff;border-radius:22px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.khatm .kpass:after{content:"🐢";position:absolute;right:-14px;bottom:-34px;font-size:130px;opacity:.15}
+.khatm .kpass h1{color:#fff;margin:2px 0}.khatm .kpass p{margin:10px 0 0}.khatm .kpass small{opacity:.85;letter-spacing:1px}
+.kcode{font:700 22px "Courier New",monospace;letter-spacing:3px;background:rgba(255,255,255,.18);display:inline-block;padding:4px 10px;border-radius:8px;margin-top:6px}
+.kstamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.kst{aspect-ratio:1;border-radius:50%;border:3px solid #0F5E5A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;transform:rotate(var(--r,-6deg));color:#0F5E5A;background:#fff;text-decoration:none;overflow:hidden}
+.kst img{width:46px;height:46px;border-radius:50%;object-fit:cover}.kst .kic svg{width:34px;height:34px}
+.kst{min-width:0}.kst b{font-size:12px;line-height:1.1;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.kst small{max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.kst small{font-size:11px;color:#4d7c78}.kst.e{border:2px dashed #ccc;color:#aaa;transform:none;font-size:12px}
+.kbar{height:10px;background:#eee;border-radius:6px;overflow:hidden;margin:6px 0}.kbar i{display:block;height:100%;background:#0F5E5A}
+.krw{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e5e5e5}.krw>div{flex:1}.krw b{display:block}.ki{font-size:28px}
+.klock{font:700 13px Arial;background:#eee;border-radius:20px;padding:4px 10px;color:#555;white-space:nowrap}.klock.ok{background:#2e7d32;color:#fff}
+.kpromo{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#0F5E5A,#2e8b57);color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:12px;text-decoration:none}
+.kpromo span{flex:1}.kpromo b{display:block;font-size:18px}.kpromo small{opacity:.9}

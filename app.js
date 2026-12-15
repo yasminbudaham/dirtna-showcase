@@ -71,6 +71,8 @@ function upgradeUsers() {
   if (!DB.v93b) { DIRTNA.demoReports.filter(d => d.oldNote).forEach(d => { const r = DB.reports.find(x => x.demo && x.note === d.oldNote && !(x.photos || []).length); if (r) { r.note = d.note; r.photos = d.photos.slice(); r.photo = d.photos[0]; } });
     DIRTNA.demoReports.filter(d => d.v93 && !DB.reports.some(r => r.note === d.note)).forEach(addDemoReport); DB.v93 = DB.v93b = true; changed = true; }
   if (!DB.v93) { DIRTNA.demoReports.filter(d => d.v93 && !DB.reports.some(r => r.note === d.note)).forEach(addDemoReport); DB.v93 = true; changed = true; }
+  if (!DB.v11) { DIRTNA.demoReports.filter(d => d.v11 && !DB.reports.some(r => r.note === d.note)).forEach(addDemoReport);
+    DB.v11 = true; changed = true; }
   if (changed) save();
 }
 /* one example report, with its steps up to its status */
@@ -84,6 +86,7 @@ function addDemoReport(d) {
     r.history.push({ status: order[i], at: t, by: i === 1 ? "Admin" : L(DIRTNA.teams[r.team], "en"), note: order[i] === "cleared" ? d.afterNote || "" : "" });
     r.status = order[i];
   }
+  if (d.confirmed && r.status === "cleared") { const c = new Date(new Date(r.history[r.history.length - 1].at).getTime() + 3 * 3600e3).toISOString(); r.confirmed = { at: c, by: d.by || "" }; r.history.push({ status: "cleared", at: c, by: "Visitor", note: "Visitor confirmed it is clean" }); }
   r.demo = true; return r;
 }
 function seed() {
@@ -177,7 +180,7 @@ function nav(active) {
   const items = [["home", "home", "Home", "الرئيسية"], ["how", "info", "How it works", "كيف تعمل"]];
   if (!se || se.role === "visitor") items.push(["report", "camera", "Report", "بلّغ"], ["track", "search", "Track", "تتبع"]);
   if (!se) items.push(["login", "login", "Sign in", "الدخول"]);
-  else if (se.role === "visitor") items.push(["me", "user", "My account", "حسابي"]);
+  else if (se.role === "visitor") items.push(["me", "user", "My account", "حسابي"], ["guardian", "shield", "Guardian card", "بطاقة الحارس"]);
   else if (se.role === "team") items.push(["team", "tasks", "My tasks", "مهامي"], ["signs", "qr", "QR signs", "لوحات QR"]);
   else if (se.role === "partner") items.push(["partner", "users", "Partner view", "عرض الشريك"]);
   else items.push(["admin", "control", "Control room", "غرفة التحكم"], ["signs", "qr", "QR signs", "لوحات QR"]);
@@ -185,7 +188,7 @@ function nav(active) {
   $("navlinks").innerHTML = items.map(link).join("");
   $("tools").innerHTML = `<button class="langbtn" onclick="setLang('${S.lang === "ar" ? "en" : "ar"}')" aria-label="${S.lang === "ar" ? "English" : "العربية"}">${ic("globe")}<span lang="${S.lang === "ar" ? "en" : "ar"}">${S.lang === "ar" ? "English" : "عربي"}</span></button>` +
     (se ? `<button class="iconbtn" onclick="logout()" title="${t("Log out", "خروج")}" aria-label="${t("Log out", "خروج")}">${ic("logout")}</button>` : "");
-  $("bnav").innerHTML = items.slice(0, 5).map(link).join("");
+  $("bnav").innerHTML = items.filter(x => x[0] !== "guardian").slice(0, 5).map(link).join("");
 }
 function render() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
@@ -234,7 +237,39 @@ function trackFind() {
   if (!rep) { box.innerHTML = `<p class="trkerr">${t(`No report DR-${n} on this device. Check the number.`, `لا يوجد بلاغ DR-${n} على هذا الجهاز. تأكد من الرقم.`)}</p>`; return; }
   const idx = stIdx(rep.status), steps = rep.status === "rejected" ? "" : `<ol class="tsteps">${DIRTNA.status.map((s, i) => `<li class="${i < idx || rep.status === "cleared" ? "done" : i === idx ? "now" : ""}"><i></i>${esc(L(s))}</li>`).join("")}</ol>`;
   box.innerHTML = `<div class="tcard"><div class="tchead"><span class="tic" style="color:${type(rep.type).color}">${ic(tIcon(rep.type))}</span><div><b>${esc(typeLabel(rep))}</b><small>${esc(rep.code)} · ${esc(L(place(rep.place)))} · ${when(rep.createdAt)}</small></div>${badge(rep.status)}</div>${steps}
-    <a class="btn sm ghost" href="#/track/${rep.code}" onclick="closeModal()">${t("Full details and photos", "كل التفاصيل والصور")} ${ic("arrow")}</a></div>`;
+    <a class="btn sm ghost" href="#/track/${rep.code}" onclick="closeModal()">${t("Full details and photos", "كل التفاصيل والصور")} ${ic("arrow")}</a></div>${cleanBox(rep)}`;
+}
+/* v11: "Is it really clean?" The visitor confirms the clean-up, or reopens the report with a photo */
+function cleanBox(rep) {
+  if (rep.status !== "cleared") return "";
+  if (rep.confirmed) return `<div class="cleanbox ok">${ic("check")} <b>${t("Confirmed clean by a visitor", "زائر أكّد إن المكان نظيف")}</b><small>${when(rep.confirmed.at)}</small></div>`;
+  return `<div class="cleanbox"><b>${t("Is it really clean now?", "هل صار المكان نظيف فعلاً؟")}</b><p class="note">${t("The team says this place is cleared. If you were there, you can tell us.", "الفريق يقول إن المكان تمت معالجته. إذا كنت هناك، تقدر تخبرنا.")}</p>
+    <button class="btn green w" onclick="confirmClean('${rep.code}')">✅ ${t("Yes, it is clean", "نعم، صار نظيف")}</button>
+    <button class="btn ghost w" style="margin-top:8px" onclick="reopenAsk('${rep.code}')">${ic("camera")} ${t("Still dirty: reopen with a photo", "لسا موسخ: أعد فتح البلاغ مع صورة")}</button></div>`;
+}
+function confirmClean(code) {
+  const r = DB.reports.find(x => x.code === code); if (!r) return;
+  r.confirmed = { at: new Date().toISOString(), by: me() ? me().username : "" }; r.history.push({ status: "cleared", at: r.confirmed.at, by: t("Visitor", "زائر"), note: t("Visitor confirmed it is clean", "الزائر أكّد إن المكان نظيف") });
+  save(); toast("💚", t("Thank you! The place is marked as confirmed clean.", "شكراً لك! تم تسجيل المكان كنظيف ومؤكد.")); closeModal(); render();
+}
+let REOPEN = [];
+function reopenAsk(code) {
+  const r = DB.reports.find(x => x.code === code); if (!r) return; REOPEN = [];
+  modal(`<h2>${ic("camera")} ${t("Reopen this report", "إعادة فتح البلاغ")}</h2><p class="note">${esc(r.code)} · ${esc(L(place(r.place)))} · ${esc(typeLabel(r))}. ${t("The team will see it again at the top of their list.", "الفريق بيشوفه مرة ثانية في أعلى القائمة.")}</p>
+    <label>${t("What is still there?", "وش اللي باقي؟")}</label><select id="roWhy"><option value="still">${t("Some of it is still there", "جزء منه لسا موجود")}</option><option value="new">${t("New rubbish since the clean-up", "نفايات جديدة بعد التنظيف")}</option><option value="fire">${t("The fire pit is still not cleared", "موقد النار لسا ما تنظف")}</option><option value="animal">${t("The animal still needs help", "الحيوان لسا يحتاج مساعدة")}</option></select>
+    <label>${t("Add a photo now", "أضف صورة الآن")} <span class="req">*</span></label><div class="ropics" id="roPics"></div>
+    <input id="roIn" type="file" accept="image/*" capture="environment" hidden onchange="reopenPic(this)"><button type="button" class="btn ghost" onclick="$('roIn').click()">${ic("camera")} ${t("Take or choose a photo", "صوّر أو اختر صورة")}</button>
+    <label>${t("Note (optional)", "ملاحظة (اختياري)")}</label><input id="roNote" maxlength="200">
+    <button class="btn green w" style="margin-top:12px" onclick="reopenSend('${code}')">${t("Send: reopen", "أرسل: إعادة فتح")} ${esc(r.code)}</button>`);
+}
+async function reopenPic(inp) { for (const f of [...inp.files].slice(0, 2)) { try { REOPEN.push(await compress(f, 900)); } catch (e) {} } REOPEN = REOPEN.slice(0, 2); $("roPics").innerHTML = REOPEN.map(x => `<img src="${x}" alt="">`).join(""); inp.value = ""; }
+function reopenSend(code) {
+  const r = DB.reports.find(x => x.code === code); if (!r) return;
+  if (!REOPEN.length) return toast("📷", t("Please add a photo, so the team can see what is still there.", "أضف صورة عشان يشوف الفريق اللي باقي."));
+  const why = $("roWhy"), note = ($("roNote").value || "").trim().slice(0, 200), at = new Date().toISOString();
+  r.status = "checked"; r.reopened = (r.reopened || 0) + 1; r.reopenAt = at; delete r.confirmed;
+  r.photos = (r.photos || []).concat(REOPEN); r.history.push({ status: "checked", at, by: t("Visitor", "زائر"), note: t("Reopened by a visitor", "أعاد زائر فتح البلاغ") + ": " + why.options[why.selectedIndex].text + (note ? " · " + note : "") });
+  REOPEN = []; save(); closeModal(); toast("📨", t("Reopened. The team sees it at the top of their list.", "تمت إعادة الفتح. الفريق يشوفه في أعلى القائمة.")); render();
 }
 /* signed-in visitors: their reports first, then a button for a new one */
 function myReportsList() {
@@ -346,14 +381,14 @@ const VIEWS = {
       <div class="note">${esc(rep.code)} · ${esc(L(place(rep.place)))} · ${when(rep.createdAt)}${exTag(rep)}</div>
       ${rep.note ? `<p>${esc(rep.note)}</p>` : ""}<ul class="timeline">${tl}</ul>
       <div class="gallery">${gallery(rep)}</div>
-      ${rep.status === "cleared" ? `<p style="text-align:center;font-size:19px;color:#2e8b57"><b>${t("Thank you for keeping Al Dhafra clean! 💚", "شكراً لأنك ساهمت في نظافة الظفرة! 💚")}</b></p>` : ""}</div>`;
+      ${rep.status === "cleared" ? `<p style="text-align:center;font-size:19px;color:#2e8b57"><b>${t("Thank you for keeping Al Dhafra clean! 💚", "شكراً لأنك ساهمت في نظافة الظفرة! 💚")}</b></p>${cleanBox(rep)}` : ""}</div>`;
   },
 
   team() {
     const u = me(); if (!u || S.session.role !== "team") return VIEWS.login();
     S.team = u.team;
     const tm = DIRTNA.teams[S.team];
-    const tasks = DB.reports.filter(r => r.team === S.team && ["checked", "onway"].includes(r.status)).sort((a, b) => b.urgent - a.urgent);
+    const tasks = DB.reports.filter(r => r.team === S.team && ["checked", "onway"].includes(r.status)).sort((a, b) => (!!b.reopened - !!a.reopened) || (b.urgent - a.urgent));
     const done = DB.reports.filter(r => r.team === S.team && r.status === "cleared").length;
     return `<div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${ic("team")} ${esc(L(tm))}</h2><span class="note">${tasks.length} ${t("open tasks", "مهام مفتوحة")} · ${done} ${t("cleared", "منجزة")}</span><span class="note" style="margin-inline-start:auto">${ic("user")} ${esc(me().name)}</span></div></div>
       ${tasks.length ? tasks.map(r => item(r, `<div class="row" style="margin-top:10px">${r.status === "checked" ? `<button class="btn sand" onclick="teamAct('${r.code}','onway')">${ic("truck")} ${t("On my way", "في الطريق")}</button>` : ""}<button class="btn green" onclick="clearModal('${r.code}')">${ic("check")} ${t("Mark cleared", "تمت المعالجة")}</button>${r.phone ? `<a class="btn ghost" href="tel:${esc(r.phone)}">${ic("phone")} ${t("Call visitor", "اتصل بالزائر")}</a>` : ""}</div>`)).join("")
@@ -366,7 +401,8 @@ const VIEWS = {
     const clearedR = R.filter(r => r.status === "cleared");
     const avg = clearedR.length ? clearedR.reduce((a, r) => { const c = r.history.find(h => h.status === "cleared"); return a + (new Date(c.at) - new Date(r.createdAt)); }, 0) / clearedR.length / 3600e3 : 0;
     const tab = S.adminTab;
-    const list = tab === "action" ? R.filter(r => r.status === "received") : tab === "open" ? open : tab === "cleared" ? clearedR : R;
+    const list0 = tab === "action" ? R.filter(r => r.status === "received") : tab === "open" ? open : tab === "cleared" ? clearedR : R;
+    const list = list0.slice().sort((a, b) => (!!(a.reopened && a.status !== "cleared") - !!(b.reopened && b.status !== "cleared"))); /* shown newest first, so reopened ones end up on top */
     return `<div class="kpis"><div class="kpi"><b>${R.length}</b>${t("all reports", "كل البلاغات")}</div><div class="kpi bad"><b>${R.filter(r => r.status === "received").length}</b>${t("waiting for check", "بانتظار التحقق")}</div><div class="kpi bad"><b>${open.filter(r => r.urgent).length}</b>${t("urgent open", "عاجلة مفتوحة")}</div><div class="kpi"><b>${clearedR.length}</b>${t("cleared", "تمت معالجتها")}</div><div class="kpi"><b>${avg ? avg.toFixed(1) + " h" : "-"}</b>${t("average time to clear", "متوسط وقت المعالجة")}</div></div>
     <div class="g2"><div>
       <div class="tabs">${[["action", "Needs check", "بحاجة للتحقق"], ["open", "Open", "مفتوحة"], ["cleared", "Cleared", "منجزة"], ["all", "All", "الكل"], ["accounts", "Accounts", "الحسابات"]].map(([k, en, ar]) => `<button class="tab ${tab === k ? "on" : ""}" onclick="S.adminTab='${k}';render()">${t(en, ar)}</button>`).join("")}</div>
@@ -525,8 +561,8 @@ VIEWS.privacy = function () {
 VIEWS.login = function () {
   const mode = S.staffReq ? "staff" : S.showRegister ? "join" : "in", k = S.loginKind && S.loginKind !== "visitor" ? S.loginKind : "team";
   const tabs = `<div class="authtabs"><button class="${mode === "in" ? "on" : ""}" onclick="S.showRegister=false;S.staffReq=false;render()">${t("Sign in", "الدخول")}</button><button class="${mode === "join" ? "on" : ""}" onclick="S.showRegister=true;S.staffReq=false;render()">${t("Join free", "سجّل مجاناً")}</button></div>`;
-  const user = `<label>${t("Username", "اسم المستخدم")}</label><input id="lUser" autocomplete="username" autocapitalize="none" spellcheck="false">`;
-  const pass = ev => `<label>${t("Password", "كلمة المرور")}</label><div class="pw"><input id="lPass" type="password" autocomplete="${mode === "in" ? "current-password" : "new-password"}" onkeydown="if(event.key==='Enter')${ev}"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>`;
+  const user = `<label>${t("Username", "اسم المستخدم")}</label><input id="lUser" autocomplete="username" autocapitalize="none" spellcheck="false"${mode === "in" ? "" : ` oninput="unHint(this)"`}>${mode === "in" ? "" : unRule()}`;
+  const pass = ev => `<label>${t("Password", "كلمة المرور")}</label><div class="pw"><input id="lPass" type="password"${mode === "in" ? "" : ` oninput="pwCheck()"`} autocomplete="${mode === "in" ? "current-password" : "new-password"}" onkeydown="if(event.key==='Enter')${ev}"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>${mode === "in" ? "" : pwRules()}`;
   let head, body;
   if (mode === "in") {
     head = [ic("lock", "big"), t("Welcome back", "أهلاً بعودتك"), t("Sign in with your username and password. Dirtna opens the right page for your account.", "ادخل باسم المستخدم وكلمة المرور. ديرتنا يفتح الصفحة المناسبة لحسابك.")];
@@ -556,22 +592,34 @@ VIEWS.login = function () {
 function doLogin() {
   const un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value;
   const u = (DB.users || []).find(x => x.username === un);
-  if (!u || u.hash !== hashPw(un, pw)) return toast(t("Sign in", "الدخول"), t("Wrong username or password.", "اسم المستخدم أو كلمة المرور غير صحيحة."));
-  if (u.status === "pending") return toast(t("Not approved yet", "لم تتم الموافقة بعد"), t("An admin still needs to approve your request.", "ما زال طلبك بانتظار موافقة المشرف."));
-  if (u.status === "disabled") return toast(t("Account stopped", "الحساب موقوف"), t("This account was stopped by an admin.", "تم إيقاف هذا الحساب من المشرف."));
+  if (!un || !pw) return formErr(t("Almost there", "باقي خطوة"), t("Write your username and password.", "اكتب اسم المستخدم وكلمة المرور."));
+  if (!u || u.hash !== hashPw(un, pw)) { $("lUser").classList.add("bad"); return formErr(t("We could not sign you in.", "ما قدرنا ندخلك."), t(`The username or password is not right. Usernames are small English letters, 3 to 20. No account yet? <a href="#/login" onclick="S.showRegister=true;S.staffReq=false;render();return false">Join free</a>, or report without an account.`, `اسم المستخدم أو كلمة المرور غير صحيحة. اسم المستخدم حروف إنجليزية صغيرة من 3 إلى 20. ما عندك حساب؟ <a href="#/login" onclick="S.showRegister=true;S.staffReq=false;render();return false">سجّل مجاناً</a>، أو بلّغ بدون حساب.`)); }
+  if (u.status === "pending") return formErr(t("Not approved yet", "لم تتم الموافقة بعد"), t("An admin still needs to approve your request.", "ما زال طلبك بانتظار موافقة المشرف."));
+  if (u.status === "disabled") return formErr(t("Account stopped", "الحساب موقوف"), t("This account was stopped by an admin.", "تم إيقاف هذا الحساب من المشرف."));
   if (u.kind === "visitor") return startAs(un, "visitor");
   const roles = ["admin", "team", "partner"].filter(r => u.roles.includes(r));
   if (!roles.length) return toast("⚠️", t("This account has no access yet. Ask an admin.", "هذا الحساب ما له صلاحية بعد. تواصل مع المشرف."));
   if (roles.length > 1) return chooseRole(u);
   startAs(un, roles[0]);
 }
+/* v11: rules and errors shown on the form itself */
+const PW_RULES = [[p => p.length >= 8, "8 characters or more", "8 أحرف أو أكثر"], [p => /[A-Z]/.test(p), "A capital letter", "حرف كبير"], [p => /[0-9]/.test(p), "A number", "رقم"]];
+function pwRules() { return `<ul class="pwrules" id="pwr">${PW_RULES.map(r => `<li>${t(r[1], r[2])}</li>`).join("")}</ul>`; }
+function pwCheck() { const p = ($("lPass") || {}).value || "", ul = $("pwr"); if (!ul) return; [...ul.children].forEach((li, i) => li.className = p ? (PW_RULES[i][0](p) ? "ok" : "no") : ""); }
+function unRule() { return `<p class="note unrule">${t("Small English letters and numbers, 3 to 20. Example: mirfa.walker", "حروف إنجليزية صغيرة وأرقام، من 3 إلى 20. مثال: mirfa.walker")}</p>`; }
+function unHint(i) { const v = i.value.trim().toLowerCase(), ok = /^[a-z0-9._-]{3,20}$/.test(v); i.classList.toggle("good", ok); i.classList.toggle("bad", !!v && !ok); }
+function formErr(title, msg) {
+  const f = document.querySelector(".authform"); if (!f) return toast(title, msg);
+  let box = $("ferr"); if (!box) { box = document.createElement("div"); box.id = "ferr"; box.className = "ferr"; const btn = [...f.querySelectorAll(".btn.w")].pop(); btn ? btn.before(box) : f.appendChild(box); }
+  box.innerHTML = `<b>${title}</b><span>${msg}</span>`; box.scrollIntoView({ block: "center", behavior: "smooth" });
+}
 function doRegister() {
   const staff = !!S.staffReq, k = staff ? (S.loginKind && S.loginKind !== "visitor" ? S.loginKind : "team") : "visitor";
   const name = $("rName").value.trim(), un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value;
-  if (!name || !un || !pw) return toast(t("Almost there", "باقي خطوة"), t("Fill in name, username and password.", "اكتب الاسم واسم المستخدم وكلمة المرور."));
-  if (!/^[a-z0-9._-]{3,20}$/.test(un)) return toast(t("Username", "اسم المستخدم"), t("Use 3 to 20 English letters or numbers.", "استخدم من 3 إلى 20 حرفاً إنجليزياً أو رقماً."));
-  if (pw.length < 6) return toast(t("Password", "كلمة المرور"), t("At least 6 characters.", "6 أحرف على الأقل."));
-  if (DB.users.some(x => x.username === un)) return toast(t("Username", "اسم المستخدم"), t("This username is taken.", "اسم المستخدم مستخدم من قبل."));
+  if (!name || !un || !pw) return formErr(t("Almost there", "باقي خطوة"), t("Fill in name, username and password.", "اكتب الاسم واسم المستخدم وكلمة المرور."));
+  if (!/^[a-z0-9._-]{3,20}$/.test(un)) return formErr(t("Username", "اسم المستخدم"), t("Use 3 to 20 small English letters or numbers.", "استخدم من 3 إلى 20 حرفاً إنجليزياً صغيراً أو رقماً."));
+  if (!PW_RULES.every(r => r[0](pw))) { pwCheck(); return formErr(t("Password", "كلمة المرور"), t("Your password needs every rule in green.", "كلمة المرور لازم تحقق كل الشروط باللون الأخضر.")); }
+  if (DB.users.some(x => x.username === un)) return formErr(t("Username", "اسم المستخدم"), t("This username is taken. Try another one.", "اسم المستخدم مستخدم. جرّب اسماً آخر."));
   const base = { name: name.slice(0, 60), username: un, hash: hashPw(un, pw), createdAt: new Date().toISOString() };
   S.showRegister = false; S.staffReq = false;
   if (k === "visitor") {
@@ -607,11 +655,30 @@ function welcome(role) {
   modal(`<div class="welcome"><div class="wic">${ic(ROLES[role].i, "big")}</div>${role === "visitor" ? "" : `<div class="note">${t(ROLES[role].en, ROLES[role].ar)}</div>`}<h2>${body[0]}</h2><p>${body[1]}</p><div class="row" style="justify-content:center">${body[2]}</div></div>`);
 }
 function logout() { closeModal(); S.session = null; store.set("nq_session", null); location.hash = "#/"; render(); }
+/* v11: Guardian card (بطاقة حارس الديرة): one place stamp for each place where your report was cleared */
+const GUARD_LEVELS = [[1, "🌱", "Friend of the Dhafra", "صديق الظفرة", "Your first cleared place.", "أول مكان تمت معالجته."], [3, "🐢", "Sea and sand guardian", "حارس البحر والرمل", "3 places cleared or an animal helped.", "3 أماكن تمت معالجتها أو حيوان تمت مساعدته."], [5, "🏜️", "Desert guardian", "حارس الصحراء", "5 places cleared. A thank-you card you can share.", "5 أماكن. بطاقة شكر تقدر تشاركها."], [8, "🌴", "Dhafra guardian", "حارس الظفرة", "8 places across beaches and desert.", "8 أماكن بين الشواطئ والصحراء."]];
+function guardStamps(un) {
+  const st = {}; DB.reports.filter(r => r.reporter === un && r.status === "cleared").forEach(r => { const c = r.history.filter(h => h.status === "cleared").pop() || {}; if (!st[r.place] || (r.type === "animal")) st[r.place] = { r, at: c.at || r.createdAt }; });
+  return Object.values(st).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+}
+VIEWS.guardian = function () {
+  const u = me(); if (!u || S.session.role !== "visitor") return `<div class="card"><h2>${ic("shield")} ${t("Guardian card", "بطاقة حارس الديرة")}</h2><p>${t("Join free to collect a stamp for every place you help clean. You can still report without an account.", "سجّل مجاناً لتجمع ختم لكل مكان تساعد في تنظيفه. وتقدر تبلّغ بدون حساب.")}</p><a class="btn green" href="#/login" onclick="S.showRegister=true;S.staffReq=false">${t("Join free", "سجّل مجاناً")}</a></div>`;
+  const ss = guardStamps(u.username), n = ss.length, code = "GD-" + (hashPw(u.username, "guard") + "").replace(/\W/g, "").slice(-4).toUpperCase(), slots = Math.max(6, Math.ceil((n + 1) / 3) * 3);
+  const open = DB.reports.filter(r => r.reporter === u.username && !["cleared", "rejected"].includes(r.status)).length;
+  return `<div class="khatm"><div class="kpass"><small>DIRTNA · ديرتنا</small><h1>${t("My Guardian card", "بطاقة حارس الديرة")}</h1><div class="kcode">${esc(code)}</div>
+    <p>${t("Get a place stamp each time your report is cleared. Confirm it is really clean to help the team.", "تحصل على ختم المكان كل ما تمت معالجة بلاغك. أكّد إنه صار نظيف عشان تساعد الفريق.")}</p></div>
+    <div class="card"><h2>${ic("pin")} ${t("Places I helped", "أماكن ساعدت فيها")} · ${n}</h2><div class="kstamps">${Array.from({ length: slots }, (_, i) => { const x = ss[i]; if (!x) return `<div class="kst e">${t("next place", "المكان القادم")}</div>`; const r = x.r, ph = (r.photos || []).find(p => /^data:image|\.jpe?g$|\.png$|\.webp$/i.test(p));
+      return `<a class="kst" style="--r:${[-8, 6, -4, 9, -10, 4][i % 6]}deg" href="#/track/${r.code}">${ph ? `<img src="${esc(ph)}" alt="">` : `<span class="kic">${ic(tIcon(r.type))}</span>`}<b>${esc(L(place(r.place)))}</b><small>${r.type === "animal" ? t("Animal helped", "حيوان تمت مساعدته") : t("Cleared", "تمت المعالجة")}${r.confirmed ? " ✓" : ""}</small></a>`; }).join("")}</div>
+      <p class="note">${open ? t(`${open} of your reports are still open. They become stamps when cleared.`, `${open} من بلاغاتك لسا مفتوحة. تصير أختام لما تتم معالجتها.`) : ""} ${t("Test reports. Photos marked AI are AI pictures.", "بلاغات تجريبية. الصور المكتوب عليها AI صور بالذكاء الاصطناعي.")}</p></div>
+    <div class="card"><h2>${ic("leaf")} ${t("Guardian levels", "مستويات الحارس")}</h2><div class="kbar"><i style="width:${Math.min(100, n / 8 * 100)}%"></i></div><p class="note">${Math.min(n, 8)} / 8 ${t("places", "أماكن")}</p>
+      ${GUARD_LEVELS.map(g => `<div class="krw"><span class="ki">${g[1]}</span><div><b>${t(g[2], g[3])}</b><span class="note">${t(g[4], g[5])}</span></div><span class="klock ${n >= g[0] ? "ok" : ""}">${n >= g[0] ? t("Done", "تم") : `${g[0]} ${t("places", "أماكن")}`}</span></div>`).join("")}</div>
+    <p class="note center">${t("Your card shows places only, never your name or mobile.", "بطاقتك تعرض الأماكن فقط، لا اسمك ولا رقمك.")}</p></div>`;
+};
 VIEWS.me = function () {
   const u = me(); if (!u || S.session.role !== "visitor") return VIEWS.login();
   const mine = DB.reports.filter(r => r.reporter === u.username).slice().reverse();
   const cleared = mine.filter(r => r.status === "cleared").length, places = new Set(mine.map(r => r.place)).size;
-  return `<div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${ic("user")} ${esc(u.name)}</h2><span class="note">@${esc(u.username)}</span>
+  return `<a class="kpromo" href="#/guardian">${ic("shield")}<span><b>${t("My Guardian card", "بطاقة حارس الديرة")}</b><small>${guardStamps(u.username).length} ${t("places helped · see your level", "أماكن ساعدت فيها · شوف مستواك")}</small></span>${ic("arrow")}</a><div class="card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${ic("user")} ${esc(u.name)}</h2><span class="note">@${esc(u.username)}</span>
       <a class="btn green sm" style="margin-inline-start:auto" href="#/report">${ic("camera")} ${t("New report", "بلاغ جديد")}</a></div>
     <div class="kpis" style="margin-top:12px"><div class="kpi"><b>${mine.length}</b>${t("reports sent", "بلاغات مرسلة")}</div><div class="kpi"><b>${cleared}</b>${t("cleared thanks to you", "تمت معالجتها بفضلك")}</div><div class="kpi"><b>${places}</b>${t("places helped", "أماكن ساعدت فيها")}</div></div>
     <label>${t("Mobile (optional, filled in on your reports)", "الجوال (اختياري، يُعبأ في بلاغاتك)")}</label>
@@ -656,7 +723,7 @@ function accountsTable() {
 }
 function item(r, actions, admin) {
   const tp = type(r.type), p = place(r.place);
-  return `<div class="item"><div class="row"><b style="font-size:17px" class="tline"><span style="color:${tp.color}">${ic(tIcon(r.type))}</span> ${esc(L(tp))}</b> · ${esc(L(p))}${exTag(r)} ${r.urgent ? `<span class="tag-urgent">${t("URGENT", "عاجل")}</span>` : ""}<span style="margin-inline-start:auto">${badge(r.status)}</span></div>
+  return `<div class="item"><div class="row"><b style="font-size:17px" class="tline"><span style="color:${tp.color}">${ic(tIcon(r.type))}</span> ${esc(L(tp))}</b> · ${esc(L(p))}${exTag(r)} ${r.urgent ? `<span class="tag-urgent">${t("URGENT", "عاجل")}</span>` : ""}${r.reopened && r.status !== "cleared" ? `<span class="tag-urgent" style="background:#8e44ad">${t("REOPENED BY VISITOR", "أعاده زائر")}</span>` : ""}${r.confirmed ? `<span class="tag-ok">✓ ${t("confirmed clean", "تأكد نظيف")}</span>` : ""}<span style="margin-inline-start:auto">${badge(r.status)}</span></div>
     <div class="meta">${esc(r.code)} · ${when(r.createdAt)}${admin ? " · " + t("team", "الفريق") + ": " + esc(L(DIRTNA.teams[r.team])) : ""}${r.phone && admin ? " · 📞 " + esc(r.phone) : ""}${r.reporter && admin ? " · 👤 " + esc((DB.users.find(u => u.username === r.reporter) || {}).name || r.reporter) : ""}</div>
     ${r.note ? `<div>${esc(r.note)}</div>` : ""}
     <div class="gallery">${gallery(r)}</div>${actions || ""}</div>`;

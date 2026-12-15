@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dirtna on a phone</title><link rel="icon" href="../favicon-v8.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Times New Roman",Georgia,serif;background:linear-gradient(135deg,#f6f1ea,#e9f2ef);min-height:100vh;color:#222}
+.row{display:flex;gap:40px;align-items:center;justify-content:center;padding:24px;flex-wrap:wrap}
+.side{width:360px;max-width:100%}.side img{height:64px}h1{color:#0F5E5A;font-size:36px;margin:6px 0 0}.sub{font-size:22px;color:#555;margin:2px 0 16px}
+.side button{display:block;width:100%;margin:7px 0;padding:11px 16px;border-radius:30px;border:2px solid #0F5E5A;background:#fff;color:#0F5E5A;font:19px "Times New Roman",serif;text-align:left;cursor:pointer}
+.side button:hover,.side button.on{background:#0F5E5A;color:#fff}
+.phone{width:410px;height:844px;border-radius:54px;background:#111;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;flex:none}
+.phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#111;border-radius:20px;z-index:3}
+iframe{width:382px;height:816px;border:0;border-radius:42px;background:#fff}.tip{font-size:15px;color:#555}.tip a{color:#0F5E5A}
+@media(max-width:700px){.phone{display:none}.side:after{content:"On a phone? Just open the app link: this page is for laptops.";display:block;margin-top:12px;color:#a33}}
+</style></head><body>
+<div class="row"><div class="side"><img src="../assets/logo-full.png" alt="Dirtna"><h1>Dirtna on a phone</h1><div class="sub">ديرتنا على الجوال</div>
+<button onclick="go('#/')">📷 Visitor: scan and report</button>
+<button onclick="go('#/');setTimeout(()=>A().trackModal(),300)">🔎 Track a report</button>
+<button onclick="as('yasmin','Yasmin@2026');setTimeout(()=>go('#/guardian'),900)">🛡️ Visitor: Guardian card</button>
+<button onclick="as('team','Team@2026')">🧹 Field team</button>
+<button onclick="as('wildlife','Wild@2026')">🐢 Wildlife team</button>
+<button onclick="as('admin','Admin@2026')">🛠 Admin</button>
+<button onclick="as('partner','Partner@2026')">🤝 Partner view</button>
+<button onclick="lang()">🌐 English | عربي</button>
+<p class="tip">Judges on a laptop see exactly what a visitor sees on a phone. It is the live app inside the frame, so every button works. Each button signs in with a public test account.</p><p class="tip"><a href="../index.html">Open the full app</a> · All data is test data.</p></div>
+<div class="phone"><iframe id="app" src="../index.html" title="Dirtna app"></iframe></div></div>
+<script>
+const A = () => document.getElementById("app").contentWindow;
+function mark(b) { document.querySelectorAll(".side button").forEach(x => x.classList.toggle("on", x === b)); }
+function go(h) { try { A().closeModal && A().closeModal(); } catch (e) {} A().location.hash = h; }
+function as(u, p) { const w = A(); try { w.logout && w.logout(); } catch (e) {} setTimeout(() => { w.location.hash = "#/login"; w.eval("S.showRegister=false;S.staffReq=false;render()");
+  setTimeout(() => { w.document.getElementById("lUser").value = u; w.document.getElementById("lPass").value = p; w.doLogin(); setTimeout(() => { try { w.closeModal(); } catch (e) {} }, 1400); }, 250); }, 200); }
+function lang() { A().eval("setLang(S.lang==='ar'?'en':'ar')"); }
+document.querySelectorAll(".side button").forEach(b => b.addEventListener("click", () => mark(b)));
+</script></body></html>

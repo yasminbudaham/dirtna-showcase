@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 11](#version-11-16-dec--النسخة-11) | 16 Dec | "Is it really clean?" confirm or reopen, Guardian card, sign-in errors and rules on the form, phone view for laptops |
 | [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (DR- fixed), My reports first, menus by account, map under pop-ups, shared database ready, new videos and flow charts |
 | [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Change place, Other with a text box, 4 home boxes that each do something, transparent tab icon, Arabic menu order |
 | [Version 5](#version-5-13-dec--النسخة-5) | 13 Dec | Naqaa renamed to Dirtna, one sign-in card, in-app QR scanner, photos and videos, tips, Your impact |
@@ -13,6 +14,21 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 11 (16 Dec) | النسخة 11
+
+| What changed | Why |
+|---|---|
+| **"Is it really clean?"**: when a report is cleared, the visitor can confirm it is clean, or reopen it with a photo. A reopened report goes back to the team, shows "Reopened by visitor" and moves to the top of their list | The team saying "cleared" is not proof. The visitor who was there can check it |
+| **Guardian card (بطاقة حارس الديرة)**: a place stamp for each place where the visitor's report was cleared, and levels at 1, 3, 5 and 8 places. It shows places only, never the name or mobile | To give visitors a reason to keep reporting |
+| **Sign-in errors and rules on the form**: a red box under the password when the account is wrong, the username rule under the box, and password rules that turn green as you type (8 characters, a capital letter, a number) | The same problem a Zabayen tester found: a wrong sign-in "seemed to do nothing" |
+| **Two cleared example reports** for the demo visitor (Mirfa beach, confirmed clean; Hameem camp), so the Guardian card and the new check can be tried | Test data, AI photo marked |
+| **docs/phone.html**: the live app inside a phone frame on a laptop, with buttons for each type of user | So judges on a laptop see exactly what a visitor sees on a phone |
+
+- "هل صار المكان نظيف فعلاً؟": الزائر يؤكد التنظيف أو يعيد فتح البلاغ مع صورة، ويظهر البلاغ في أعلى قائمة الفريق.
+- بطاقة حارس الديرة: ختم لكل مكان تمت معالجة بلاغك فيه.
+- رسائل الخطأ وشروط كلمة المرور داخل النموذج.
+- صفحة docs/phone.html لعرض التطبيق كجوال على اللابتوب.
 
 # Version 10 (15 Dec, evening) | النسخة 10
 

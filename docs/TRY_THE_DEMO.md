@@ -21,10 +21,13 @@ All accounts are shared here, so anyone can try every type of user.
 1. **Report as a guest:** Home → **Report now** → choose a place → Fire pit → add photos or a short video → **Send report**. The reference number (for example DR-1005) shows **once**: press **Copy**, **Save as image** or **Send to my WhatsApp**.
 2. **Admin:** Sign in → admin / Admin@2026 → Continue as Admin → **Control room** → Needs check → **Check and send to team**.
 3. **Field team:** sign in as team / Team@2026 → **On my way** → **Mark cleared** with an after photo.
-4. **Track:** enter the reference number. Every step shows with times, photos and videos.
+4. **Track:** press **Track** and type only the number (DR- is already there), for example **1002**. Full details shows every step with times, photos and videos.
 5. **Map:** tap a place on the map. Switch between **Drawn**, **Street** and **Satellite** (the last two need internet).
-6. **Registered visitor:** sign in as yasmin / Yasmin@2026 → send a report → Home shows **Your impact**, and **My account** lists it.
+6. **Registered visitor:** sign in as yasmin / Yasmin@2026 → **Report** shows **My reports** first (2 example reports) → **Report something new** → send. Home shows **Your impact**.
 7. **Partner:** sign in as partner / Partner@2026 → read-only view of every report and the map.
+8. **Is it really clean? (Version 11):** press **Track** and type a cleared report number, for example **1001** → **Yes, it is clean**, or **Still dirty: reopen with a photo**. Sign in as admin: the reopened report shows **Reopened by visitor** at the top of Open.
+9. **Guardian card (Version 11):** sign in as yasmin / Yasmin@2026 → **Guardian card** (menu, or the green card at the top of My account) → a stamp for each place cleared.
+10. **On a laptop:** open [docs/phone.html](https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html) to see the app as a phone, with a button for each type of user.
 
 Flows for each type of user: [docs/flows/](flows/README.md)
 

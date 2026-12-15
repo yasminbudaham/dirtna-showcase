@@ -85,16 +85,17 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | **Update** | 15&nbsp;Dec (evening) | Version 10: How it works page and Send to my email after a report. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Next** | 14&#8209;19&nbsp;Dec | Testing with real people (friends, remote) and their feedback, pilot with real QR signs, first real numbers. |
 
-**Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared online database on (since 15 Dec, reports reach the team's phones), feedback form with no sign-in.
+**Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared online database on (since 15 Dec, reports reach the team's phones), feedback form with no sign-in, "Is it really clean?" (the visitor confirms the clean-up or reopens it with a photo), Guardian card with a stamp for each place helped, sign-in rules and errors shown on the form (Version 11).
 **Planned:** phone notifications for teams, time to clear and busy days for the municipality, pilot with real signs after the hackathon when a partner agrees. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
 ## Project files
 | What | Link |
 |---|---|
 | Live prototype | https://yasminbudaham.github.io/dirtna-showcase/ |
+| See it as a phone, on a laptop | [docs/phone.html](https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html) |
 | Demo video (1 minute) | [docs/Dirtna_Demo_Video.mp4](docs/Dirtna_Demo_Video.mp4) |
 | How-to videos: visitor, field team, admin, registered visitor | [docs/videos/](docs/videos/) |
-| Proposal (updated 15 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
+| Proposal (updated 16 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Dirtna_Guide_for_Judges.docx](docs/Dirtna_Guide_for_Judges.docx) |
