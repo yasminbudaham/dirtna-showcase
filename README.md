@@ -1,130 +1,119 @@
-<p align="center"><img src="assets/logo-full.png" alt="Zabayen - Min Al Dhafra | زباين - من الظفرة" width="300"></p>
+<p align="center"><img src="assets/logo-full.png" alt="Dirtna | ديرتنا - Khalleeha Nadheefa" width="300"></p>
 
-<h1 align="center">Zabayen - Min Al Dhafra | زباين - من الظفرة</h1>
+<h1 align="center">Dirtna | ديرتنا - Khalleeha Nadheefa | خلّها نظيفة</h1>
 
-<p align="center"><b>Met them at the festival? Keep them all year.</b><br>
-Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra</p>
+<p align="center"><b>See it? Snap it. We'll clear it.</b><br>
+Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra</p>
 
 <p align="center">
-<a href="https://yasminbudaham.github.io/zabayen-showcase/"><b>▶ Try it live</b></a> ·
-<a href="docs/Zabayen_Demo_Video.mp4">Demo video</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ Try it live</b></a> ·
+<a href="docs/Dirtna_Demo_Video.mp4">Demo video</a> ·
 <a href="docs/videos/">How-to videos</a> ·
-<a href="docs/Zabayen_Proposal_Updated.pdf">Proposal</a> ·
+<a href="docs/Dirtna_Proposal_Updated.pdf">Proposal</a> ·
 <a href="docs/TRY_THE_DEMO.md">Demo accounts</a> ·
 <a href="MILESTONE3.md">Milestone 3: who tested it</a> ·
 <a href="README.ar.md">اقرأ بالعربية</a>
 </p>
 
-> **New name:** Zabayen | زباين ("customers" in Emirati) was called **Dayem** until 13 Dec 2026. We renamed it because dayem.ae is an existing project with a similar idea.
+> **New name:** Dirtna | ديرتنا ("our homeland" in Emirati) was called **Naqaa** until 13 Dec 2026. We renamed it because the name Naqaa is already used by other companies. The slogan stays: Khalleeha Nadheefa | خلّها نظيفة.
 
 ## The problem
-Home and family businesses in Al Dhafra meet many buyers at festivals, but lose them when the festival ends. A buyer who liked a product often can't find the business again, and the business owner has no list of who bought from them.
+Beaches and desert camps in Al Dhafra get rubbish, fire pits left burning and injured animals. Visitors see them, but don't know who to tell, or whether anything was done.
 
 ## The solution
-Zabayen keeps that link all year.
-1. **Scan** the Zabayen QR card at the stall. It opens the business's shop.
-2. **Order** with pickup or delivery, with no app and no account. WhatsApp and all of the business's social media links (Instagram, TikTok, Snapchat, X, Facebook, YouTube, website) are one tap away.
-3. **Save** your favourite businesses with a free buyer account (❤️ My favourites: products, businesses and festivals), and order again with one tap.
-4. **Follow** the order until it is delivered.
-5. **Find them at festivals:** see which festivals and markets are on, where, for how many days, and which home businesses are there. Festival organisers add their festivals and accept businesses that ask to join.
+Dirtna starts from a **QR sign at the place itself**.
+1. **Scan** the sign at the beach or camp. The place is filled in automatically, even where there is no address.
+2. **Snap** a photo and pick what it is: rubbish, fire pit, injured animal or other.
+3. **The right team acts:** an admin checks it and sends it to the municipality crew or the wildlife rescue team.
+4. **Follow** the report with its reference number until it is cleared, with the team's after photo.
 
-Business owners get a shop page, orders with a status, their customers (repeat buyers, birthdays, loyalty gifts), reports by day, week, month and year, and QR cards made automatically. Works in English and Arabic, on phones, tablets and computers, and can be installed on the home screen.
+**What makes Dirtna different: the QR sign fixed at each beach and camp.** The place is known from the sign itself, with no GPS, address or app, so a first-time visitor at a dune camp can report in under a minute.
 
-## Who uses Zabayen
+**No app and no account needed to report.** Visitors who go out often can open a free, optional visitor account to keep all their reports in one place. Works in English and Arabic, on phones, tablets and computers, and can be installed on the home screen.
+
+## Who uses Dirtna
 | User | Account | What they do |
 |---|---|---|
-| Guest buyer | None | Scan a card, browse, order with pickup or delivery, track the order |
-| Registered buyer | Free, optional | The same, plus ❤️ My favourites, My orders (cart, on the way, cancelled, returns), order again, profile with optional birthday |
-| Business owner (home or family business) | Business owner, shop shown after an admin approves it | Shop, shop details with as many social media links as they have, products with photos and discounts, orders, customers, reports, QR cards, joining festivals, stall events, who can manage |
-| Business manager | Given by the owner or an admin | Runs the business account for the owner (for example a son or daughter, or a team member) |
-| Festival organiser | Approved by an admin | Adds festivals and markets (dates, hours, place, map, stalls), accepts or declines businesses that ask to join |
-| Admin (one or more) | Admin, approved by another admin | Approves businesses (licence checked), manages people and access, sees all orders |
+| Visitor (guest) | None | Scan, report, follow with the reference number (shown once, to copy, save as an image or send to their WhatsApp) |
+| Registered visitor | Free, optional | The same, plus **My account** with all their reports and numbers |
+| Field team member | Staff, approved by an admin | Their team's tasks: On my way, Cleared with an after photo |
+| Admin (one or more) | Staff, approved by another admin | Check reports, send to teams, approve accounts, give roles and teams, QR signs |
+| Partner organisation | Approved by an admin, view only | See every report, the map and the numbers (for example the municipality or a wildlife centre) |
 
-At Check-in 2 the users were buyers (no account), producers and admins. **On 12 Dec "producer" became "business owner", and registered buyers and business managers were added.** Buyers can still order without an account. **On 13 Dec festival organisers and the festivals page were added, and sign-in became username and password only.**
+At Check-in 2 the users were visitors, field teams and admins. **Registered visitors were added on 11 Dec, and partner organisations on 12 Dec.** On 13 Dec sign-in became username and password only: Dirtna opens the right page for each account. Staff and partners ask for access with a separate link, and an admin approves them.
 
 ## How it works
-![Zabayen flow](docs/zabayen-flow.png)
+![Dirtna flow](docs/dirtna-flow.png)
+
+The map uses the real Al Dhafra coastline. Visitors only see whether a place is **clean** or **being cleaned**; staff see the full details. Street and satellite views open when online, and any place opens in Google Maps with directions. Tap the colours or Beach / Desert camp to filter the map.
 
 ### Flows by type of user
 Each page has its own flow chart (in the same style as the main chart), what that user can see and do, and a screenshot:
-- [Guest buyer (no account)](docs/flows/guest-buyer.md)
-- [Registered buyer](docs/flows/registered-buyer.md)
-- [Business owner](docs/flows/business-owner.md)
-- [Business manager](docs/flows/business-manager.md)
-- [Festival organiser](docs/flows/festival-organiser.md)
+- [Visitor (guest, no account)](docs/flows/visitor.md)
+- [Registered visitor](docs/flows/registered-visitor.md)
+- [Field team member](docs/flows/field-team.md)
 - [Admin](docs/flows/admin.md)
-- [Support](docs/flows/support.md)
+- [Partner organisation (view only)](docs/flows/partner.md)
 
 ![Home](docs/home.jpg)
 
-## How Zabayen fits with what already exists
-Home businesses already sell at festival souqs and on Instagram and WhatsApp. Zabayen does not replace either; it connects them so a festival buyer becomes a year-round buyer.
+## How Dirtna fits with what already exists
+Abu Dhabi already has ways to report with a photo: TAMM's **Snap and Report**, the DMT WhatsApp service, and the Environment Agency's **Sahim** app for its trained volunteers (Environmental Eyes). Dirtna does not replace them; it adds what they don't cover:
 
-| What exists | Where Zabayen adds value |
-|---|---|
-| Festival souqs | One place for visitors to see festivals, dates and the home businesses at each one; keeps the buyer after the festival: saved business, repeat order, tracking |
-| Instagram and WhatsApp Business | One scan opens the shop, and orders have a status. Zabayen links to the business's Instagram and WhatsApp instead of replacing them |
-| Tajer Abu Dhabi e-commerce licence | Selling online needs this licence, so the admin approval step is where a business owner's licence is checked |
+| | TAMM Snap and Report | EAD Sahim | Dirtna |
+|---|---|---|---|
+| How you start | Download the app, sign in with UAE PASS | App for trained EAD volunteers | Scan the sign at the place, no app, account optional |
+| Who can report | Residents with UAE PASS | Registered volunteers | Any visitor, from any emirate or country |
+| Location | GPS or typed | GPS | Fixed by the sign, even at dunes and remote beaches |
+| Focus | General city issues | Environmental observations | Beaches and desert camps: rubbish, fire pits, injured animals (to wildlife rescue), followed until cleared |
 
-Sources: [docs/SOURCES.md](docs/SOURCES.md)
+The plan is for Dirtna's reports to pass into the existing municipality and EAD systems, so it works as a partner, not a copy. Sources: [docs/SOURCES.md](docs/SOURCES.md)
 
 ## Project journey: the idea and what works today
 | Stage | Date | What it was |
 |---|---|---|
-| **Check&#8209;in&nbsp;1** | 5&nbsp;Dec | A QR card at festival stalls so buyers save home and family businesses and order again all year, with no app. |
-| **Check&#8209;in&nbsp;2** | 10&nbsp;Dec | Working prototype in English and Arabic: shops, QR cards, saved businesses, orders with tracking, one-tap repeat order, WhatsApp, admin approval, demo video. |
-| **Update** | 11&nbsp;Dec | Gifts category and guest sellers, flowchart, updated proposal. |
-| **Update** | 12&nbsp;Dec | Business owners, registered buyers and business managers; product photos and discounts; delivery address and pickup location; customers, loyalty and birthdays; reports; automatic QR cards; events; several admins. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 13&nbsp;Dec | Renamed from Dayem to Zabayen with a new logo. Festivals and markets: festival organisers, join requests from business owners, "Find us at" on each shop, add to calendar and directions. In-app privacy page, single sign-in, phone/tablet/laptop fit. |
-| **Update** | 14&nbsp;Dec | Version 6: real festivals with real dates (not registered with Zabayen, test businesses), search and Join options; shop with cart, side checkout and discount pop-up; stock quantities; My favourites (products, businesses, festivals); cancelled orders and returns; gift tracker; reports with Excel and PDF; admin adds access or a market. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 14&nbsp;Dec (night) | Version 7: track pop-up with a fixed ZB- prefix; order details; most ordered businesses and products for visitors; Join menu by account (buyers can open a business on the same account); admin Site settings; gift tracker table; support and organiser pages cleaned up; shared database ready in `config.js`. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 15&nbsp;Dec | Version 8: edit products and their photos, clearer discount fields, free order confirmation (WhatsApp message and alerts on the device), shared database on, transparent tab icon on MacBook. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 15&nbsp;Dec (afternoon) | Version 9: photos and details for 24 products in the 5 example shops (AI concept photos), and owner sign-ins for Bait Al Luqaimat, Oud Al Mirfa and Nahal Al Dhafra. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 15&nbsp;Dec (afternoon) | Version 9.1: feedback form with no sign-in (https://yasminbudaham.github.io/zabayen-showcase/feedback/), survey removed, proposal updated to what really happened. |
-| **Update** | 15&nbsp;Dec (evening) | Version 10: How it works page. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Next** | 14&#8209;19&nbsp;Dec | Testing with real people (friends, remote) and their feedback, pilot with 2 or 3 real business owners, first real orders. |
+| **First&nbsp;idea** | 1&nbsp;Dec | Early warning for coastal pollution (oil, beach waste, ghost nets), with AI photo checks and satellites later. Too wide for 19 days, so it was narrowed. |
+| **Check&#8209;in&nbsp;1** | 5&nbsp;Dec | A QR sign at the place itself: visitors send a photo in under a minute, no app or account, and follow it until cleared. |
+| **Check&#8209;in&nbsp;2** | 10&nbsp;Dec | Working prototype in English and Arabic: report and tracking, staff login with role choice, admin dashboard, team tasks, QR signs, demo video. |
+| **Update** | 11&nbsp;Dec | Optional visitor accounts, staff approval by admin with roles and teams, flowchart, updated proposal. Visitors still report without an account. |
+| **Update** | 12&nbsp;Dec | Real coastline map (clean or being cleaned for visitors), one sign-in page with "I am a", partner organisations, a welcome card for each user type, reference number shown once with copy, image and WhatsApp, new Arabic font and loader. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Update** | 13&nbsp;Dec | Renamed from Naqaa to Dirtna with a new logo. One sign-in card (username and password only), in-app QR scanner on phones, up to 4 photos and 2 videos per report, tips for visitors and Your impact for registered visitors, Example badges, test place, street map fixed, in-app privacy page, phone/tablet/laptop fit. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Update** | 14&nbsp;Dec | Version 6: Change place works on the report page; Other opens a box to write what it is; the 4 home boxes each do something different (Scan, Snap, Team acts with live numbers, Follow); transparent tab icon; Arabic menu starts from Home on the right. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Update** | 14&nbsp;Dec (night) | Version 7: track pop-up with a fixed DR- prefix; My reports first for signed-in visitors; menus by account (field team, admin and partner without Report and Track); the map stays under pop-ups; old Naqaa names renamed; shared database ready in `config.js`. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Update** | 15&nbsp;Dec | Version 8: transparent tab icon on MacBook (new icon files). See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Update** | 15&nbsp;Dec (afternoon) | Version 9.1: feedback form with no sign-in (https://yasminbudaham.github.io/dirtna-showcase/feedback/), survey removed, proposal updated to what really happened. |
+| **Update** | 15&nbsp;Dec (evening) | Version 10: How it works page and Send to my email after a report. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Next** | 14&#8209;19&nbsp;Dec | Testing with real people (friends, remote) and their feedback, pilot with real QR signs, first real numbers. |
 
-**Working now:** QR card to shop, cart and checkout with pickup or delivery, free order confirmation on WhatsApp and alerts on the device, Track pop-up (type only the number), order details, My favourites and order again for registered buyers, business owner dashboard (orders, products with stock and editing with photos, customers and gift tracker, reports with Excel and PDF), festivals and markets with join requests and organiser preview, admin approval, Site settings and support accounts, English and Arabic on all devices, shared Supabase database on (since 15 Dec).
-**Planned:** alerts when the app is closed (web push or email),  sign in with Google, pilot with real business owners. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Zabayen_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an order (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
-
-> **Test data:** all businesses in the demo are labelled test data, and the real festivals listed are not registered with Zabayen. Product photos in the test business are AI-generated concept pictures, used only to show how a shop looks; they are not real products or seller photos. صور المنتجات في المشروع التجريبي صور توضيحية بالذكاء الاصطناعي، وليست منتجات حقيقية.
-
-## Status and evidence (updated 15 Dec 2026)
-- [x] Working prototype, live link, demo video, how-to videos, QR cards
-- [x] Shared online database on (15 Dec): orders reach the owner's phone
-- [x] Feedback form with no sign-in: [feedback/](https://yasminbudaham.github.io/zabayen-showcase/feedback/)
-- [ ] Testing with real people (friends, remotely), logged in the evidence log
-- [ ] 2 or 3 business owners agreed to try Zabayen
-- [ ] First real order
-
-Every real contact is logged with its date in [docs/evidence-log.csv](docs/evidence-log.csv) (initials or roles only, for privacy). If it is not in the log, it is not claimed.
+**Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared online database on (since 15 Dec, reports reach the team's phones), feedback form with no sign-in.
+**Planned:** phone notifications for teams, time to clear and busy days for the municipality, pilot with real signs after the hackathon when a partner agrees. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
 ## Project files
 | What | Link |
 |---|---|
-| Live prototype | https://yasminbudaham.github.io/zabayen-showcase/ |
-| Demo video (1 minute) | [docs/Zabayen_Demo_Video.mp4](docs/Zabayen_Demo_Video.mp4) |
-| How-to videos: buyer, business owner, admin, festival organiser | [docs/videos/](docs/videos/) |
-| Proposal (updated 15 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
+| Live prototype | https://yasminbudaham.github.io/dirtna-showcase/ |
+| Demo video (1 minute) | [docs/Dirtna_Demo_Video.mp4](docs/Dirtna_Demo_Video.mp4) |
+| How-to videos: visitor, field team, admin, registered visitor | [docs/videos/](docs/videos/) |
+| Proposal (updated 15 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
-| Guide for the judges | [docs/Zabayen_Guide_for_Judges.docx](docs/Zabayen_Guide_for_Judges.docx) |
+| Guide for the judges | [docs/Dirtna_Guide_for_Judges.docx](docs/Dirtna_Guide_for_Judges.docx) |
 | What changed (each version) | [docs/CHANGES.md](docs/CHANGES.md) |
 | Database plan | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) · how to switch it on: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md) |
 | Messages idea (phase 2) | [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md) |
-| QR cards for the example businesses | [docs/QR_Cards_Zabayen.pdf](docs/QR_Cards_Zabayen.pdf) · [images](docs/qr/) |
-| Evidence log | [docs/evidence-log.csv](docs/evidence-log.csv) |
+| QR signs for 7 places | [docs/QR_Signs_Dirtna.pdf](docs/QR_Signs_Dirtna.pdf) · [images](docs/qr/) |
+| Evidence log (real contacts and tests) | [docs/evidence-log.csv](docs/evidence-log.csv) |
 | Sources | [docs/SOURCES.md](docs/SOURCES.md) |
 | Privacy: what is collected and how to delete it | [docs/PRIVACY.md](docs/PRIVACY.md) |
 | How it is built and how to run it | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 
 ## Next steps
-- Order alerts when the app is closed (web push or email)
-- Pilot with 2 or 3 real home businesses
-- Sign in with Google, and "fresh batch" alerts for seasonal products
+- Phone notifications for the teams
+- Pilot with 3 real QR signs at a beach and a desert camp, when a partner agrees
+- Numbers for the municipality: reports per place, time to clear, busy weekends
 
 ## Contact
-- Questions about the project: open an [issue](https://github.com/yasminbudaham/zabayen-showcase/issues) on this repository.
+- Questions about the project: open an [issue](https://github.com/yasminbudaham/dirtna-showcase/issues) on this repository.
 - Private questions and requests to delete data: email Yasmin Budaham, the team lead (the address will be added here before any real data is collected) (please don't put personal details in a public issue). See [docs/PRIVACY.md](docs/PRIVACY.md).
 
 <p align="center">Made by <a href="https://github.com/yasminbudaham">Yasmin Budaham</a> · Team Nakhla · <a href="LICENSE">MIT licence</a></p>

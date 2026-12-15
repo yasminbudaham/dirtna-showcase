@@ -36,4 +36,4 @@ Both testers used Arabic, fake details and AI pictures, and agreed that their wo
 
 ## What we changed because of testing
 - 15 Dec (Version 9.3): Scan opens one camera that reads the Dirtna sign and takes photos, then continues to the report (from T1).
-- Planned: Send to my email next to Send to WhatsApp for the report number (from T2).
+- 15 Dec (Version 10): Send to my email next to Send to WhatsApp, so the report number can be kept without sharing a phone number (from T2).

@@ -4,28 +4,32 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
-| [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (ZB- fixed), order details, join by account, admin Site settings, support role, gift table, shared database ready, new videos and flow charts |
-| [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Real festivals and dates, cart and side checkout, stock, My favourites, cancels and returns, gift tracker, Excel and PDF reports, admin adds access or a market |
-| [Version 5](#version-5-13-dec--النسخة-5) | 13 Dec | Dayem renamed to Zabayen, festivals and markets, festival organisers, join requests |
-| [Version 4](#version-4-12-dec-afternoon--النسخة-4) | 12 Dec, afternoon | the founder's own shop removed from the demo, many social media links, judge accounts tidied |
-| [12 Dec](#what-changed-on-12-dec--ما-الذي-تغيّر-في-12-ديسمبر) | 12 Dec | Business owners, registered buyers, managers, photos and discounts, customers, reports, QR cards, several admins |
-| [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
+| [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (DR- fixed), My reports first, menus by account, map under pop-ups, shared database ready, new videos and flow charts |
+| [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Change place, Other with a text box, 4 home boxes that each do something, transparent tab icon, Arabic menu order |
+| [Version 5](#version-5-13-dec--النسخة-5) | 13 Dec | Naqaa renamed to Dirtna, one sign-in card, in-app QR scanner, photos and videos, tips, Your impact |
+| [Version 4](#version-4-12-dec-afternoon--النسخة-4) | 12 Dec, afternoon | Tab title with the Arabic slogan, transparent tab icon, new line icons, menu in the same place in both languages |
+| [12 Dec](#what-changed-on-12-dec--ما-الذي-تغيّر-في-12-ديسمبر) | 12 Dec | Real coastline map, partners, welcome cards, reference number shown once, new Arabic font |
+| [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Optional visitor accounts, staff approval, showcase README, proposal, flowchart |
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
-| [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
+| [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
+| [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
 
 # Version 10 (15 Dec, evening) | النسخة 10
 
 | What changed | Why |
 |---|---|
-| **How it works page**: a new page in the menu with the main steps, a card for each type of user with their steps and the demo sign-in to try, and notes on free use, privacy and test data | So judges and new users understand Zabayen in one look |
+| **How it works page**: a new page in the menu with the main steps, a card for each type of user with their steps and the demo sign-in to try, and notes on free use, privacy and test data | So judges and new users understand Dirtna in one look |
+| **Send to my email**: after a report, the visitor can send the DR- number to their own email (opens their email app; nothing is stored) | From tester T2, who preferred email to sharing a phone number |
 
-صفحة "كيف يعمل" جديدة في القائمة.
+صفحة "كيف يعمل" جديدة في القائمة، وزر أرسله لإيميلي بعد البلاغ.
 
 # Version 9.3 (15 Dec, evening) | النسخة 9.3
 
 | What changed | Why |
 |---|---|
 | **Proposal and README brought up to date**: the shared database is shown as working (since 15 Dec), status on 15 December, new features and users added, the pilot and phase 2 items marked honestly | Some rows still said "planned" or "this device only" |
+| **Scan or snap with one camera**: Scan on the home page opens the camera; point it at the Dirtna sign to fill in the place, and press the white button to take photos of the problem, in any order, then Continue to the report. On a laptop there is also "Use this laptop's camera anyway" | So a visitor does both from one screen |
+| **Example reports with AI concept photos**: the Mirfa beach turtle now has a photo (tangled in a fishing net) and a fuller note; new reports for an injured Arabian gazelle at Moreeb dune camp, Liwa (Arabic note, sent to the wildlife team), roadside rubbish at the Madinat Zayed camp area (English note) and beach rubbish at Mirfa beach (Arabic note). Added on their own the first time the new version opens. Not real incidents | So the admin, wildlife team and municipality flows can be shown with realistic photos |
 
 تحديث المقترح والملف التعريفي: قاعدة البيانات المشتركة تعمل منذ 15 ديسمبر، وإضافة الميزات والمستخدمين الجدد.
 
@@ -33,147 +37,102 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | What changed | Why |
 |---|---|
-| **Videos updated**: the demo video and the 4 how-to videos show the latest screens (product photos, editing products, WhatsApp order message, Tell the buyer, feedback form) | So the videos match the app |
-| **Feedback form** at https://yasminbudaham.github.io/zabayen-showcase/feedback/: no sign-in, English and Arabic, no names or numbers, with a consent tick. Answers are saved in the shared database (kind "feedback") | So friends who test can send their feedback the same way |
+| **Videos updated**: the demo video and the 4 how-to videos show the latest screens (feedback form at the end) | So the videos match the app |
+| **Feedback form** at https://yasminbudaham.github.io/dirtna-showcase/feedback/: no sign-in, English and Arabic, no names or numbers, with a consent tick. Answers are saved in the shared database (kind "feedback") | So friends who test can send their feedback the same way |
 | **Survey removed**: the field survey app and the plan for souq surveys were taken out of the app, README and proposal | The souq visit did not happen; testing is now with real people remotely |
-| **Proposal updated** to what really happened (Versions 4 to 9, shared database on from 15 Dec, remote testing) and the AI photo note | So the plan matches the facts |
+| **Proposal updated** to what really happened (Versions 4 to 9, shared database on from 15 Dec, remote testing) | So the plan matches the facts |
 
 نموذج آراء بدون تسجيل دخول، وحذف الاستبيان، وتحديث المقترح حسب ما تم فعلاً.
-
-# Version 9 (15 Dec, afternoon) | النسخة 9
-
-| What changed | Why |
-|---|---|
-| **Product photos and details for the 5 example businesses**: 24 products (16 updated, 8 new) from the example catalogue, with photos, Arabic names, prices, descriptions and a few discounts. Added on their own the first time the new version opens; products an owner already changed are left alone | So every example shop looks complete for testers and judges |
-| **AI photos**: these product photos (assets/products) are AI concept pictures, and each description ends with "(AI photo)" | So no one takes them for real products |
-| **Owner sign-ins for 3 example businesses**: luqaimat / Luqaimat@2026 (Bait Al Luqaimat), oud / Oud@2026 (Oud Al Mirfa), honey / Honey@2026 (Nahal Al Dhafra) | These businesses had no owner account |
-
-صور وتفاصيل 24 منتجاً للمشاريع التجريبية الخمسة (صور توضيحية بالذكاء الاصطناعي)، وحسابات أصحاب لبيت اللقيمات وعود المرفأ ونحّال الظفرة.
 
 # Version 8 (15 Dec, midday) | النسخة 8
 
 | What changed | Why |
 |---|---|
-| **Edit a product**: each product has **Edit details and photos**. Change name, Arabic name, price, stock, description and discount, add photos (up to 5) or remove one with ✕ | Business owners asked to update products and add photos after adding them |
-| **Discount fields**: "% off for everyone" now shows only the % box. "First how many buyers?" shows only for "% off for the first buyers" | The buyers box was confusing for a discount for everyone |
-| **Free order confirmation** (no paid service): after ordering, **Send my order to the business on WhatsApp** (the order is written in the message) and **Alert me on this device when the status changes** | Buyers wanted a confirmation without SMS or a paid subscription |
-| **Alerts on this device**: a signed-in buyer gets an alert when an order changes status; a business owner gets an alert for each new order (while Zabayen is open; also as a phone or laptop notification if allowed) | So nobody has to keep checking |
-| **Tell the buyer** on WhatsApp: the owner's message now includes the order number, the new status and the tracking link | Owners can confirm in one tap |
 | **Tab icon**: new file names (v8) and an SVG icon, so Safari on MacBook loads the transparent icon instead of an old cached one with a white background | The icon showed a white box on MacBook |
-| **AI photos noted**: the test business product photos are AI concept pictures; this is now written in the README | So judges and testers know they are not real products |
 
-يمكن الآن تعديل المنتج وإضافة صور له، وخانة "لأول كم مشتري" تظهر فقط لخصم أول المشترين، وتأكيد مجاني للطلب عبر واتساب وتنبيهات على الجهاز، وأيقونة التبويب على ماك بدون خلفية بيضاء.
+أيقونة التبويب على ماك بدون خلفية بيضاء.
 
 # Version 7 (14 Dec, night) | النسخة 7
 
 | Area | Change |
 |---|---|
-| Shared database | **Ready to switch on.** Paste the Supabase Project URL and publishable key in `config.js` and every phone and laptop shares the same businesses, orders, accounts and festivals. Empty `config.js` = this device only, as before. Steps: [DATABASE_SETUP.md](DATABASE_SETUP.md) |
-| Track order | Now a **pop-up**, not an empty page. **ZB-** is fixed, you type only the number (like a code box). Shows the order, its steps and a Full details button |
-| Order step and numbers | No more two rankings. Visitors: **most ordered businesses and products**. Buyers: their own orders. Business owners: their own orders and reports |
-| Join menu by account | Guest: festival or business. Buyer: **register my home business** on the same account (keep shopping too; switch in Profile). Business: **join a market as my business**. Organiser: add a festival. Admin: **add a new market** and **add a business to a market** (only businesses the Zabayen team manages, after the owner agreed) |
-| My orders | **Details** for each order: items, prices, discount, how you receive it, contact and every step with its time |
-| Welcome | Registered buyers get a simple greeting (no counts) |
-| Gift tracker | Now a **table**. Tap a row for when, what was sent, where, and the next step. On phones it shows customer, gift and status |
-| My business: festivals | Lists only the festivals the business is in now, next and was in. No add-event form |
-| Admin orders | Order counts for every business; **full order details only for businesses the Zabayen team manages** |
-| Site settings (admin) | New **Site** page: show or hide home sections, an **announcement bar** (English and Arabic, link, colour) and a **featured** business and festival |
-| Support account | Support adds home businesses, markets and other support members (an admin approves them). No Site page, no admins |
-| Organiser | No Site page. **How visitors see it** preview on My festivals |
-| Look | No sideways scrolling: filter chips and tabs wrap onto lines and get smaller on phones. New tab icon files (transparent) and a brown app icon, so old white icons are not reused from the browser's memory |
-| Videos | Demo video and the 4 how-to videos remade for Version 7 (track pop-up, order details, gift table, join by account, Site settings, organiser preview) |
-| Phones | The Join menu opens as a panel at the bottom of the screen, so nothing is cut off |
-| Videos | Demo video and the 4 how-to videos remade for Version 7 |
-| Flows | Each user page in [flows/](flows/README.md) now has its own flow chart (PNG and SVG) in the same style as the main chart, and a new Support page. The main chart says My favourites and the Track pop-up |
-| Documents | Test message, register-a-business guide, test data guide and social media notes updated for Zabayen (kept outside the repository) |
-| QR | One print file with every QR card and sign for testing |
-| Docs | [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md) (order messages, phase 2 only, after the milestones), tools and services in [SOURCES.md](SOURCES.md), [DATABASE_SETUP.md](DATABASE_SETUP.md) |
+| Shared database | **Ready to switch on.** Paste the Supabase Project URL and publishable key in `config.js` and reports reach every phone and laptop (admin, field team, partner). Videos stay on the phone that recorded them. Empty `config.js` = this device only, as before. Steps: [DATABASE_SETUP.md](DATABASE_SETUP.md) |
+| Track | Now a **pop-up**, not an empty page. **DR-** is fixed, you type only the number. Shows the report, its steps and Full details and photos. Signed-in visitors see their latest reports in it |
+| Report page (signed in) | **My reports first** (when sent, last update, status), then **Report something new** opens the form. Scanning a sign still opens the form straight away |
+| Menus by account | Field team: Home, My tasks, QR signs (no Track or Report). Admin: Home, Control room, QR signs. Partner: Home, Partner view |
+| Wording | No "visitor account" label anywhere |
+| Map | The map no longer covers pop-ups (Scan, welcome and others) when scrolling |
+| Old names | Saved data from before the rename (for example "Naqaa Admin" or the partner's organisation) is renamed to Dirtna automatically |
+| Look | No sideways scrolling on phones. New tab icon files (transparent) and a green app icon |
+| Videos | Demo video and the 4 how-to videos remade for Version 7 (track pop-up, My reports first) |
+| Track page | Full details now has a "Track another" button that opens the pop-up |
+| Flows | Each user page in [flows/](flows/README.md) now has its own flow chart (PNG and SVG) in the same style as the main chart. The main chart shows the Track pop-up |
+| QR | One print file with every QR card and sign for testing, including the Al Warqa'a 1 test spot |
+| Docs | [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md) (report messages, phase 2 only, after the milestones), tools and services in [SOURCES.md](SOURCES.md), [DATABASE_SETUP.md](DATABASE_SETUP.md) |
 
 ![Track pop-up](track.jpg)
-![Site settings](site-settings.jpg)
-![Gift tracker table](gifts.jpg)
+![My reports first](my-reports.jpg)
 
 
 ### Before and after | قبل وبعد
 
 ![01 track popup](changes/v7-01-track-popup.jpg)
-![02 order details](changes/v7-02-order-details.jpg)
-![03 join by account](changes/v7-03-join-by-account.jpg)
-![04 gift table](changes/v7-04-gift-table.jpg)
-![05 business festivals](changes/v7-05-business-festivals.jpg)
-![06 admin orders](changes/v7-06-admin-orders.jpg)
-![07 site settings](changes/v7-07-site-settings.jpg)
-![08 no sideways scroll](changes/v7-08-no-sideways-scroll.jpg)
+![02 my reports first](changes/v7-02-my-reports-first.jpg)
+![03 menus by account](changes/v7-03-menus-by-account.jpg)
 
 # Version 6 (14 Dec) | النسخة 6
 
 | Area | Change |
 |---|---|
-| Festivals | **Real festivals with their real names and dates** (Liwa International Festival 2027 until 2 Jan 2027, Al Dhafra Festival, Sheikh Zayed Festival, Mother of the Nation in Al Dhafra, Liwa Dates Festival, Liwa 2026), each with its official source. They are **not registered with Zabayen**; the businesses at them are **test data**. One made-up "test event" shows how an organiser uses Zabayen |
-| Festivals page | Search by festival, place or business, plus "On this date". **Join** button with two options: as a festival or market, or as a home business. Heart to save a festival. "You're in" or "You were here" signs. Business names shown as small chips on each festival |
-| Shop | New product grid with photos, **Add to cart**, heart to save a product, "Only 2 left" and "Sold out". **Side cart** with checkout, and a big **discount pop-up** before checkout |
-| Stock | Products have a **quantity in stock**: set it when adding a product, change it with + and -. Orders lower it; cancelled orders put it back |
-| Buyers | **My favourites** (was My businesses) with three groups: products, businesses, markets and festivals. **My orders**: in your cart, on the way, cancelled (with the reason), returns (with the reason) and delivered. Buyers can cancel before the business confirms, and ask to return within 14 days. Saved **delivery address**; after saving it you go back to where you were. **Profile photo** |
-| Home | Scan opens the **camera** to scan the card. Steps have no numbers (any order). **Order** and Receive are now one step (most ordered businesses, then track). "Home businesses" opens a new **all businesses** page with search and filters. "Buyers who came back" shows **stories**: which market each business met them at. New business cards |
-| Business owners | New **My business** design. **Gift tracker** for loyalty and birthday gifts: eligible, to be sent, with the next order, on the way, received, or came back (not home), with the next steps. **Reports** in the business colours with **Excel (.xlsx) and PDF** downloads. QR printing: **the cards, or the QR codes only**. "See my shop": owner view without cart, checkout or WhatsApp |
-| Business profile | No position. Business name required; mobile, email and **logo** optional. The welcome card shows the photo or logo, or a button to add it |
-| Closing a business | The owner sends a closing request: the shop is hidden at once, open orders and returns are finished, and an admin confirms within 7 days. The owner can keep it open before then. Managers can stop managing |
-| Admin | **Add access or a market**: choose Home business (the owner with a new shop, or someone else who manages a registered business, with the relationship), Market or festival (dates, place, who can join, stall fee, who accepts the businesses), or Zabayen admin (another admin approves). Admins can **remove a market** |
-| Sign in | Same design as Dirtna. The join panel no longer says Buyer. Privacy is a plain link |
+| Report | **Change place** is now a button that works, and keeps what you already typed. Choosing **Other** opens a box to write what it is (required), and it shows on the report as "Other: ..." for the visitor, admins and the team |
+| Home | The 4 boxes each do something different: **Scan** opens the camera, **Snap** shows what you can report (tap one to start with it chosen), **Team acts** shows each team and how many reports they are working on, **Follow** shows how a report moves, the average time to clear, and a box for your reference number. No step numbers: start with any of them |
 | Look | Tab icon with a transparent background. In Arabic the menu keeps its place and starts from Home on the right |
 | Videos | New demo video and how-to videos for Version 6 |
-
-![Festivals](festivals.jpg)
-![Cart and discount](cart-discount.jpg)
-![My favourites](my-favourites.jpg)
-![My orders](my-orders.jpg)
-![Gift tracker](gifts.jpg)
-![Admin: add a market](admin-add-market.jpg)
 
 
 ### Before and after | قبل وبعد
 
-![01 cart checkout](changes/v6-01-cart-checkout.jpg)
-![02 real festivals](changes/v6-02-real-festivals.jpg)
-![03 gift tracker](changes/v6-03-gift-tracker.jpg)
-![04 admin access](changes/v6-04-admin-access.jpg)
+![01 change place](changes/v6-01-change-place.jpg)
+![02 home boxes](changes/v6-02-home-boxes.jpg)
 
 # Version 5 (13 Dec) | النسخة 5
 
 | Area | Change |
 |---|---|
-| Name | **Dayem is now Zabayen \| زباين** ("customers" in Emirati), because dayem.ae is an existing project with a similar idea. New logo, icons and repository link: yasminbudaham.github.io/zabayen-showcase |
-| Festivals | New **Festivals and markets** page and home section: on now, coming soon and ended, with dates, number of days, opening hours, place, emirate, directions, add to calendar and share. Each festival lists its home businesses. "Looking for a business?" shows which festivals a business joins |
-| Festival organisers | New account type. Organisers add festivals and markets and **accept or decline** businesses that ask to join. An admin approves organisers. Demo: organiser / Fest@2026 |
-| Joining a festival | Business owners tap **Join this festival**: what they sell, what they need (table, stall, electricity), which days, a note. Accepted businesses show on the festival page and "Find us at" on their shop |
-| Stall events | Events now belong to a festival and show on its page |
-| Sign in | Username and password only; the account decides which page opens. "I am a" is only for joining |
-| Judge account | Removed. Every account is shared in TRY_THE_DEMO.md |
+| Name | **Naqaa is now Dirtna \| ديرتنا** ("our homeland" in Emirati), because the name Naqaa is used by other companies. New logo and icons. The slogan stays: Khalleeha Nadheefa \| خلّها نظيفة |
+| Sign in | One card on every device: username and password only, and the account decides which page opens. Join is for visitors; staff and partners use "Staff or partner? Request access" |
+| Judge account | Removed. The registered visitor demo is now **yasmin / Yasmin@2026** |
+| Home | Visitors see "Good to know before you go" tips instead of report numbers; signed-in visitors see **Your impact**; staff keep their numbers. Beaches and camps is a compact list |
+| Scan | On phones and tablets Scan opens the camera and reads the sign inside the app. On a laptop it explains why and shows a QR code to open Dirtna on a phone |
+| Reports | Up to 4 photos and 2 short videos (30 seconds) per report |
+| Map | Street map works again (Esri). Name labels no longer overlap. A test place near Al Warqa'a 1 for recording real tests, with a Test place badge |
+| Examples | Made-up reports show an **Example** badge, and the map says statuses come from example reports |
 | Footer and privacy | Clean footer without the leaf, and privacy opens inside the app |
 | Logo | Tapping the logo plays the opening screen again, then goes home |
 | Devices | Screens fit phone, tablet and laptop; the tab icon loads at once |
+| Link | The repository is now **dirtna-showcase**: yasminbudaham.github.io/dirtna-showcase. QR signs updated |
 | Team | Team name is now **Team Nakhla \| فريق نخلة** |
-| Videos | New demo video and how-to videos with the new name, logo and features, including a festival organiser video |
+| Videos | New demo video and how-to videos with the new name, logo and features |
 
 
 ### Before and after | قبل وبعد
 
 ![01 new name logo](changes/v5-01-new-name-logo.jpg)
-![02 festivals](changes/v5-02-festivals.jpg)
-![03 organiser](changes/v5-03-organiser.jpg)
+![02 sign in](changes/v5-02-sign-in.jpg)
+![03 report photos videos](changes/v5-03-report-photos-videos.jpg)
 
 # Version 4 (12 Dec, afternoon) | النسخة 4
 
 | Area | Change |
 |---|---|
-| Founder's own shop | Removed from the demo (shop, events, account and pictures). The judge now continues as Admin or as the owner of Um Saeed Dates |
-| Social media | A business can add **as many social media links as it has** (Instagram, TikTok, Snapchat, X, Facebook, YouTube, website, other): when joining, and later in **My business, Shop details**. Buyers see them all on the shop |
-| Tab | Tab icon has a transparent background |
+| Tab | Tab title now also has the Arabic slogan: Naqaa - Khalleeha Nadheefa \| نقاء - خلّها نظيفة. Tab icon has a transparent background |
 | Menu | New line icons. The menu and the logo **stay in the same place in English and Arabic**; only the words change. Logo on the left, language button on the right |
 | Phone home | The first screen fits the phone. The bottom menu appears once you start scrolling |
-| Loader | Bigger logo, no rings and no repeated name |
-| How it works | New icons, and each step opens something: Scan (example QR card), Save (free account), Order again (shops or My orders), Receive (pickup and delivery) |
-| Numbers | Icons, numbers that count up, and each opens a ranking of businesses (most saved, most ordered, most buyers who came back) |
+| Loader | Bigger logo, no rings and no repeated name, and a new wave that draws itself |
+| How it works | New icons, and each step opens something: Scan (example sign with a real QR), Snap (report page), Team acts (who handles what), Follow (track page) |
+| Numbers | Icons, numbers that count up, and each opens a list (latest, cleared or being handled reports, without names) or the places list |
+| Account invitation | Clearer: "Keep all your reports in one place", with Join free and Sign in |
+| Map | Removed the blue and yellow block (it came from the map library). New clean street style, a **Google Maps** button, and **Open in Google Maps** and **Directions** for each place. Tap the colours, Beach or Desert camp to filter |
 | Sign in | No repeated logo or icons: one icon for the account type |
 
 # What changed on 12 Dec | ما الذي تغيّر في 12 ديسمبر
@@ -183,40 +142,30 @@ Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub 
 ## Summary
 | Area | Before (10 Dec) | After (12 Dec) |
 |---|---|---|
-| Name | Producer | **Business owner**, everywhere (app, guides, README, survey) |
-| Users | Buyer (no account), producer, admin | Guest buyer, **registered buyer**, business owner, **business manager**, admin (**one or more**) |
-| Saving businesses | Anyone, on that phone | Registered buyers only (❤️ My businesses), so it works on any phone later |
-| Order | Name, mobile, pickup or delivery | Delivery: contact method, emirate, area and **address (required)**. Pickup: **shop address** and how the buyer wants the location |
-| Products | Name and price | **Up to 5 photos**, optional description, **discounts** (% or first N buyers) with price before and after and "only X left" |
-| Business owner dashboard | Numbers only | **Clickable numbers** with full reports by day, week, month and year, Excel download |
-| Customers | Not there | Repeat buyers, **loyalty** (every 5 orders a gift), **birthdays** (only if the buyer agrees), WhatsApp messages |
-| QR cards | Made by hand, with a website address box | **Made automatically** when a business joins, plus a **payment card** if bank details are added. Admins don't see them |
-| Admin | One admin, My producers and Track pages | **Who is logged in**, several admins, **people and access** (approve, stop, remove, add managers and admins with a position) |
-| Events | Not there | 🎪 **Events at the stalls**: live demonstrations, fresh batches, workshops |
-| Sign in | Producer / admin login with a demo box | One page with **"I am a"**, Sign in and Join tabs, demo accounts in the guide only |
-| Register a business | Long form | **One screen, no scrolling**, with 4 steps |
-| Judge | Admin or producer (Um Saeed) | Admin or business owner of **Um Saeed Dates** |
+| Map | A simple drawing | **Real Al Dhafra coastline**, plus **Street** and **Satellite** views when online. Visitors see **clean** or **being cleaned**; staff see the details |
+| Users | Visitor, field team, admin (registered visitor added 11 Dec) | Visitor, registered visitor, field team, admin (**one or more**), **partner organisation** (view only) |
+| Sign in | Separate visitor and staff sign in, with a demo box | One page with **"I am a"**, Sign in and Join tabs. The team list shows only for field team members. Demo accounts in the guide only |
+| Welcome | None | A **welcome card for each user type** (judges keep the role pop-up) |
+| Reference number | Also kept in "My reports on this phone" | Shown **once**, with **Copy**, **Save as image** and **Send to my WhatsApp**. Tracking by reference number only |
+| Report page | Small scroll on laptops | **Two columns**, no scrolling on a MacBook |
+| QR signs page | Had a website address box | Box removed |
+| Browser tab icon | Empty on some browsers | Fixed (`favicon.ico` and new sizes) |
+| Admin icon | Old icon | 🎛️ everywhere |
 | Look | Times New Roman for Arabic | **El Messiri and Tajawal** Arabic fonts, **animated logo loader**, footer in English only or Arabic only with 🍃 |
-| Example label | None | "Example businesses for the prototype. Real Al Dhafra home businesses will be added soon." |
-| Survey | 4 surveys | "Who can fill this" intro, **filling on behalf of someone**, and **would you open an account? Yes / Maybe / No and why**, with a report |
+| Flowchart | 3 user types | All 5 user types |
 
 ## Pictures
-![Home](changes/01-home.jpg)
-![Shop](changes/02-shop.jpg)
-![Sign in](changes/03-sign-in.jpg)
-![Business owner dashboard](changes/04-owner-dashboard.jpg)
-![QR cards](changes/05-qr-cards.jpg)
-![Customers](changes/06-customers.jpg)
-![Reports](changes/07-reports.jpg)
-![Pickup](changes/08-pickup.jpg)
-![Events](changes/09-events.jpg)
-![Admin](changes/10-admin.jpg)
-![My businesses](changes/11-my-businesses.jpg)
-![Register your business](changes/12-register-business.jpg)
-![Arabic font](changes/14-arabic-font.jpg)
+![Home and map](changes/01-home-map.jpg)
+![Sign in](changes/02-sign-in.jpg)
+![Accounts](changes/03-accounts.jpg)
+![Reference shown once](changes/04-reference-once.jpg)
+![Welcome card](changes/05-welcome.jpg)
+![Partner view](changes/06-partner.jpg)
+![Arabic font](changes/07-arabic-font.jpg)
+![Loader](changes/08-loader.jpg)
 
 ## Files changed
-`app.js` (rewritten), `data.js` (rewritten), `index.html`, `styles.css`, `sw.js`, `manifest.json`, `favicon.ico` (new), `fonts/` (new), `survey/index.html`, `README.md`, `README.ar.md`, every file in `docs/` that mentions producers, new `docs/CHANGES.md`, `docs/DATABASE_PLAN.md`, `docs/videos/`, `docs/changes/`. Removed: `docs/producer.jpg` (now `docs/owner.jpg`).
+`app.js`, `data.js` (map coordinates, partner account), `map.js` (new), `index.html`, `styles.css`, `sw.js`, `favicon.ico` (new), `fonts/` (new), `vendor/leaflet/` (new), `README.md`, `README.ar.md`, `docs/TRY_THE_DEMO.md`, `docs/TECHNICAL.md`, `docs/naqaa-flow.png` and `.svg`, the proposal and guide, screenshots, new `docs/CHANGES.md`, `docs/DATABASE_PLAN.md`, `docs/videos/`, `docs/changes/`.
 
 ---
 
@@ -224,19 +173,13 @@ Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub 
 
 ## بالعربي
 سُلّمت المرحلة الثانية في 10 ديسمبر، وهذه التغييرات بعدها على GitHub فقط.
-- **"المنتج" أصبح "صاحب المشروع"** في كل مكان.
-- **مستخدمون جدد:** مشتري مسجّل، مدير حساب المشروع، وأكثر من مشرف.
-- **الحفظ** للمشتري المسجّل فقط (❤️ مشاريعي).
-- **الطلب:** التوصيل يطلب طريقة التواصل والعنوان (إجباري)، والاستلام يعرض عنوان المتجر وطريقة إرسال الموقع.
-- **المنتجات:** حتى 5 صور، وصف اختياري، وخصومات بالسعر قبل وبعد و"باقي X".
-- **لوحة صاحب المشروع:** أرقام قابلة للضغط مع تقارير باليوم والأسبوع والشهر والسنة.
-- **الزبائن:** المتكررون، الولاء، أعياد الميلاد (بموافقة المشتري).
-- **بطاقات QR تلقائية** مع بطاقة دفع عند إضافة الحساب البنكي، ولا يراها المشرف.
-- **المشرف:** من دخل الآن، الأشخاص والصلاحيات، إضافة مدير أو مشرف مع المنصب.
-- **الفعاليات** في البسطات.
-- **صفحة دخول واحدة** مع "أنا"، و**تسجيل المشروع في شاشة واحدة**.
+- **خريطة من ساحل الظفرة الحقيقي** مع عرض الشوارع والقمر الصناعي. الزائر يرى نظيف أو قيد التنظيف فقط.
+- **صفحة دخول واحدة** مع "أنا"، وقائمة الفرق تظهر لعضو الفريق فقط، وبدون صندوق الحسابات التجريبية.
+- **الجهة الشريكة** (عرض فقط) وأكثر من مشرف.
+- **بطاقة ترحيب** لكل نوع مستخدم.
+- **رقم البلاغ يظهر مرة واحدة** مع النسخ والحفظ كصورة والإرسال لواتساب، وحُذفت "بلاغاتي على هذا الجهاز".
+- صفحة البلاغ بدون تمرير على اللابتوب، وإصلاح أيقونة المتصفح، وأيقونة المشرف الجديدة.
 - **خط عربي جديد** وشاشة تحميل متحركة وتذييل عربي فقط أو إنجليزي فقط.
-- **الاستبيان:** من يمكنه التعبئة، التعبئة نيابة عن شخص، وسؤال فتح الحساب مع السبب.
 
 </div>
 
@@ -244,15 +187,20 @@ Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub 
 
 | Area | Change |
 |---|---|
-| README | Rebuilt as a showcase page: pitch line, quick links (live site, video, proposal, demo accounts, Arabic), problem, solution, who uses it, how it works with a flowchart and screenshots, how it fits with what already exists (festival souqs, Instagram and WhatsApp, Tajer licence), project journey, working now and planned, status and evidence, project files, next steps. Arabic README with the same structure |
-| App | New category: Handmade gifts and stationery. New area: Other UAE (guest seller) |
-| Survey | New field survey app for the souq (`survey/`): business owner, visitor, staff and souq office surveys, photos, test entries, results charts, Excel and zip export |
-| Docs | New proposal (4 pages, Word and PDF), TRY_THE_DEMO, TECHNICAL, SOURCES, an empty evidence log, and the flowchart (PNG and SVG) |
+| Accounts | Optional free visitor account with My account (reports, numbers, saved mobile). Visitors still report without an account |
+| Staff | New staff wait for admin approval; the admin gives roles (Team, Admin or both) and teams and can stop accounts; nobody can make themselves admin. Admin tab renamed Accounts, with Staff and Registered visitors tables |
+| Sign in | Sign in page with Visitor and Staff tabs. Home says "No app needed, no account needed" |
+| README | Rebuilt as a showcase page (pitch line, quick links, problem, solution, who uses it, how it works with a flowchart and screenshots, how it fits with TAMM and others, project journey, project files, next steps), with an Arabic README |
+| Docs | New proposal (Word and PDF), TRY_THE_DEMO, TECHNICAL, SOURCES, an empty evidence log, the flowchart (PNG and SVG) and 4 new screenshots |
 
 # Check-in 2 (10 Dec) | المرحلة الثانية
 
-Working prototype in English and Arabic: shops, QR cards, saved businesses, orders with tracking, one-tap repeat order, WhatsApp, admin approval and a demo video. (The project was called Dayem then.)
+Working prototype in English and Arabic: report and tracking, staff login with role choice, admin dashboard, team tasks, QR signs and a demo video. (The project was called Naqaa then.)
 
 # Check-in 1 (5 Dec) | المرحلة الأولى
 
-The idea: a QR card at festival stalls so buyers save home and family businesses and order again all year, with no app. Public showcase repository created.
+A QR sign at the place itself: visitors send a photo in under a minute, with no app or account, and follow it until it is cleared. Public showcase repository created.
+
+# First idea (1 Dec) | الفكرة الأولى
+
+Early warning for coastal pollution (oil, beach waste, ghost nets), with AI photo checks and satellites later. Too wide for 19 days, so it was narrowed to reports from the place itself.
