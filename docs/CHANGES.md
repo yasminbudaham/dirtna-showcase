@@ -1,3 +1,47 @@
+# What changed, version by version | ما الذي تغيّر، نسخة بنسخة
+
+Newest first. Every version stays below, so the whole journey can be checked.
+
+| Version | Date | In short |
+|---|---|---|
+| [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (DR- fixed), My reports first, menus by account, map under pop-ups, shared database ready, new videos and flow charts |
+| [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Change place, Other with a text box, 4 home boxes that each do something, transparent tab icon, Arabic menu order |
+| [Version 5](#version-5-13-dec--النسخة-5) | 13 Dec | Naqaa renamed to Dirtna, one sign-in card, in-app QR scanner, photos and videos, tips, Your impact |
+| [Version 4](#version-4-12-dec-afternoon--النسخة-4) | 12 Dec, afternoon | Tab title with the Arabic slogan, transparent tab icon, new line icons, menu in the same place in both languages |
+| [12 Dec](#what-changed-on-12-dec--ما-الذي-تغيّر-في-12-ديسمبر) | 12 Dec | Real coastline map, partners, welcome cards, reference number shown once, new Arabic font |
+| [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Optional visitor accounts, staff approval, showcase README, proposal, flowchart |
+| [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
+| [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
+| [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 7 (14 Dec, night) | النسخة 7
+
+| Area | Change |
+|---|---|
+| Shared database | **Ready to switch on.** Paste the Supabase Project URL and publishable key in `config.js` and reports reach every phone and laptop (admin, field team, partner). Videos stay on the phone that recorded them. Empty `config.js` = this device only, as before. Steps: [DATABASE_SETUP.md](DATABASE_SETUP.md) |
+| Track | Now a **pop-up**, not an empty page. **DR-** is fixed, you type only the number. Shows the report, its steps and Full details and photos. Signed-in visitors see their latest reports in it |
+| Report page (signed in) | **My reports first** (when sent, last update, status), then **Report something new** opens the form. Scanning a sign still opens the form straight away |
+| Menus by account | Field team: Home, My tasks, QR signs (no Track or Report). Admin: Home, Control room, QR signs. Partner: Home, Partner view |
+| Wording | No "visitor account" label anywhere |
+| Map | The map no longer covers pop-ups (Scan, welcome and others) when scrolling |
+| Old names | Saved data from before the rename (for example "Naqaa Admin" or the partner's organisation) is renamed to Dirtna automatically |
+| Look | No sideways scrolling on phones. New tab icon files (transparent) and a green app icon |
+| Videos | Demo video and the 4 how-to videos remade for Version 7 (track pop-up, My reports first) |
+| Track page | Full details now has a "Track another" button that opens the pop-up |
+| Flows | Each user page in [flows/](flows/README.md) now has its own flow chart (PNG and SVG) in the same style as the main chart. The main chart shows the Track pop-up |
+| QR | One print file with every QR card and sign for testing, including the Al Warqa'a 1 test spot |
+| Docs | [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md) (report messages, phase 2 only, after the milestones), tools and services in [SOURCES.md](SOURCES.md), [DATABASE_SETUP.md](DATABASE_SETUP.md) |
+
+![Track pop-up](track.jpg)
+![My reports first](my-reports.jpg)
+
+
+### Before and after | قبل وبعد
+
+![01 track popup](changes/v7-01-track-popup.jpg)
+![02 my reports first](changes/v7-02-my-reports-first.jpg)
+![03 menus by account](changes/v7-03-menus-by-account.jpg)
+
 # Version 6 (14 Dec) | النسخة 6
 
 | Area | Change |
@@ -6,6 +50,12 @@
 | Home | The 4 boxes each do something different: **Scan** opens the camera, **Snap** shows what you can report (tap one to start with it chosen), **Team acts** shows each team and how many reports they are working on, **Follow** shows how a report moves, the average time to clear, and a box for your reference number. No step numbers: start with any of them |
 | Look | Tab icon with a transparent background. In Arabic the menu keeps its place and starts from Home on the right |
 | Videos | New demo video and how-to videos for Version 6 |
+
+
+### Before and after | قبل وبعد
+
+![01 change place](changes/v6-01-change-place.jpg)
+![02 home boxes](changes/v6-02-home-boxes.jpg)
 
 # Version 5 (13 Dec) | النسخة 5
 
@@ -25,6 +75,13 @@
 | Link | The repository is now **dirtna-showcase**: yasminbudaham.github.io/dirtna-showcase. QR signs updated |
 | Team | Team name is now **Team Nakhla \| فريق نخلة** |
 | Videos | New demo video and how-to videos with the new name, logo and features |
+
+
+### Before and after | قبل وبعد
+
+![01 new name logo](changes/v5-01-new-name-logo.jpg)
+![02 sign in](changes/v5-02-sign-in.jpg)
+![03 report photos videos](changes/v5-03-report-photos-videos.jpg)
 
 # Version 4 (12 Dec, afternoon) | النسخة 4
 
@@ -87,3 +144,25 @@ Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub 
 - **خط عربي جديد** وشاشة تحميل متحركة وتذييل عربي فقط أو إنجليزي فقط.
 
 </div>
+
+# 11 Dec update | تحديث 11 ديسمبر
+
+| Area | Change |
+|---|---|
+| Accounts | Optional free visitor account with My account (reports, numbers, saved mobile). Visitors still report without an account |
+| Staff | New staff wait for admin approval; the admin gives roles (Team, Admin or both) and teams and can stop accounts; nobody can make themselves admin. Admin tab renamed Accounts, with Staff and Registered visitors tables |
+| Sign in | Sign in page with Visitor and Staff tabs. Home says "No app needed, no account needed" |
+| README | Rebuilt as a showcase page (pitch line, quick links, problem, solution, who uses it, how it works with a flowchart and screenshots, how it fits with TAMM and others, project journey, project files, next steps), with an Arabic README |
+| Docs | New proposal (Word and PDF), TRY_THE_DEMO, TECHNICAL, SOURCES, an empty evidence log, the flowchart (PNG and SVG) and 4 new screenshots |
+
+# Check-in 2 (10 Dec) | المرحلة الثانية
+
+Working prototype in English and Arabic: report and tracking, staff login with role choice, admin dashboard, team tasks, QR signs and a demo video. (The project was called Naqaa then.)
+
+# Check-in 1 (5 Dec) | المرحلة الأولى
+
+A QR sign at the place itself: visitors send a photo in under a minute, with no app or account, and follow it until it is cleared. Public showcase repository created.
+
+# First idea (1 Dec) | الفكرة الأولى
+
+Early warning for coastal pollution (oil, beach waste, ghost nets), with AI photo checks and satellites later. Too wide for 19 days, so it was narrowed to reports from the place itself.
