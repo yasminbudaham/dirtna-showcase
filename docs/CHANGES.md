@@ -14,6 +14,14 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
 
+# Version 8 (15 Dec, midday) | النسخة 8
+
+| What changed | Why |
+|---|---|
+| **Tab icon**: new file names (v8) and an SVG icon, so Safari on MacBook loads the transparent icon instead of an old cached one with a white background | The icon showed a white box on MacBook |
+
+أيقونة التبويب على ماك بدون خلفية بيضاء.
+
 # Version 7 (14 Dec, night) | النسخة 7
 
 | Area | Change |

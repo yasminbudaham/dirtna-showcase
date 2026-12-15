@@ -118,7 +118,7 @@ function when(iso) {
 }
 function toast(title, body) {
   const d = document.createElement("div"); d.className = "toast";
-  d.innerHTML = `<img src="assets/tab-v7-64.png" alt=""><div><b>${esc(title)}</b><span>${esc(body || "")}</span></div>`;
+  d.innerHTML = `<img src="assets/tab-v8-64.png" alt=""><div><b>${esc(title)}</b><span>${esc(body || "")}</span></div>`;
   $("toasts").prepend(d); setTimeout(() => d.remove(), 5000);
 }
 function modal(html) { $("layer").innerHTML = `<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`; }
