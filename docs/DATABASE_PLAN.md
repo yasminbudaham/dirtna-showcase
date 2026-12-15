@@ -1,8 +1,18 @@
 # Dirtna database plan | خطة قاعدة البيانات
 
-> **Status (16 Dec 2026): done.** The shared Supabase database has been on since 15 Dec 2026, as planned below. Setup steps: [DATABASE_SETUP.md](DATABASE_SETUP.md). The plan stays here as the record of how it was designed.
+> **Status (16 Dec 2026):** the shared Supabase database has been **on since 15 Dec 2026**, built the simple way for the prototype (see the table below and [DATABASE_SETUP.md](DATABASE_SETUP.md)). The tables further down are the **target design for the pilot** (phase 2), with Supabase sign-in and photo storage.
 
-Today the demo saves everything in the browser of each device. The next step is one shared online database (Supabase, free plan), so a report sent on a visitor's phone reaches the admin's laptop and the team's phone at once.
+## The prototype today, and this plan
+| | Prototype today (since 15 Dec) | This plan (pilot, phase 2) |
+|---|---|---|
+| Tables | **One table, `items`**: each record (one report, one account or one place) is one row, its details kept as JSON | Separate tables, as listed below |
+| Accounts and passwords | The app's own accounts; passwords scrambled with SHA-256 before saving | Supabase sign-in (mobile, Google later); no passwords in the tables |
+| Photos | Made smaller on the phone and saved inside the record | Supabase Storage (a private bucket) |
+| Who can read | Anyone with the app link can read the **test** data, so testers use fake details only | Each person reads only what the security rules below allow |
+| Sync | `cloud.js` sends changes about 1 second after saving and checks for new ones every 20 seconds | The same, or live updates |
+| Added since this plan was written | Scan or snap, Send to my email, "Is it really clean?" (confirmed and reopened, with reopen photos), Guardian card stamps (worked out from each visitor's reports, no table), feedback form | To be added as tables in phase 2 |
+
+Before 15 Dec the demo saved everything in the browser of each device. The plan was one shared online database (Supabase, free plan), so a report sent on a visitor's phone reaches the admin's laptop and the team's phone at once.
 
 **Can it change later?** Yes. New columns and new tables can be added at any time without losing data. Renaming or deleting a column needs a small change in the app too, so the plan below already includes the fields the app will need soon.
 
@@ -105,6 +115,8 @@ Visitor phone numbers are shown only to admins and the team handling that report
 - Repeat places (the same place reported 3 times in a month)
 
 ## Steps to connect (when ready)
+> The prototype was connected the simple way on 15 Dec: [DATABASE_SETUP.md](DATABASE_SETUP.md). These steps are for the pilot.
+
 1. Create a Supabase project (region: closest to the UAE).
 2. Run the SQL that creates the tables above and the security rules.
 3. Put **only** the Project URL and the publishable (anon) key in the app. Never put the database password or the service_role key in GitHub.
