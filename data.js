@@ -43,7 +43,11 @@ const DIRTNA = {
   demoReports: [
     { place: "ruwais", type: "rubbish", note: "Plastic bags and bottles near the shaded seats.", hoursAgo: 30, status: "cleared", afterNote: "3 bags collected.", by: "yasmin" },
     { place: "moreeb", type: "fire",    note: "Fire pit left burning after a camp, near the parking.", hoursAgo: 5, status: "onway", by: "yasmin" },
-    { place: "mirfa",  type: "animal",  note: "Turtle on the sand, not moving much.", hoursAgo: 2, status: "checked" },
-    { place: "hameem", type: "rubbish", note: "Camp left with food waste and cans.", hoursAgo: 1, status: "received" }
+    { place: "mirfa",  type: "animal",  note: "A sea turtle on the beach with a discarded fishing net tangled around one flipper. It cannot get back to the sea and needs urgent wildlife rescue. (AI photo)", hoursAgo: 2, status: "checked", photos: ["assets/reports/turtle-mirfa-ai.jpg"], oldNote: "Turtle on the sand, not moving much." },
+    { place: "hameem", type: "rubbish", note: "Camp left with food waste and cans.", hoursAgo: 1, status: "received" },
+    /* Version 9.3: two example reports with AI concept photos (not real incidents) */
+    { place: "moreeb", type: "animal", note: "تم رصد غزال عربي يبدو أنه مصاب في إحدى قوائمه ويواجه صعوبة في الوقوف. يرجى إرسال فريق إنقاذ الحياة الفطرية. (صورة توضيحية بالذكاء الاصطناعي)", hoursAgo: 1.5, status: "checked", photos: ["assets/reports/gazelle-liwa-ai.jpg"], v93: true },
+    { place: "zayed", type: "rubbish", note: "Rubbish bags, boxes and food containers left by the road under the trees. (AI photo)", hoursAgo: 0.5, status: "received", photos: ["assets/reports/rubbish-roadside-ai.jpg"], v93: true },
+    { place: "mirfa", type: "rubbish", note: "توجد نفايات متفرقة على الشاطئ قرب خط المياه: عبوات وأكياس بلاستيكية وعلب طعام ومخلفات أخرى. يرجى تنظيف الموقع حفاظاً على البيئة البحرية. (صورة توضيحية بالذكاء الاصطناعي)", hoursAgo: 0.3, status: "received", photos: ["assets/reports/rubbish-beach-mirfa-ai.jpg"], v93: true }
   ]
 };

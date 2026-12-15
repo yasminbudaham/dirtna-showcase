@@ -84,8 +84,8 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | **Update** | 15&nbsp;Dec (afternoon) | Version 9.1: feedback form with no sign-in (https://yasminbudaham.github.io/dirtna-showcase/feedback/), survey removed, proposal updated to what really happened. |
 | **Next** | 14&#8209;19&nbsp;Dec | Testing with real people (friends, remote) and their feedback, pilot with real QR signs, first real numbers. |
 
-**Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared database ready to switch on.
-**Planned:** shared online database (reports reach other phones), alerts to teams, pilot with real signs, numbers for the municipality. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
+**Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared online database on (since 15 Dec, reports reach the team's phones), feedback form with no sign-in.
+**Planned:** phone notifications for teams, time to clear and busy days for the municipality, pilot with real signs after the hackathon when a partner agrees. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
 ## Project files
 | What | Link |
@@ -93,7 +93,7 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | Live prototype | https://yasminbudaham.github.io/dirtna-showcase/ |
 | Demo video (1 minute) | [docs/Dirtna_Demo_Video.mp4](docs/Dirtna_Demo_Video.mp4) |
 | How-to videos: visitor, field team, admin, registered visitor | [docs/videos/](docs/videos/) |
-| Proposal (updated 14 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
+| Proposal (updated 15 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Dirtna_Guide_for_Judges.docx](docs/Dirtna_Guide_for_Judges.docx) |
@@ -107,8 +107,8 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | How it is built and how to run it | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 
 ## Next steps
-- Shared online database so reports reach the teams' phones, with alerts
-- Pilot with 3 real QR signs at a beach and a desert camp
+- Phone notifications for the teams
+- Pilot with 3 real QR signs at a beach and a desert camp, when a partner agrees
 - Numbers for the municipality: reports per place, time to clear, busy weekends
 
 ## Contact

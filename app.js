@@ -68,21 +68,27 @@ function upgradeUsers() {
   DIRTNA.demoAccounts.filter(d => !DB.users.some(u => u.username === d.username)).forEach(d => { DB.users.push(makeDemoUser(d)); changed = true; });
   if (!DB.v7) { const fix = x => typeof x === "string" ? (/^data:/.test(x) ? x : x.replace(/Naqaa/g, "Dirtna").replace(/NAQAA/g, "DIRTNA").replace(/نقاء/g, "ديرتنا")) : Array.isArray(x) ? x.map(fix) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "hash" ? v : fix(v)])) : x;
     DB.users = fix(DB.users); DB.reports = fix(DB.reports); DIRTNA.demoReports.forEach((d, i) => { const r = DB.reports.find(x => x.demo && x.place === d.place && x.type === d.type); if (d.by && r && !r.reporter) r.reporter = d.by; }); DB.v7 = true; changed = true; }
+  if (!DB.v93b) { DIRTNA.demoReports.filter(d => d.oldNote).forEach(d => { const r = DB.reports.find(x => x.demo && x.note === d.oldNote && !(x.photos || []).length); if (r) { r.note = d.note; r.photos = d.photos.slice(); r.photo = d.photos[0]; } });
+    DIRTNA.demoReports.filter(d => d.v93 && !DB.reports.some(r => r.note === d.note)).forEach(addDemoReport); DB.v93 = DB.v93b = true; changed = true; }
+  if (!DB.v93) { DIRTNA.demoReports.filter(d => d.v93 && !DB.reports.some(r => r.note === d.note)).forEach(addDemoReport); DB.v93 = true; changed = true; }
   if (changed) save();
+}
+/* one example report, with its steps up to its status */
+function addDemoReport(d) {
+  const at = new Date(Date.now() - d.hoursAgo * 3600e3).toISOString();
+  const r = newReport({ place: d.place, type: d.type, note: d.note, photos: d.photos }, at);
+  if (d.by) r.reporter = d.by; // two example reports belong to the demo visitor, so My reports is not empty
+  const order = ["received", "checked", "onway", "cleared"];
+  for (let i = 1; i <= order.indexOf(d.status); i++) {
+    const t = new Date(new Date(at).getTime() + i * 40 * 60000).toISOString();
+    r.history.push({ status: order[i], at: t, by: i === 1 ? "Admin" : L(DIRTNA.teams[r.team], "en"), note: order[i] === "cleared" ? d.afterNote || "" : "" });
+    r.status = order[i];
+  }
+  r.demo = true; return r;
 }
 function seed() {
   DB = { seq: 1000, reports: [] }; seedUsers();
-  DIRTNA.demoReports.forEach(d => {
-    const at = new Date(Date.now() - d.hoursAgo * 3600e3).toISOString();
-    const r = newReport({ place: d.place, type: d.type, note: d.note }, at);
-    if (d.by) r.reporter = d.by; // two example reports belong to the demo visitor, so My reports is not empty
-    const order = ["received", "checked", "onway", "cleared"];
-    for (let i = 1; i <= order.indexOf(d.status); i++) {
-      const t = new Date(new Date(at).getTime() + i * 40 * 60000).toISOString();
-      r.history.push({ status: order[i], at: t, by: i === 1 ? "Admin" : L(DIRTNA.teams[r.team], "en"), note: order[i] === "cleared" ? d.afterNote || "" : "" });
-      r.status = order[i];
-    }
-  });
+  DIRTNA.demoReports.forEach(addDemoReport);
   DB.reports.forEach(r => { r.demo = true; });
   save();
 }
@@ -397,19 +403,22 @@ function howScan() {
   if (DEV === "desktop") return modal(`<div class="how"><span class="hic">${ic("scan", "big")}</span><h2>${t("Scan works best on a phone or iPad", "المسح أفضل على الجوال أو الآيباد")}</h2>
     <p>${t("Every beach and camp has its own Dirtna sign. Laptop cameras face you, not the place, so open Dirtna on your phone or iPad: scan this code with its camera.", "لكل شاطئ ومخيم لوحة ديرتنا خاصة. كاميرا اللابتوب تكون باتجاهك وليس باتجاه المكان، فافتح ديرتنا على جوالك أو الآيباد: امسح هذا الرمز بكاميرته.")}</p>
     <div class="minisign"><b>Dirtna | ديرتنا</b><div class="qr">${qrSVG(site)}</div><small>${t("Open Dirtna on your phone", "افتح ديرتنا على جوالك")}</small></div>
-    <div class="row"><a class="btn green" href="#/report" onclick="closeModal()">${ic("image")} ${t("Report from this laptop with a photo you have", "بلّغ من اللابتوب بصورة عندك")}</a></div></div>`);
-  modal(`<div class="how"><span class="hic">${ic("scan", "big")}</span><h2>${t("Scan the sign", "امسح اللوحة")}</h2>
-    <p>${t("Every beach and camp has its own Dirtna sign. Point your camera at the QR code: the report page opens with the place already filled in.", "لكل شاطئ ومخيم لوحة ديرتنا خاصة. وجّه الكاميرا إلى رمز QR فتفتح صفحة البلاغ والمكان محدد مسبقاً.")}</p>
-    <div class="row" style="flex-direction:column"><button class="btn green w" onclick="scanSign()">${ic("scan")} ${t("Open camera and scan the sign", "افتح الكاميرا وامسح اللوحة")}</button>
-    <button class="btn ghost w" onclick="snapNow()">${ic("camera")} ${t("No sign here? Take a photo and choose the place", "ما في لوحة؟ صوّر واختر المكان")}</button></div></div>`);
+    <div class="row"><a class="btn green" href="#/report" onclick="closeModal()">${ic("image")} ${t("Report from this laptop with a photo you have", "بلّغ من اللابتوب بصورة عندك")}</a><button class="btn ghost" onclick="scanSign()">${ic("camera")} ${t("Use this laptop's camera anyway", "استخدم كاميرا اللابتوب")}</button></div></div>`);
+  modal(`<div class="how"><span class="hic">${ic("scan", "big")}</span><h2>${t("Scan or snap", "امسح أو صوّر")}</h2>
+    <p>${t("One camera does both: point it at the Dirtna sign to tell us where you are, and press the white button to take a photo of what you want to report. Do them in any order.", "الكاميرا نفسها تسوي الاثنين: وجّهها إلى لوحة ديرتنا لنعرف وين أنت، واضغط الزر الأبيض لتصوير الشي اللي تبي تبلّغ عنه. بأي ترتيب تبي.")}</p>
+    <div class="row" style="flex-direction:column"><button class="btn green w" onclick="scanSign()">${ic("camera")} ${t("Open camera", "افتح الكاميرا")}</button>
+    <button class="btn ghost w" onclick="snapNow()">${ic("image")} ${t("Use the phone camera or gallery instead", "استخدم كاميرا الجوال أو المعرض بدلاً منها")}</button></div></div>`);
 }
 /* in-app QR scanner: the browser's own detector where there is one, otherwise jsQR (loaded only when needed) */
 const SCAN = { t: null, stream: null };
 function loadScript(src) { return new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
 function stopScan() { clearInterval(SCAN.t); SCAN.t = null; if (SCAN.stream) SCAN.stream.getTracks().forEach(k => k.stop()); SCAN.stream = null; }
 async function scanSign() {
-  modal(`<div class="how"><h2>${t("Point at the Dirtna sign", "وجّه الكاميرا إلى لوحة ديرتنا")}</h2><div class="scanbox"><video id="scv" playsinline muted></video><span class="scanframe"></span></div>
-    <p class="note" id="scmsg">${t("Hold steady, about 30 cm from the sign.", "ثبّت الجوال على بعد ٣٠ سم تقريباً من اللوحة.")}</p><button class="btn ghost" onclick="closeModal()">${t("Cancel", "إلغاء")}</button></div>`);
+  modal(`<div class="how"><h2>${t("Scan the sign or take a photo", "امسح اللوحة أو صوّر")}</h2><div class="scanbox"><video id="scv" playsinline muted></video><span class="scanframe"></span></div>
+    <div class="camrow"><span id="scplace" class="camchip">${F.place && place(F.place) ? "📍 " + esc(L(place(F.place))) : "📍 " + t("Point at the sign to add the place", "وجّه للوحة لإضافة المكان")}</span><span id="sccount" class="camchip">${ic("image")} ${F.photos.length}/4</span></div>
+    <div class="camrow"><button class="shutter" onclick="snapFrame()" aria-label="${t("Take a photo", "التقط صورة")}"></button></div>
+    <p class="note" id="scmsg">${t("Sign: hold about 30 cm away. Problem: press the white button.", "اللوحة: ثبّت الجوال على بعد ٣٠ سم تقريباً. المشكلة: اضغط الزر الأبيض.")}</p>
+    <div class="row"><button class="btn green" id="scgo" onclick="scanDone()" ${F.photos.length || F.place ? "" : "disabled"}>${ic("check")} ${t("Continue to the report", "كمّل البلاغ")}</button><button class="btn ghost" onclick="closeModal()">${t("Cancel", "إلغاء")}</button></div></div>`);
   try { SCAN.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }); }
   catch (e) { $("scmsg").textContent = t("The camera is blocked. Allow camera access for this site, or scan the sign with your phone's camera app.", "الكاميرا محجوبة. اسمح باستخدام الكاميرا لهذا الموقع، أو امسح اللوحة بتطبيق الكاميرا في جوالك."); return; }
   const v = $("scv"); if (!v) return stopScan(); v.srcObject = SCAN.stream; try { await v.play(); } catch (e) {}
@@ -425,9 +434,28 @@ async function scanSign() {
 }
 function handleScan(txt) {
   const m = txt.match(/#\/report\?p=([a-z0-9_-]+)/i);
-  if (m && place(m[1])) { closeModal(); location.hash = "#/report?p=" + m[1]; toast("✔", t(`You are at ${L(place(m[1]))}`, `أنت في ${L(place(m[1]))}`)); }
+  if (m && place(m[1])) {
+    if (F.place === m[1] && F.fromSign === m[1]) return;
+    F.place = m[1]; F.fromSign = m[1]; F.picking = false; F.newMode = true;
+    const c = $("scplace"); if (c) { c.textContent = "📍 " + L(place(m[1])); c.classList.add("ok"); }
+    const g = $("scgo"); if (g) g.disabled = false;
+    if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {}
+    toast("✔", t(`You are at ${L(place(m[1]))}. Now take a photo, or continue.`, `أنت في ${L(place(m[1]))}. صوّر الآن أو كمّل.`));
+  }
   else { const e = $("scmsg"); if (e) e.textContent = t("This code is not a Dirtna sign. Try the sign at the place.", "هذا الرمز ليس لوحة ديرتنا. جرّب اللوحة الموجودة في المكان."); }
 }
+/* take a photo from the open camera and add it to the report */
+function snapFrame() {
+  const v = $("scv"); if (!v || !v.videoWidth) return;
+  if (F.photos.length >= 4) return toast(t("Photos", "الصور"), t("Up to 4 photos.", "حتى ٤ صور."));
+  const k = Math.min(1, 900 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+  c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  F.photos.push(c.toDataURL("image/jpeg", 0.8)); F.newMode = true;
+  const n = $("sccount"); if (n) n.innerHTML = ic("image") + " " + F.photos.length + "/4";
+  const g = $("scgo"); if (g) g.disabled = false;
+  const b = document.querySelector(".scanbox"); if (b) { b.classList.add("flash"); setTimeout(() => b.classList.remove("flash"), 200); }
+}
+function scanDone() { closeModal(); S.skip = true; location.hash = "#/report" + (F.place ? "?p=" + F.place : ""); render(); }
 /* the 4 boxes on the home page each do something different:
    Scan = camera, Snap = what you can report (pick one to start), Team acts = which team and how busy, Follow = how a report moves, and tracking */
 function howSnap() {

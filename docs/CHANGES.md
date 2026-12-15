@@ -14,6 +14,16 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
 
+# Version 9.3 (15 Dec, evening) | النسخة 9.3
+
+| What changed | Why |
+|---|---|
+| **Proposal and README brought up to date**: the shared database is shown as working (since 15 Dec), status on 15 December, new features and users added, the pilot and phase 2 items marked honestly | Some rows still said "planned" or "this device only" |
+| **Scan or snap with one camera**: Scan on the home page opens the camera; point it at the Dirtna sign to fill in the place, and press the white button to take photos of the problem, in any order, then Continue to the report. On a laptop there is also "Use this laptop's camera anyway" | So a visitor does both from one screen |
+| **Example reports with AI concept photos**: the Mirfa beach turtle now has a photo (tangled in a fishing net) and a fuller note; new reports for an injured Arabian gazelle at Moreeb dune camp, Liwa (Arabic note, sent to the wildlife team), roadside rubbish at the Madinat Zayed camp area (English note) and beach rubbish at Mirfa beach (Arabic note). Added on their own the first time the new version opens. Not real incidents | So the admin, wildlife team and municipality flows can be shown with realistic photos |
+
+تحديث المقترح والملف التعريفي: قاعدة البيانات المشتركة تعمل منذ 15 ديسمبر، وإضافة الميزات والمستخدمين الجدد.
+
 # Version 9.1 (15 Dec, afternoon) | النسخة 9.1
 
 | What changed | Why |
