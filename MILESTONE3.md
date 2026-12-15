@@ -17,19 +17,23 @@ Tatweer Hackathon Edition 2 · Track 1: Environment · Team Nakhla (Yasmin Budah
 - Map of the real Al Dhafra coastline, plus street and satellite maps; English and Arabic on phone, tablet and laptop.
 
 ## Simulation note
-The 7 beaches and camps use real Al Dhafra coordinates. Reports with an **Example** badge are made up for the prototype. Real test reports were made at "Al Warqa'a 1 test spot" in Dubai (badge **Test place**) as a simulation of a beach or camp. Data is saved in the browser of each device; the shared database is the next step.
+The 7 beaches and camps use real Al Dhafra coordinates. Reports with an **Example** badge are made up for the prototype. Real test reports were made at "Al Warqa'a 1 test spot" in Dubai (badge **Test place**) as a simulation of a beach or camp. Since 15 Dec all data is saved in a shared online database (Supabase), so a report sent on one phone reaches the admin and the team on other devices. Testers used fake details; photos in the test reports are AI pictures.
 
 ## Who tested it
 Real people outside the team used the working core themselves. Roles only, no names, shared with their consent. Full log: [docs/evidence-log.csv](docs/evidence-log.csv).
 
-| Tester | Role | Date | How (in person, video call, live link) | What they did | What happened | What they said |
+| Tester | Role | Date | How | What they did | What happened | What they said |
 |---|---|---|---|---|---|---|
-| Tester A | *(e.g. university student)* | | | Scanned a sign, sent a report with photos, tracked it | | |
-| Tester B | *(e.g. home business owner)* | | | Signed in as admin and team, checked and cleared a report | | |
-| Tester C *(optional)* | | | | | | |
+| T1 | Visitor with a free account (friend) | 15 Dec | Remotely, on her phone, live link | Registered, reported a sea turtle caught in a fishing net (Sila beach) with a photo, tracked DR-1005 | The report reached the admin on another device; the admin checked it and sent it to the wildlife team | (Arabic) She could make the report, but there was no way to scan the QR code inside the app |
+| T2 | Visitor, no account (friend) | 15 Dec | Remotely, on her phone, live link | Reported an injured gazelle (Hameem desert camp) with a photo and an Arabic note, got DR-1006 | The report reached the admin within seconds | (Arabic) Overall nice, but no way to send the report number to her email instead of her phone number |
+
+Both testers used Arabic, fake details and AI pictures, and agreed that their words can be used without their names or numbers.
 
 ## What we learned
-- *(one line per thing you learned from the testers)*
+- Testers expect to scan the sign from inside Dirtna, not only with the phone's own camera.
+- Not everyone wants to share a phone number: some prefer email to keep their report number.
+- Both testers chose Arabic.
 
 ## What we changed because of testing
-- *(one line per change, with the date)*
+- 15 Dec (Version 9.3): Scan opens one camera that reads the Dirtna sign and takes photos, then continues to the report (from T1).
+- Planned: Send to my email next to Send to WhatsApp for the report number (from T2).
