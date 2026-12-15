@@ -96,7 +96,7 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | Demo video (1 minute) | [docs/Dirtna_Demo_Video.mp4](docs/Dirtna_Demo_Video.mp4) |
 | How-to videos: visitor, field team, admin, registered visitor | [docs/videos/](docs/videos/) |
 | Proposal (updated 16 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
-| Pitch deck | Coming with the final submission on 19 Dec |
+| Pitch deck (8 slides) | [docs/Dirtna_Pitch_Deck.pdf](docs/Dirtna_Pitch_Deck.pdf) |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Dirtna_Guide_for_Judges.docx](docs/Dirtna_Guide_for_Judges.docx) |
 | What changed (each version) | [docs/CHANGES.md](docs/CHANGES.md) |

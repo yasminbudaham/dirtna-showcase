@@ -1,10 +1,10 @@
 # Dirtna privacy | خصوصية ديرتنا
 
-Last updated: 13 Dec 2026. Dirtna is a prototype for Tatweer Hackathon Edition 2.
+Last updated: 16 Dec 2026. Dirtna is a prototype for Tatweer Hackathon Edition 2.
 
 ## In short
 - You can report **without an account, name or mobile**.
-- Today everything is saved **only in the browser of the device you use**. Nothing is sent to a server yet.
+- Since 15 Dec 2026 the test data is saved in a **shared online database (Supabase)**, so it reaches other phones within seconds. While this is a prototype, the test data can be read by anyone with the app link, so **use fake names and mobiles only**.
 - You can **delete your account and details** any time (My account, then Delete my account and data).
 
 ## What Dirtna collects and why
@@ -15,22 +15,24 @@ Last updated: 13 Dec 2026. Dirtna is a prototype for Tatweer Hackathon Edition 2
 | Mobile | Only if you type it | So the team can call you about this report. When live, a visitor who adds a mobile at sign-up may get a text with their username only, never the password | Admins and the team handling this report only. Never partners or the public |
 | Name, username, password | Only if you open an account | For My account (all your reports in one place) and for staff work | Admins. Passwords are scrambled (SHA-256) and never kept as plain text |
 | Organisation and position | Staff and partner accounts only | So admins can approve the right people | Admins |
+| "It is clean" confirmation, or a reopen with a photo and note (Version 11) | Only if a visitor chooses to | To check the clean-up really happened | Admins, the team handling it, partners, and anyone with the reference number |
+| Guardian card stamps (Version 11) | Registered visitors | Made from your own cleared reports; shows places only | Only you |
 
 Dirtna does not collect your location from your phone, does not use cookies for ads, and does not sell or share data.
 
 ## Photos
-Please do not take photos or videos of people's faces or car plates. Photos are made smaller on the phone before they are saved. In this prototype, videos stay only on the phone that recorded them.
+Please do not take photos or videos of people's faces or car plates. Photos are made smaller on the phone before they are saved, including reopen photos. In this prototype, videos stay only on the phone that recorded them.
 
 ## How long it is kept
 - Prototype: until you delete it, or the browser data is cleared.
-- With the shared database (planned): mobiles are removed from reports 90 days after they are cleared; reports and photos without personal details are kept to show which places need help.
+- With the shared database (on since 15 Dec): mobiles are removed from reports 90 days after they are cleared; reports and photos without personal details are kept to show which places need help.
 
 ## Delete your data
 - **Visitor account:** My account, then **Delete my account and data**. Your account is deleted, and your reports stay for the clean-up teams without your name or mobile.
 - **Report without an account, or staff and partner accounts:** email Yasmin Budaham, the team lead (the address will be added here before any real data is collected) with your reference number or username. Please don't put personal details in a public GitHub issue.
 
-## When the shared database is switched on
-Dirtna will use Supabase, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
+## The shared database (on since 15 Dec 2026)
+The app uses it since Version 9 ([DATABASE_SETUP.md](DATABASE_SETUP.md)). While it is a prototype the test table can be read by anyone who has the app link, so **testers use fake names and mobiles only** and no real personal data is entered. Before any real data, Dirtna will use Supabase sign-in, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
 
 ## Contact
 - Questions about the project: open an issue on this GitHub repository.
@@ -43,10 +45,10 @@ This page is a plain-language summary for a prototype, not legal advice.
 <div dir="rtl">
 
 ## بالعربي
-آخر تحديث: 13 ديسمبر 2026. ديرتنا نموذج أولي لهاكاثون تطوير، النسخة الثانية.
+آخر تحديث: 16 ديسمبر 2026. ديرتنا نموذج أولي لهاكاثون تطوير، النسخة الثانية.
 
 - يمكنك التبليغ **بدون حساب أو اسم أو رقم جوال**.
-- حالياً تُحفظ البيانات **في متصفح جهازك فقط** ولا تُرسل لأي خادم.
+- منذ 15 ديسمبر 2026 تُحفظ بيانات التجربة في **قاعدة بيانات مشتركة على الإنترنت (Supabase)** حتى تصل للأجهزة الأخرى خلال ثوانٍ. وبما أنه نموذج أولي، يمكن لأي شخص لديه رابط التطبيق قراءة بيانات التجربة، لذلك **استخدم أسماء وأرقام وهمية فقط**.
 - يمكنك **حذف حسابك وبياناتك** في أي وقت (حسابي ثم حذف حسابي وبياناتي).
 
 **ما نجمعه ولماذا:**

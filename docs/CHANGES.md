@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 12](#version-12-16-dec--النسخة-12) | 16 Dec | Pitch deck, 4 new how-to videos, updated flow charts, privacy and database pages |
 | [Version 11](#version-11-16-dec--النسخة-11) | 16 Dec | "Is it really clean?" confirm or reopen, Guardian card, sign-in errors and rules on the form, phone view for laptops |
 | [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (DR- fixed), My reports first, menus by account, map under pop-ups, shared database ready, new videos and flow charts |
 | [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Change place, Other with a text box, 4 home boxes that each do something, transparent tab icon, Arabic menu order |
@@ -14,6 +15,17 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 12 (16 Dec) | النسخة 12
+
+| What changed | Why |
+|---|---|
+| **Pitch deck** (8 slides): [docs/Dirtna_Pitch_Deck.pdf](Dirtna_Pitch_Deck.pdf) | Needed for the final submission and the finals |
+| **All 4 how-to videos** remade: "Is it really clean?", reopened reports first for the team and admin, password rules and the Guardian card | To show Version 11 |
+| **Flow charts** for the visitor, registered visitor, field team and admin updated | Same reason |
+| **PRIVACY and DATABASE_PLAN** now say the shared database is on since 15 Dec, and list reopen photos and Guardian stamps | They still said "only on this device" |
+
+العرض التقديمي، وفيديوهات الشرح الأربعة الجديدة، ومخططات الخطوات، وتحديث صفحات الخصوصية وقاعدة البيانات.
 
 # Version 11 (16 Dec) | النسخة 11
 

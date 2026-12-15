@@ -1,5 +1,7 @@
 # Dirtna database plan | خطة قاعدة البيانات
 
+> **Status (16 Dec 2026): done.** The shared Supabase database has been on since 15 Dec 2026, as planned below. Setup steps: [DATABASE_SETUP.md](DATABASE_SETUP.md). The plan stays here as the record of how it was designed.
+
 Today the demo saves everything in the browser of each device. The next step is one shared online database (Supabase, free plan), so a report sent on a visitor's phone reaches the admin's laptop and the team's phone at once.
 
 **Can it change later?** Yes. New columns and new tables can be added at any time without losing data. Renaming or deleting a column needs a small change in the app too, so the plan below already includes the fields the app will need soon.
