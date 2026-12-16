@@ -31,3 +31,28 @@ These shaped the first idea before it was narrowed to QR signs.
 - QR codes: `vendor/qrcode.js` by Kazuhiko Arase (MIT licence)
 - QR scanner inside the app: `vendor/jsQR.js` (jsQR 1.4.0 by Cosmo Wolfe, Apache-2.0, licence in `vendor/jsQR-LICENSE.txt`). Used only on phones and tablets when the browser has no built-in QR detector
 - Street map tiles: Esri World Street Map (© Esri, HERE, Garmin, © OpenStreetMap contributors)
+- Map: Leaflet 1.9 (BSD-2-Clause), `vendor/leaflet/`, https://leafletjs.com
+- Satellite tiles: Esri World Imagery (© Esri, Maxar, Earthstar Geographics)
+
+## AI tools used
+| AI tool | What it was used for | How it was checked |
+|---|---|---|
+| Claude (Anthropic), https://claude.ai | Help with code, texts in English and Arabic, tests, documents, research and the demo videos | Every result was read, tried and approved by Yasmin before upload |
+| AI image tool | The logo and icons (made for this project), and the example report photos used in tests (marked as AI pictures) | Labelled; no real people, faces or car plates |
+
+## Tools and services used to build it
+| What | Used for | Link |
+|---|---|---|
+| GitHub and GitHub Pages | Code and the free live website | https://pages.github.com |
+| Supabase (free plan) | Shared database from Version 7 (switched on in `config.js`) | https://supabase.com/docs/guides/api |
+| PostgREST | How the app reads and writes the database with plain web requests | https://docs.postgrest.org |
+| Fonts: El Messiri and Tajawal (SIL Open Font Licence), Times New Roman | Arabic headings and text; English text | https://fonts.google.com/specimen/El+Messiri · https://fonts.google.com/specimen/Tajawal |
+| Web App Manifest and service worker | Add to Home Screen and offline use | https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps |
+| BarcodeDetector (browser QR reader) | Scanning the QR sign (jsQR when the browser has no reader) with the camera | https://developer.mozilla.org/en-US/docs/Web/API/BarcodeDetector |
+| Playwright with Chrome | Automatic tests, screenshots and the demo videos | https://playwright.dev |
+| FFmpeg | Making the demo and how-to videos | https://ffmpeg.org |
+| LibreOffice and the docx library | Proposal and guide documents (Word and PDF) | https://www.libreoffice.org · https://docx.js.org |
+| Claude (Anthropic) | AI help with code, texts, tests and documents; every result checked by Yasmin | https://claude.ai |
+| AI image tool | The logo and icons (made for this project) | - |
+
+- Report messages phase 2 idea: [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md)

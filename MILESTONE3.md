@@ -29,6 +29,8 @@ Real people outside the team used the working core themselves. Roles only, no na
 
 Both testers used Arabic, fake details and AI pictures, and agreed that their words can be used without their names or numbers.
 
+**Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
+
 ## What we learned
 - Testers expect to scan the sign from inside Dirtna, not only with the phone's own camera.
 - Not everyone wants to share a phone number: some prefer email to keep their report number.

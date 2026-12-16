@@ -9,10 +9,15 @@
 
 <p align="center">
 <a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ جرّبه مباشرة</b></a> ·
-<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">فيديو العرض</a> ·
-<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how">فيديوهات الشرح</a> ·
-<a href="docs/Dirtna_Proposal_Updated.pdf">المقترح</a> ·
-<a href="docs/TRY_THE_DEMO.md">حسابات التجربة</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html">📱 عرض الجوال على اللابتوب</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">🎬 فيديو العرض</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/deck.html"><b>📊 العرض التقديمي</b></a> ·
+<a href="MILESTONE3.md">✅ المرحلة 3: من اختبره</a> ·
+<a href="docs/Dirtna_Guide_for_Judges.pdf">🧭 دليل لجنة التحكيم</a> ·
+<a href="docs/TRY_THE_DEMO.md">🔑 حسابات التجربة</a> ·
+<a href="docs/Dirtna_Proposal_Updated.pdf">📄 المقترح</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how">▶ فيديوهات الشرح</a> ·
+<a href="docs/SOURCES.md#ai-tools-used">🤖 أدوات الذكاء الاصطناعي</a> ·
 <a href="README.md">Read in English</a>
 </p>
 
@@ -86,6 +91,8 @@
 **يعمل الآن:** البلاغ من لوحة QR، الصورة والنوع، المتابعة بصور قبل وبعد، مسار المشرف والفريق، خريطة الساحل الحقيقي والأرقام، العربية والإنجليزية على كل الأجهزة، حساب الزائر الاختياري، عرض الجهة الشريكة، موافقة المشرف على الموظفين، قاعدة بيانات مشتركة تصل بها البلاغات لهواتف الفرق (من 15 ديسمبر)، نموذج الآراء.
 **مخطط له:** إشعارات على هواتف الفرق، وقت المعالجة والأيام المزدحمة للبلدية، تجربة بلوحات حقيقية بعد الهاكاثون عند موافقة شريك. خطة قاعدة البيانات: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). التفاصيل في [المقترح](docs/Dirtna_Proposal_Updated.pdf).
 
+**الاختبار:** أُجريت أول الاختبارات في 15 ديسمبر 2026، وأرسل المختبرون آراءهم عبر واتساب. أُضيف نموذج الرأي بعد ذلك، لذلك ينقل الفريق تلك الإجابات إلى النموذج من 16 ديسمبر. الاختبار مستمر: المختبرون الجدد يعبّئون النموذج بأنفسهم. [سجل الأدلة](docs/evidence-log.csv) يوضح ذلك لكل إجابة.
+
 ## ملفات المشروع
 | ماذا | الرابط |
 |---|---|
@@ -102,6 +109,7 @@
 | لوحات QR للأماكن السبعة | [docs/QR_Signs_Dirtna.pdf](docs/QR_Signs_Dirtna.pdf) · [الصور](docs/qr/) |
 | سجل الأدلة (تواصل واختبارات حقيقية) | [docs/evidence-log.csv](docs/evidence-log.csv) |
 | المصادر | [docs/SOURCES.md](docs/SOURCES.md) |
+| أدوات الذكاء الاصطناعي المستخدمة | [docs/SOURCES.md](docs/SOURCES.md#ai-tools-used) |
 | الخصوصية: ما نجمعه وكيف تحذفه | [docs/PRIVACY.md](docs/PRIVACY.md) |
 | كيف بُني وطريقة التشغيل | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 

@@ -7,11 +7,15 @@ Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra</p>
 
 <p align="center">
 <a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ Try it live</b></a> ·
-<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">Demo video</a> ·
-<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how">How-to videos</a> ·
-<a href="docs/Dirtna_Proposal_Updated.pdf">Proposal</a> ·
-<a href="docs/TRY_THE_DEMO.md">Demo accounts</a> ·
-<a href="MILESTONE3.md">Milestone 3: who tested it</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html">📱 Phone view on a laptop</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">🎬 Demo video</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/deck.html"><b>📊 Pitch deck</b></a> ·
+<a href="MILESTONE3.md">✅ Milestone 3: who tested it</a> ·
+<a href="docs/Dirtna_Guide_for_Judges.pdf">🧭 Guide for judges</a> ·
+<a href="docs/TRY_THE_DEMO.md">🔑 Demo accounts</a> ·
+<a href="docs/Dirtna_Proposal_Updated.pdf">📄 Proposal</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how">▶ How-to videos</a> ·
+<a href="docs/SOURCES.md#ai-tools-used">🤖 AI tools used</a> ·
 <a href="README.ar.md">اقرأ بالعربية</a>
 </p>
 
@@ -85,8 +89,10 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | **Update** | 15&nbsp;Dec (evening) | Version 10: How it works page and Send to my email after a report. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Next** | 14&#8209;19&nbsp;Dec | Testing with real people (friends, remote) and their feedback, pilot with real QR signs, first real numbers. |
 
+**Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
+
 **Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared online database on (since 15 Dec, reports reach the team's phones), feedback form with no sign-in, "Is it really clean?" (the visitor confirms the clean-up or reopens it with a photo), Guardian card with a stamp for each place helped, sign-in rules and errors shown on the form (Version 11).
-**Planned:** phone notifications for teams, time to clear and busy days for the municipality, pilot with real signs after the hackathon when a partner agrees. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
+**Planned:** phone notifications for teams, time to clear and busy days for the municipality, pilot with real signs after the hackathon when a partner agrees. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after a report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
 ## Project files
 | What | Link |
@@ -105,6 +111,7 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | QR signs for 7 places | [docs/QR_Signs_Dirtna.pdf](docs/QR_Signs_Dirtna.pdf) · [images](docs/qr/) |
 | Evidence log (real contacts and tests) | [docs/evidence-log.csv](docs/evidence-log.csv) |
 | Sources | [docs/SOURCES.md](docs/SOURCES.md) |
+| AI tools used | [docs/SOURCES.md: AI tools used](docs/SOURCES.md#ai-tools-used) |
 | Privacy: what is collected and how to delete it | [docs/PRIVACY.md](docs/PRIVACY.md) |
 | How it is built and how to run it | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 

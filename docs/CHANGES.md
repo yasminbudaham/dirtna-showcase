@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 13.1](#version-131-16-dec--النسخة-131) | 16 Dec | Welcome window stays in the phone view, lighter feedback banner with the full logo, README links in order of importance, AI tools used, testing note |
 | [Version 13](#version-13-16-dec--النسخة-13) | 16 Dec | Pitch deck as slides with Back and Next, videos play in the browser, Guide for Judges as PDF, pitch deck says "live web app, no download" |
 | [Version 12](#version-12-16-dec--النسخة-12) | 16 Dec | Pitch deck, 4 new how-to videos, updated flow charts, privacy and database pages |
 | [Version 11](#version-11-16-dec--النسخة-11) | 16 Dec | "Is it really clean?" confirm or reopen, Guardian card, sign-in errors and rules on the form, phone view for laptops |
@@ -16,6 +17,24 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 13.1 (16 Dec) | النسخة 13.1
+
+| What changed | Why |
+|---|---|
+| docs/phone.html: after a side button signs in, the welcome window stays until you tap its button (before, it closed after 1.4 seconds) | So people can read it |
+| Feedback form: lighter banner with the full logo on a transparent background | The logo is clear |
+| README: top links in order of importance for the judges, with the pitch deck and phone view added | Faster to find |
+| AI tools used: a section in docs/SOURCES.md, linked from the README | The hackathon asks for the AI tools used |
+| Testing note in the README and MILESTONE3; evidence log has two new columns: feedback_ref and feedback_entered_by | Shows which answers were copied from WhatsApp by the team and which come from testers themselves |
+
+| ما الذي تغيّر | لماذا |
+|---|---|
+| نافذة الترحيب في عرض الجوال تبقى حتى تضغط زرها | حتى تُقرأ |
+| شريط أفتح في نموذج الرأي مع الشعار كاملًا | الشعار واضح |
+| روابط أعلى الصفحة حسب الأهمية للحكام | أسرع في الوصول |
+| قسم أدوات الذكاء الاصطناعي المستخدمة | مطلوب في الهاكاثون |
+| ملاحظة الاختبار وعمودان جديدان في سجل الأدلة | يوضح من أدخل كل إجابة |
 
 # Version 13 (16 Dec) | النسخة 13
 
