@@ -7,8 +7,8 @@ Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra</p>
 
 <p align="center">
 <a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ Try it live</b></a> ·
-<a href="docs/Dirtna_Demo_Video.mp4">Demo video</a> ·
-<a href="docs/videos/">How-to videos</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">Demo video</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how">How-to videos</a> ·
 <a href="docs/Dirtna_Proposal_Updated.pdf">Proposal</a> ·
 <a href="docs/TRY_THE_DEMO.md">Demo accounts</a> ·
 <a href="MILESTONE3.md">Milestone 3: who tested it</a> ·
@@ -93,12 +93,12 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 |---|---|
 | Live prototype | https://yasminbudaham.github.io/dirtna-showcase/ |
 | See it as a phone, on a laptop | [docs/phone.html](https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html) |
-| Demo video (1 minute) | [docs/Dirtna_Demo_Video.mp4](docs/Dirtna_Demo_Video.mp4) |
-| How-to videos: visitor, field team, admin, registered visitor | [docs/videos/](docs/videos/) |
+| Demo video (1 minute) | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html) · [MP4 file](docs/Dirtna_Demo_Video.mp4) |
+| How-to videos: visitor, field team, admin, registered visitor | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how) · [files](docs/videos/) |
 | Proposal (updated 16 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
-| Pitch deck (8 slides) | [docs/Dirtna_Pitch_Deck.pdf](docs/Dirtna_Pitch_Deck.pdf) |
+| Pitch deck (8 slides) | [slides with Back / Next](https://yasminbudaham.github.io/dirtna-showcase/docs/deck.html) · [PDF](docs/Dirtna_Pitch_Deck.pdf) |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
-| Guide for the judges | [docs/Dirtna_Guide_for_Judges.docx](docs/Dirtna_Guide_for_Judges.docx) |
+| Guide for the judges | [PDF](docs/Dirtna_Guide_for_Judges.pdf) · [Word](docs/Dirtna_Guide_for_Judges.docx) |
 | What changed (each version) | [docs/CHANGES.md](docs/CHANGES.md) |
 | Database plan | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) · how to switch it on: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md) |
 | Messages idea (phase 2) | [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md) |

@@ -9,8 +9,8 @@
 
 <p align="center">
 <a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ جرّبه مباشرة</b></a> ·
-<a href="docs/Dirtna_Demo_Video.mp4">فيديو العرض</a> ·
-<a href="docs/videos/">فيديوهات الشرح</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">فيديو العرض</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how">فيديوهات الشرح</a> ·
 <a href="docs/Dirtna_Proposal_Updated.pdf">المقترح</a> ·
 <a href="docs/TRY_THE_DEMO.md">حسابات التجربة</a> ·
 <a href="README.md">Read in English</a>
@@ -90,12 +90,13 @@
 | ماذا | الرابط |
 |---|---|
 | النموذج المباشر | https://yasminbudaham.github.io/dirtna-showcase/ |
-| فيديو العرض (دقيقة) | [docs/Dirtna_Demo_Video.mp4](docs/Dirtna_Demo_Video.mp4) |
-| فيديوهات الشرح: الزائر، الفريق، المشرف، الزائر المسجّل | [docs/videos/](docs/videos/) |
+| فيديو العرض (دقيقة) | [شاهده في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html) · [ملف MP4](docs/Dirtna_Demo_Video.mp4) |
+| فيديوهات الشرح: الزائر، الفريق، المشرف، الزائر المسجّل | [شاهدها في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how) · [الملفات](docs/videos/) |
 | المقترح المحدّث 12 ديسمبر | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | العرض التقديمي | يُضاف مع التسليم النهائي في 19 ديسمبر |
 | حسابات التجربة وجولة في 3 دقائق | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
-| دليل لجنة التحكيم | [docs/Dirtna_Guide_for_Judges.docx](docs/Dirtna_Guide_for_Judges.docx) |
+| العرض التقديمي (8 شرائح) | [شرائح مع التالي / السابق](https://yasminbudaham.github.io/dirtna-showcase/docs/deck.html) · [PDF](docs/Dirtna_Pitch_Deck.pdf) |
+| دليل لجنة التحكيم | [PDF](docs/Dirtna_Guide_for_Judges.pdf) · [Word](docs/Dirtna_Guide_for_Judges.docx) |
 | ما الذي تغيّر في 12 ديسمبر | [docs/CHANGES.md](docs/CHANGES.md) |
 | خطة قاعدة البيانات | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) |
 | لوحات QR للأماكن السبعة | [docs/QR_Signs_Dirtna.pdf](docs/QR_Signs_Dirtna.pdf) · [الصور](docs/qr/) |

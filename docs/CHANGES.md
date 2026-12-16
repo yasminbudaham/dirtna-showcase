@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 13](#version-13-16-dec--النسخة-13) | 16 Dec | Pitch deck as slides with Back and Next, videos play in the browser, Guide for Judges as PDF, pitch deck says "live web app, no download" |
 | [Version 12](#version-12-16-dec--النسخة-12) | 16 Dec | Pitch deck, 4 new how-to videos, updated flow charts, privacy and database pages |
 | [Version 11](#version-11-16-dec--النسخة-11) | 16 Dec | "Is it really clean?" confirm or reopen, Guardian card, sign-in errors and rules on the form, phone view for laptops |
 | [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (DR- fixed), My reports first, menus by account, map under pop-ups, shared database ready, new videos and flow charts |
@@ -15,6 +16,24 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 13 (16 Dec) | النسخة 13
+
+| What changed | Why |
+|---|---|
+| New page docs/deck.html: the pitch deck one slide at a time, with Back and Next buttons, dots, keyboard arrows and swipe on a phone. The PDF is still there to download | Judges can click through the slides instead of scrolling a PDF |
+| New page docs/videos.html: the demo video and all how-to videos play in the browser, with full screen | GitHub shows "we can't show files this big" for the video files |
+| Guide for Judges now also as a PDF, next to the Word file (like the proposal) | It opens on GitHub with no download |
+| Pitch deck slide 4: "A live web app: open the link, no download". Next steps: a phone app (App Store) only after the hackathon, if needed | So nobody thinks it is already an App Store app |
+| README links for the videos and the pitch deck now open these pages | One click to watch |
+| The offline helper (sw.js) no longer stores video files | Videos play smoothly and the phone does not fill up |
+
+| ما الذي تغيّر | لماذا |
+|---|---|
+| صفحة جديدة للعرض التقديمي: شريحة واحدة في كل مرة مع زرّي التالي والسابق | ليتنقل الحكام بين الشرائح بدل التمرير في ملف PDF |
+| صفحة جديدة للفيديوهات: كلها تعمل في المتصفح مباشرة | لأن GitHub لا يعرض ملفات الفيديو الكبيرة |
+| دليل لجنة التحكيم أصبح متوفرًا بصيغة PDF أيضًا | يفتح على GitHub دون تنزيل |
+| الشريحة 4: تطبيق ويب مباشر، افتح الرابط، دون تنزيل | حتى لا يُفهم أنه تطبيق في متجر التطبيقات |
 
 # Version 12 (16 Dec) | النسخة 12
 
