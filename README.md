@@ -6,6 +6,10 @@
 Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra</p>
 
 <p align="center">
+<img src="https://img.shields.io/badge/live-web%20app%2C%20no%20download-1f883d" alt="Live web app, no download"> <img src="https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0F5E5A" alt="English and Arabic"> <img src="https://img.shields.io/badge/tested%20by-real%20people%2C%2015%20Dec-bf8700" alt="Tested by real people on 15 Dec"> <img src="https://img.shields.io/badge/version-13.2-0969da" alt="Version 13.2"> <img src="https://img.shields.io/badge/database-shared%2C%20live-8250df" alt="Shared live database">
+</p>
+
+<p align="center">
 <a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ Try it live</b></a> ·
 <a href="https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html">📱 Phone view on a laptop</a> ·
 <a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">🎬 Demo video</a> ·
@@ -18,6 +22,13 @@ Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra</p>
 <a href="docs/SOURCES.md#ai-tools-used">🤖 AI tools used</a> ·
 <a href="README.ar.md">اقرأ بالعربية</a>
 </p>
+
+<p align="center"><b>In 30 seconds</b></p>
+<table align="center"><tr><td align="center" width="33%"><img src="docs/qr-signs.jpg" alt="1. Scan" width="300"><br><b>1. Scan</b> the sign at the beach or camp</td><td align="center" width="33%"><img src="docs/track.jpg" alt="2. Track" width="300"><br><b>2. Track</b> with the DR- number, no account</td><td align="center" width="33%"><img src="docs/really-clean.jpg" alt="3. Confirm" width="300"><br><b>3. Confirm</b> it is really clean, or reopen it</td></tr></table>
+
+<p align="center"><b>At a glance</b></p>
+<table align="center"><tr><td align="center"><b>7</b><br>beaches and camps with a sign</td><td align="center"><b>2</b><br>real testers, both changed the app</td><td align="center"><b>0</b><br>accounts needed to report</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>seconds</b><br>for a report to reach the team</td></tr></table>
+
 
 > **New name:** Dirtna | ديرتنا ("our homeland" in Emirati) was called **Naqaa** until 13 Dec 2026. We renamed it because the name Naqaa is already used by other companies. The slogan stays: Khalleeha Nadheefa | خلّها نظيفة.
 
@@ -99,7 +110,7 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 |---|---|
 | Live prototype | https://yasminbudaham.github.io/dirtna-showcase/ |
 | See it as a phone, on a laptop | [docs/phone.html](https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html) |
-| Demo video (1 minute) | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html) · [MP4 file](docs/Dirtna_Demo_Video.mp4) |
+| Demo video (under 2 minutes) | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html) · [MP4 file](docs/Dirtna_Demo_Video.mp4) |
 | How-to videos: visitor, field team, admin, registered visitor | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how) · [files](docs/videos/) |
 | Proposal (updated 16 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | Pitch deck (8 slides) | [slides with Back / Next](https://yasminbudaham.github.io/dirtna-showcase/docs/deck.html) · [PDF](docs/Dirtna_Pitch_Deck.pdf) |

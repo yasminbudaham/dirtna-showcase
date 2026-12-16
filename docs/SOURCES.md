@@ -38,7 +38,7 @@ These shaped the first idea before it was narrowed to QR signs.
 | AI tool | What it was used for | How it was checked |
 |---|---|---|
 | Claude (Anthropic), https://claude.ai | Help with code, texts in English and Arabic, tests, documents, research and the demo videos | Every result was read, tried and approved by Yasmin before upload |
-| AI image tool | The logo and icons (made for this project), and the example report photos used in tests (marked as AI pictures) | Labelled; no real people, faces or car plates |
+| ChatGPT (images) and Canva | The logo and icons (made for this project), and the example report photos used in tests (marked as AI pictures) | Labelled; no real people, faces or car plates |
 
 ## Tools and services used to build it
 | What | Used for | Link |
@@ -53,6 +53,6 @@ These shaped the first idea before it was narrowed to QR signs.
 | FFmpeg | Making the demo and how-to videos | https://ffmpeg.org |
 | LibreOffice and the docx library | Proposal and guide documents (Word and PDF) | https://www.libreoffice.org · https://docx.js.org |
 | Claude (Anthropic) | AI help with code, texts, tests and documents; every result checked by Yasmin | https://claude.ai |
-| AI image tool | The logo and icons (made for this project) | - |
+| ChatGPT (images) and Canva | The logo and icons (made for this project) | - |
 
 - Report messages phase 2 idea: [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md)

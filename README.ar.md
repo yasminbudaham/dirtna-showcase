@@ -8,6 +8,10 @@
 هاكاثون تطوير النسخة الثانية · المسار الأول: البيئة · الظفرة</p>
 
 <p align="center">
+<img src="https://img.shields.io/badge/live-web%20app%2C%20no%20download-1f883d" alt="Live web app, no download"> <img src="https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0F5E5A" alt="English and Arabic"> <img src="https://img.shields.io/badge/tested%20by-real%20people%2C%2015%20Dec-bf8700" alt="Tested by real people on 15 Dec"> <img src="https://img.shields.io/badge/version-13.2-0969da" alt="Version 13.2"> <img src="https://img.shields.io/badge/database-shared%2C%20live-8250df" alt="Shared live database">
+</p>
+
+<p align="center">
 <a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ جرّبه مباشرة</b></a> ·
 <a href="https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html">📱 عرض الجوال على اللابتوب</a> ·
 <a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">🎬 فيديو العرض</a> ·
@@ -20,6 +24,13 @@
 <a href="docs/SOURCES.md#ai-tools-used">🤖 أدوات الذكاء الاصطناعي</a> ·
 <a href="README.md">Read in English</a>
 </p>
+
+<p align="center"><b>في 30 ثانية</b></p>
+<table align="center"><tr><td align="center" width="33%"><img src="docs/qr-signs.jpg" alt="امسح" width="300"><br><b>امسح</b> اللوحة عند الشاطئ أو المخيم</td><td align="center" width="33%"><img src="docs/track.jpg" alt="تابع" width="300"><br><b>تابع</b> برقم DR- بدون حساب</td><td align="center" width="33%"><img src="docs/really-clean.jpg" alt="أكّد" width="300"><br><b>أكّد</b> إنه صار نظيف، أو أعد فتح البلاغ</td></tr></table>
+
+<p align="center"><b>نظرة سريعة</b></p>
+<table align="center"><tr><td align="center"><b>7</b><br>شواطئ ومخيمات بلوحة</td><td align="center"><b>2</b><br>مختبرتان حقيقيتان غيّرتا التطبيق</td><td align="center"><b>0</b><br>حسابات مطلوبة للإبلاغ</td><td align="center"><b>2</b><br>لغتان: الإنجليزية والعربية</td><td align="center"><b>ثوانٍ</b><br>لوصول البلاغ للفريق</td></tr></table>
+
 
 > **اسم جديد:** ديرتنا (Dirtna) كان اسمه **نقاء** حتى ١٣ ديسمبر ٢٠٢٦، لأن اسم نقاء مستخدم من شركات أخرى. الشعار باقٍ: خلّها نظيفة.
 
@@ -97,7 +108,7 @@
 | ماذا | الرابط |
 |---|---|
 | النموذج المباشر | https://yasminbudaham.github.io/dirtna-showcase/ |
-| فيديو العرض (دقيقة) | [شاهده في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html) · [ملف MP4](docs/Dirtna_Demo_Video.mp4) |
+| فيديو العرض (أقل من دقيقتين) | [شاهده في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html) · [ملف MP4](docs/Dirtna_Demo_Video.mp4) |
 | فيديوهات الشرح: الزائر، الفريق، المشرف، الزائر المسجّل | [شاهدها في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how) · [الملفات](docs/videos/) |
 | المقترح المحدّث 12 ديسمبر | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | العرض التقديمي | يُضاف مع التسليم النهائي في 19 ديسمبر |

@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 13.2](#version-132-16-dec--النسخة-132) | 16 Dec | README: badges, 3 screens "In 30 seconds", "At a glance" numbers; AI tools named (ChatGPT, Canva); demo video length |
 | [Version 13.1](#version-131-16-dec--النسخة-131) | 16 Dec | Welcome window stays in the phone view, lighter feedback banner with the full logo, README links in order of importance, AI tools used, testing note |
 | [Version 13](#version-13-16-dec--النسخة-13) | 16 Dec | Pitch deck as slides with Back and Next, videos play in the browser, Guide for Judges as PDF, pitch deck says "live web app, no download" |
 | [Version 12](#version-12-16-dec--النسخة-12) | 16 Dec | Pitch deck, 4 new how-to videos, updated flow charts, privacy and database pages |
@@ -17,6 +18,20 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 13.2 (16 Dec) | النسخة 13.2
+
+| What changed | Why |
+|---|---|
+| README top: small badges (live web app, English and Arabic, tested by real people, version, shared database) | Quick facts at a glance |
+| README: "In 30 seconds" with 3 real screens, and "At a glance" with true numbers from the app and the evidence log | Judges see how it works before reading |
+| AI tools used: the image tools are named (ChatGPT and Canva) | Clear and honest |
+| Demo video length updated (under 2 minutes); Status date updated | Up to date |
+
+| ما الذي تغيّر | لماذا |
+|---|---|
+| شارات صغيرة أعلى الصفحة، و3 شاشات حقيقية، وأرقام سريعة | يفهم الحكام الفكرة بسرعة |
+| تسمية أدوات الصور (ChatGPT و Canva) | وضوح وأمانة |
 
 # Version 13.1 (16 Dec) | النسخة 13.1
 
