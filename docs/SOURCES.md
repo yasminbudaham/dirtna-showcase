@@ -56,3 +56,10 @@ These shaped the first idea before it was narrowed to QR signs.
 | ChatGPT (images) and Canva | The logo and icons (made for this project) | - |
 
 - Report messages phase 2 idea: [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md)
+
+
+## Numbers used in the README and pitch deck
+| Number | Source |
+|---|---|
+| Al Dhafra about 60% of Abu Dhabi's land, 35,250 km² | https://pages.dmt.gov.ae/en/Urban-Planning/Plan-Al-Dhafra |
+| 700,000+ visitors in 23 days, Liwa International Festival 2026 | https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/ |

@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 14.1](#version-141-17-dec--النسخة-141) | 17 Dec | New README top (judges row first), build log, video slider, numbers with sources, light deck viewer |
 | [Version 14](#version-14-16-dec--النسخة-14) | 16 Dec | Fresh screenshots (Arabic ones in the Arabic README), demo and how-to videos on their own pages, pilot plan, lighter pitch deck cover |
 | [Version 13.2](#version-132-16-dec--النسخة-132) | 16 Dec | README: badges, 3 screens "In 30 seconds", "At a glance" numbers; AI tools named (ChatGPT, Canva); demo video length |
 | [Version 13.1](#version-131-16-dec--النسخة-131) | 16 Dec | Welcome window stays in the phone view, lighter feedback banner with the full logo, README links in order of importance, AI tools used, testing note |
@@ -19,6 +20,16 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 14.1 (17 Dec) | النسخة 14.1
+
+| What changed | Why |
+|---|---|
+| Videos page: one video at a time, with ‹ Back on the left, › Next on the right, a "Next: ..." link at the top and a button for each video; light top bar. The "How-to videos" link now opens the first how-to video | The grid of small videos was hard to follow, and the How-to link opened an empty page |
+| README top: smaller logo; first row "For the judges (what the hackathon asks for)": Try it live, Demo video, Pitch deck, How it differs, AI tools used; second row "More"; repeated Live badge removed | Strict review: required items first, no repeated links |
+| "At a glance": "within 20 seconds" for a report to reach the team, plus 60% of Abu Dhabi's land is Al Dhafra; "In numbers" line with sources | "seconds" was vague; numbers need a source |
+| Build log: a closed section from First idea to Final, with short updates and links | So judges can see how the project grew in one click |
+| Pitch deck slide 2: 60% of Abu Dhabi's land and 700,000+ festival visitors, each with its source; deck viewer has a light top bar | Proof with real numbers; the dark bar looked heavy |
 
 # Version 14 (16 Dec) | النسخة 14
 
