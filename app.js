@@ -179,7 +179,7 @@ function nav(active) {
   /* visitors report and track; the field team works from My tasks; admins and partners follow everything from their own pages */
   const items = [["home", "home", "Home", "الرئيسية"], ["how", "info", "How it works", "كيف تعمل"]];
   if (!se || se.role === "visitor") items.push(["report", "camera", "Report", "بلّغ"], ["track", "search", "Track", "تتبع"]);
-  if (!se) items.push(["login", "login", "Sign in", "الدخول"]);
+  if (!se) { /* v14: Sign in is a button at the top of every page */ }
   else if (se.role === "visitor") items.push(["me", "user", "My account", "حسابي"], ["guardian", "shield", "Guardian card", "بطاقة الحارس"]);
   else if (se.role === "team") items.push(["team", "tasks", "My tasks", "مهامي"], ["signs", "qr", "QR signs", "لوحات QR"]);
   else if (se.role === "partner") items.push(["partner", "users", "Partner view", "عرض الشريك"]);
@@ -187,7 +187,7 @@ function nav(active) {
   const link = ([k, i, en, ar]) => `<a href="#/${k === "home" ? "" : k}" ${k === "track" ? `onclick="event.preventDefault();trackModal()"` : ""} class="${active === k ? "on" : ""}" ${active === k ? 'aria-current="page"' : ""}>${ic(i)}<span>${t(en, ar)}</span></a>`;
   $("navlinks").innerHTML = items.map(link).join("");
   $("tools").innerHTML = `<button class="langbtn" onclick="setLang('${S.lang === "ar" ? "en" : "ar"}')" aria-label="${S.lang === "ar" ? "English" : "العربية"}">${ic("globe")}<span lang="${S.lang === "ar" ? "en" : "ar"}">${S.lang === "ar" ? "English" : "عربي"}</span></button>` +
-    (se ? `<button class="iconbtn" onclick="logout()" title="${t("Log out", "خروج")}" aria-label="${t("Log out", "خروج")}">${ic("logout")}</button>` : "");
+    (se ? `<button class="iconbtn" onclick="logout()" title="${t("Log out", "خروج")}" aria-label="${t("Log out", "خروج")}">${ic("logout")}</button>` : (active === "login" ? "" : `<a class="signinbtn" href="#/login">${ic("login")}<span>${t("Sign in", "الدخول")}</span></a>`));
   $("bnav").innerHTML = items.filter(x => x[0] !== "guardian").slice(0, 5).map(link).join("");
 }
 function render() {

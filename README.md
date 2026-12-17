@@ -6,28 +6,28 @@
 Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/live-web%20app%2C%20no%20download-1f883d" alt="Live web app, no download"> <img src="https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0F5E5A" alt="English and Arabic"> <img src="https://img.shields.io/badge/tested%20by-real%20people%2C%2015%20Dec-bf8700" alt="Tested by real people on 15 Dec"> <img src="https://img.shields.io/badge/version-13.2-0969da" alt="Version 13.2"> <img src="https://img.shields.io/badge/database-shared%2C%20live-8250df" alt="Shared live database">
+<a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/badges/live-en.png" alt="Live web app, no download" height="30"></a> <a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 14" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
 </p>
 
 <p align="center">
 <a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ Try it live</b></a> ·
 <a href="https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html">📱 Phone view on a laptop</a> ·
-<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">🎬 Demo video</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=demo">🎬 Demo video</a> ·
 <a href="https://yasminbudaham.github.io/dirtna-showcase/docs/deck.html"><b>📊 Pitch deck</b></a> ·
 <a href="MILESTONE3.md">✅ Milestone 3: who tested it</a> ·
 <a href="docs/Dirtna_Guide_for_Judges.pdf">🧭 Guide for judges</a> ·
 <a href="docs/TRY_THE_DEMO.md">🔑 Demo accounts</a> ·
 <a href="docs/Dirtna_Proposal_Updated.pdf">📄 Proposal</a> ·
-<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how">▶ How-to videos</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=how">▶ How-to videos</a> ·
 <a href="docs/SOURCES.md#ai-tools-used">🤖 AI tools used</a> ·
 <a href="README.ar.md">اقرأ بالعربية</a>
 </p>
 
 <p align="center"><b>In 30 seconds</b></p>
-<table align="center"><tr><td align="center" width="33%"><img src="docs/qr-signs.jpg" alt="1. Scan" width="300"><br><b>1. Scan</b> the sign at the beach or camp</td><td align="center" width="33%"><img src="docs/track.jpg" alt="2. Track" width="300"><br><b>2. Track</b> with the DR- number, no account</td><td align="center" width="33%"><img src="docs/really-clean.jpg" alt="3. Confirm" width="300"><br><b>3. Confirm</b> it is really clean, or reopen it</td></tr></table>
+<table align="center"><tr><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/scan-sign.jpg" alt="1. Scan" width="300"></a><br><b>1. Scan</b> the sign at the beach or camp</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/step2-track.jpg" alt="2. Track" width="300"></a><br><b>2. Track</b> with the DR- number, no account</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/really-clean.jpg" alt="3. Confirm" width="300"></a><br><b>3. Confirm</b> it is really clean, or reopen it</td></tr></table>
 
 <p align="center"><b>At a glance</b></p>
-<table align="center"><tr><td align="center"><b>7</b><br>beaches and camps with a sign</td><td align="center"><b>2</b><br>real testers, both changed the app</td><td align="center"><b>0</b><br>accounts needed to report</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>seconds</b><br>for a report to reach the team</td></tr></table>
+<table align="center"><tr><td align="center"><b>7</b><br>beaches and camps with a sign</td><td align="center"><b>3</b><br>real testers, their feedback shaped the app</td><td align="center"><b>0</b><br>accounts needed to report</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>seconds</b><br>for a report to reach the team</td></tr></table>
 
 
 > **New name:** Dirtna | ديرتنا ("our homeland" in Emirati) was called **Naqaa** until 13 Dec 2026. We renamed it because the name Naqaa is already used by other companies. The slogan stays: Khalleeha Nadheefa | خلّها نظيفة.
@@ -98,20 +98,22 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 | **Update** | 15&nbsp;Dec | Version 8: transparent tab icon on MacBook (new icon files). See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 15&nbsp;Dec (afternoon) | Version 9.1: feedback form with no sign-in (https://yasminbudaham.github.io/dirtna-showcase/feedback/), survey removed, proposal updated to what really happened. |
 | **Update** | 15&nbsp;Dec (evening) | Version 10: How it works page and Send to my email after a report. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Next** | 14&#8209;19&nbsp;Dec | Testing with real people (friends, remote) and their feedback, pilot with real QR signs, first real numbers. |
+| **Milestone 3** | 16&nbsp;Dec | ✅ **Passed** (result announced 16 Dec 2026). |
+| **Update** | 17&nbsp;Dec | A third tester (T3) scanned a test QR sign, reported rubbish with 2 photos (DR-1012) and asked if Dirtna works with no internet: after the first visit the report page opens offline, and the report is sent when the signal is back. |
+| **Next** | 17&#8209;19&nbsp;Dec | More testers through the online feedback form. The pilot comes after the hackathon (see the pilot plan). |
 
 **Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
 
 **Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared online database on (since 15 Dec, reports reach the team's phones), feedback form with no sign-in, "Is it really clean?" (the visitor confirms the clean-up or reopens it with a photo), Guardian card with a stamp for each place helped, sign-in rules and errors shown on the form (Version 11).
-**Planned:** phone notifications for teams, time to clear and busy days for the municipality, pilot with real signs after the hackathon when a partner agrees. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after a report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
+**Planned:** phone notifications for teams, time to clear and busy days for the municipality, pilot with real signs after the hackathon (see the pilot plan). The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after a report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
 ## Project files
 | What | Link |
 |---|---|
 | Live prototype | https://yasminbudaham.github.io/dirtna-showcase/ |
 | See it as a phone, on a laptop | [docs/phone.html](https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html) |
-| Demo video (under 2 minutes) | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html) · [MP4 file](docs/Dirtna_Demo_Video.mp4) |
-| How-to videos: visitor, field team, admin, registered visitor | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how) · [files](docs/videos/) |
+| Demo video (under 2 minutes) | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=demo) · [MP4 file](docs/Dirtna_Demo_Video.mp4) |
+| How-to videos: visitor, field team, admin, registered visitor | [watch in the browser](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=how) · [files](docs/videos/) |
 | Proposal (updated 16 Dec) | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | Pitch deck (8 slides) | [slides with Back / Next](https://yasminbudaham.github.io/dirtna-showcase/docs/deck.html) · [PDF](docs/Dirtna_Pitch_Deck.pdf) |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
@@ -128,8 +130,22 @@ The plan is for Dirtna's reports to pass into the existing municipality and EAD 
 
 ## Next steps
 - Phone notifications for the teams
-- Pilot with 3 real QR signs at a beach and a desert camp, when a partner agrees
+- The pilot plan below
 - Numbers for the municipality: reports per place, time to clear, busy weekends
+
+## Pilot plan (after the hackathon)
+A small, measured pilot, once the municipality or the place owner gives permission:
+
+| | Plan |
+|---|---|
+| Where | 3 places: a beach (for example Mirfa), a desert camp (for example Moreeb) and a public camp area |
+| What | 2 QR signs at each place (entrance and parking), printed from the app |
+| How long | 4 weeks |
+| We count | Reports each week, time from report to cleared, reports reopened, visitors who confirm "really clean" |
+| A good result | At least 20 real reports, most cleared within 2 days, and the place wants to keep the signs |
+| Cost | Printing the signs; the app runs on free plans at this size |
+
+Why not now: signs on public beaches and camps need permission first, and real reports need a real crew to act on them. The app, the signs and the team views are ready for it.
 
 ## Contact
 - Questions about the project: open an [issue](https://github.com/yasminbudaham/dirtna-showcase/issues) on this repository.

@@ -8,28 +8,28 @@
 هاكاثون تطوير النسخة الثانية · المسار الأول: البيئة · الظفرة</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/live-web%20app%2C%20no%20download-1f883d" alt="Live web app, no download"> <img src="https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0F5E5A" alt="English and Arabic"> <img src="https://img.shields.io/badge/tested%20by-real%20people%2C%2015%20Dec-bf8700" alt="Tested by real people on 15 Dec"> <img src="https://img.shields.io/badge/version-13.2-0969da" alt="Version 13.2"> <img src="https://img.shields.io/badge/database-shared%2C%20live-8250df" alt="Shared live database">
+<a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/badges/live-ar.png" alt="تطبيق ويب مباشر بدون تحميل" height="30"></a> <a href="README.md"><img src="docs/badges/languages-ar.png" alt="العربية والإنجليزية" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-ar.png" alt="جرّبه أشخاص حقيقيون من 15 إلى 17 ديسمبر" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-ar.png" alt="اجتازت المرحلة الثالثة" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-ar.png" alt="النسخة 14" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-ar.png" alt="قاعدة بيانات مشتركة ومباشرة" height="30"></a>
 </p>
 
 <p align="center">
 <a href="https://yasminbudaham.github.io/dirtna-showcase/"><b>▶ جرّبه مباشرة</b></a> ·
 <a href="https://yasminbudaham.github.io/dirtna-showcase/docs/phone.html">📱 عرض الجوال على اللابتوب</a> ·
-<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html">🎬 فيديو العرض</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=demo">🎬 فيديو العرض</a> ·
 <a href="https://yasminbudaham.github.io/dirtna-showcase/docs/deck.html"><b>📊 العرض التقديمي</b></a> ·
 <a href="MILESTONE3.md">✅ المرحلة 3: من اختبره</a> ·
 <a href="docs/Dirtna_Guide_for_Judges.pdf">🧭 دليل لجنة التحكيم</a> ·
 <a href="docs/TRY_THE_DEMO.md">🔑 حسابات التجربة</a> ·
 <a href="docs/Dirtna_Proposal_Updated.pdf">📄 المقترح</a> ·
-<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how">▶ فيديوهات الشرح</a> ·
+<a href="https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=how">▶ فيديوهات الشرح</a> ·
 <a href="docs/SOURCES.md#ai-tools-used">🤖 أدوات الذكاء الاصطناعي</a> ·
 <a href="README.md">Read in English</a>
 </p>
 
 <p align="center"><b>في 30 ثانية</b></p>
-<table align="center"><tr><td align="center" width="33%"><img src="docs/qr-signs.jpg" alt="امسح" width="300"><br><b>امسح</b> اللوحة عند الشاطئ أو المخيم</td><td align="center" width="33%"><img src="docs/track.jpg" alt="تابع" width="300"><br><b>تابع</b> برقم DR- بدون حساب</td><td align="center" width="33%"><img src="docs/really-clean.jpg" alt="أكّد" width="300"><br><b>أكّد</b> إنه صار نظيف، أو أعد فتح البلاغ</td></tr></table>
+<table align="center"><tr><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/scan-sign-ar.jpg" alt="امسح" width="300"></a><br><b>امسح</b> اللوحة عند الشاطئ أو المخيم</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/step2-track-ar.jpg" alt="تابع" width="300"></a><br><b>تابع</b> برقم DR- بدون حساب</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/really-clean-ar.jpg" alt="أكّد" width="300"></a><br><b>أكّد</b> إنه صار نظيف، أو أعد فتح البلاغ</td></tr></table>
 
 <p align="center"><b>نظرة سريعة</b></p>
-<table align="center"><tr><td align="center"><b>7</b><br>شواطئ ومخيمات بلوحة</td><td align="center"><b>2</b><br>مختبرتان حقيقيتان غيّرتا التطبيق</td><td align="center"><b>0</b><br>حسابات مطلوبة للإبلاغ</td><td align="center"><b>2</b><br>لغتان: الإنجليزية والعربية</td><td align="center"><b>ثوانٍ</b><br>لوصول البلاغ للفريق</td></tr></table>
+<table align="center"><tr><td align="center"><b>7</b><br>شواطئ ومخيمات بلوحة</td><td align="center"><b>3</b><br>مختبرون حقيقيون، آراؤهم شكّلت التطبيق</td><td align="center"><b>0</b><br>حسابات مطلوبة للإبلاغ</td><td align="center"><b>2</b><br>لغتان: الإنجليزية والعربية</td><td align="center"><b>ثوانٍ</b><br>لوصول البلاغ للفريق</td></tr></table>
 
 
 > **اسم جديد:** ديرتنا (Dirtna) كان اسمه **نقاء** حتى ١٣ ديسمبر ٢٠٢٦، لأن اسم نقاء مستخدم من شركات أخرى. الشعار باقٍ: خلّها نظيفة.
@@ -72,7 +72,7 @@
 - [المشرف](docs/flows/admin.md)
 - [الجهة الشريكة (عرض فقط)](docs/flows/partner.md)
 
-![الرئيسية](docs/home.jpg)
+<a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/home-ar.jpg" alt="الرئيسية"></a>
 
 ## علاقة ديرتنا بالخدمات الموجودة
 في أبوظبي طرق للتبليغ بالصور: خدمة **"التقط صورة وبلّغ"** في تطبيق تم، وخدمة واتساب لدائرة البلديات والنقل، وتطبيق **ساهم** من هيئة البيئة للمتطوعين المدرّبين (عيون البيئة). ديرتنا لا يحل محلها، بل يضيف ما لا تغطيه:
@@ -97,10 +97,12 @@
 | **تحديث** | 13&nbsp;ديسمبر | تغيّر الاسم من نقاء إلى ديرتنا مع شعار جديد. بطاقة دخول واحدة، وصفحة الخصوصية داخل التطبيق، والكاميرا تفتح مباشرة في الجوال، وحتى 4 صور ومقطعي فيديو قصيرين. |
 | **تحديث** | 14&nbsp;ديسمبر | النسخة 6: زر تغيير المكان يعمل في صفحة البلاغ، وخيار أخرى يفتح خانة لكتابة نوع البلاغ، ولكل مربع في الرئيسية عمل مختلف (امسح، صوّر، الفريق يتحرك بأرقام مباشرة، تابع)، وأيقونة التبويب بخلفية شفافة، والقائمة بالعربي تبدأ من الرئيسية على اليمين. |
 | **تحديث** | 14&nbsp;ديسمبر (مساءً) | النسخة 7: نافذة تتبع مع DR- ثابتة؛ بلاغاتي أولاً للزائر المسجّل؛ قوائم حسب الحساب؛ الخريطة لا تغطي النوافذ؛ قاعدة البيانات المشتركة جاهزة في config.js. [docs/CHANGES.md](docs/CHANGES.md) |
-| **التالي** | 13&#8209;19&nbsp;ديسمبر | تجربة مع أشخاص حقيقيين (أصدقاء، عن بُعد) وآراؤهم، تجربة بلوحات QR حقيقية، أول أرقام حقيقية. |
+| **المرحلة 3** | 16&nbsp;ديسمبر | ✅ **اجتازت المرحلة الثالثة** (أُعلنت النتيجة 16 ديسمبر 2026). |
+| **تحديث** | 17&nbsp;ديسمبر | مختبر ثالث (T3) مسح لوحة QR تجريبية وبلّغ عن نفايات بصورتين (DR-1012) وسأل: هل يعمل ديرتنا بدون إنترنت؟ بعد أول زيارة تفتح صفحة البلاغ بدون إنترنت، ويُرسل البلاغ لما ترجع الشبكة. |
+| **التالي** | 17&#8209;19&nbsp;ديسمبر | مختبرون أكثر عبر نموذج الرأي. التجربة الميدانية بعد الهاكاثون (انظر خطة التجربة). |
 
 **يعمل الآن:** البلاغ من لوحة QR، الصورة والنوع، المتابعة بصور قبل وبعد، مسار المشرف والفريق، خريطة الساحل الحقيقي والأرقام، العربية والإنجليزية على كل الأجهزة، حساب الزائر الاختياري، عرض الجهة الشريكة، موافقة المشرف على الموظفين، قاعدة بيانات مشتركة تصل بها البلاغات لهواتف الفرق (من 15 ديسمبر)، نموذج الآراء.
-**مخطط له:** إشعارات على هواتف الفرق، وقت المعالجة والأيام المزدحمة للبلدية، تجربة بلوحات حقيقية بعد الهاكاثون عند موافقة شريك. خطة قاعدة البيانات: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). التفاصيل في [المقترح](docs/Dirtna_Proposal_Updated.pdf).
+**مخطط له:** إشعارات على هواتف الفرق، وقت المعالجة والأيام المزدحمة للبلدية، تجربة بلوحات حقيقية بعد الهاكاثون (انظر خطة التجربة). خطة قاعدة البيانات: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). التفاصيل في [المقترح](docs/Dirtna_Proposal_Updated.pdf).
 
 **الاختبار:** أُجريت أول الاختبارات في 15 ديسمبر 2026، وأرسل المختبرون آراءهم عبر واتساب. أُضيف نموذج الرأي بعد ذلك، لذلك ينقل الفريق تلك الإجابات إلى النموذج من 16 ديسمبر. الاختبار مستمر: المختبرون الجدد يعبّئون النموذج بأنفسهم. [سجل الأدلة](docs/evidence-log.csv) يوضح ذلك لكل إجابة.
 
@@ -108,8 +110,8 @@
 | ماذا | الرابط |
 |---|---|
 | النموذج المباشر | https://yasminbudaham.github.io/dirtna-showcase/ |
-| فيديو العرض (أقل من دقيقتين) | [شاهده في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html) · [ملف MP4](docs/Dirtna_Demo_Video.mp4) |
-| فيديوهات الشرح: الزائر، الفريق، المشرف، الزائر المسجّل | [شاهدها في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html#how) · [الملفات](docs/videos/) |
+| فيديو العرض (أقل من دقيقتين) | [شاهده في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=demo) · [ملف MP4](docs/Dirtna_Demo_Video.mp4) |
+| فيديوهات الشرح: الزائر، الفريق، المشرف، الزائر المسجّل | [شاهدها في المتصفح](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=how) · [الملفات](docs/videos/) |
 | المقترح المحدّث 12 ديسمبر | [PDF](docs/Dirtna_Proposal_Updated.pdf) · [Word](docs/Dirtna_Proposal_Updated.docx) |
 | العرض التقديمي | يُضاف مع التسليم النهائي في 19 ديسمبر |
 | حسابات التجربة وجولة في 3 دقائق | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
@@ -126,8 +128,22 @@
 
 ## الخطوات القادمة
 - إشعارات على هواتف الفرق
-- تجربة بثلاث لوحات QR حقيقية في شاطئ ومخيم صحراوي
+- خطة التجربة أدناه
 - أرقام للبلدية: البلاغات لكل مكان، وقت المعالجة، عطلات نهاية الأسبوع المزدحمة
+
+## خطة التجربة (بعد الهاكاثون)
+تجربة صغيرة نقيس نتائجها، بعد موافقة البلدية أو صاحب المكان:
+
+| | الخطة |
+|---|---|
+| أين | 3 أماكن: شاطئ (مثل المرفأ)، مخيم صحراوي (مثل تل مرعب)، ومنطقة مخيمات عامة |
+| ماذا | لوحتا QR في كل مكان (المدخل والمواقف)، تُطبع من التطبيق |
+| المدة | 4 أسابيع |
+| ماذا نقيس | البلاغات كل أسبوع، الوقت من البلاغ إلى المعالجة، البلاغات المعاد فتحها، الزوار الذين يؤكدون "صار نظيف" |
+| النتيجة الجيدة | 20 بلاغاً حقيقياً على الأقل، أغلبها يُعالج خلال يومين، ويرغب المكان في إبقاء اللوحات |
+| التكلفة | طباعة اللوحات؛ التطبيق يعمل على الخطط المجانية بهذا الحجم |
+
+لماذا ليس الآن: اللوحات في الشواطئ والمخيمات العامة تحتاج موافقة أولاً، والبلاغات الحقيقية تحتاج فريقاً حقيقياً يعالجها. التطبيق واللوحات وصفحات الفرق جاهزة لذلك.
 
 ## التواصل
 - أسئلة عن المشروع: افتح [Issue](https://github.com/yasminbudaham/dirtna-showcase/issues) في هذا المستودع.

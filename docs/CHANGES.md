@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 14](#version-14-16-dec--النسخة-14) | 16 Dec | Fresh screenshots (Arabic ones in the Arabic README), demo and how-to videos on their own pages, pilot plan, lighter pitch deck cover |
 | [Version 13.2](#version-132-16-dec--النسخة-132) | 16 Dec | README: badges, 3 screens "In 30 seconds", "At a glance" numbers; AI tools named (ChatGPT, Canva); demo video length |
 | [Version 13.1](#version-131-16-dec--النسخة-131) | 16 Dec | Welcome window stays in the phone view, lighter feedback banner with the full logo, README links in order of importance, AI tools used, testing note |
 | [Version 13](#version-13-16-dec--النسخة-13) | 16 Dec | Pitch deck as slides with Back and Next, videos play in the browser, Guide for Judges as PDF, pitch deck says "live web app, no download" |
@@ -18,6 +19,29 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 14 (16 Dec) | النسخة 14
+
+| What changed | Why |
+|---|---|
+| Tester T3 (DR-1012, 17 Dec) logged: asked about using Dirtna with no internet | Answer: after the first visit the report page opens offline and a report is sent when the signal is back; the first scan needs internet |
+| Phone view: a note in English and Arabic that it is the real app in a phone frame, with a link to the web app; the app now starts under the phone notch | So testers and judges know everything they do there counts, and the notch no longer covers the language button |
+| A **Sign in** button at the top of every page, next to the language button, on phones and laptops (same as Zabayen) | A Zabayen tester (17 Dec) had to go back to the first page to sign in, so both apps now keep Sign in on every page |
+| Step 2 picture ("Track") in "In 30 seconds" fixed in both READMEs; new badges as soft pills with icons, in the app fonts, Arabic badges in the Arabic README, and each badge opens a real page | The picture showed as broken on GitHub; the old badges had jumbled Arabic and opened an almost empty page |
+| New screenshots from today's app for "In 30 seconds" and the Arabic README uses Arabic screenshots | The old ones were from earlier versions |
+| The badges and screenshots in the README open something useful (live app, Milestone 3, changes, database plan) | Before, they opened a blank image page |
+| Demo video and how-to videos open on their own pages | Each link shows what it says |
+| Pilot plan (after the hackathon) in the README and the proposal, with what we will count | Shows how the project continues, written as a plan |
+| "Next" in the project journey updated: more testers through the feedback form until 19 Dec | Up to date |
+| Pitch deck cover: light background, logo without a box (PDF and slides page) | The logo looks clearer |
+| "Milestone 3 passed" (16 Dec): badge, status line and result line in MILESTONE3 | Official result from the organisers |
+
+| ما الذي تغيّر | لماذا |
+|---|---|
+| صور جديدة من التطبيق، وصور عربية في الصفحة العربية | الصور القديمة من نسخ سابقة |
+| فيديو العرض وفيديوهات الشرح كل منها في صفحته | كل رابط يفتح ما يقوله |
+| خطة التجربة بعد الهاكاثون في الصفحة والمقترح | توضّح كيف يستمر المشروع |
+| غلاف العرض التقديمي بخلفية فاتحة | الشعار أوضح |
 
 # Version 13.2 (16 Dec) | النسخة 13.2
 

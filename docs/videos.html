@@ -12,12 +12,16 @@ figcaption{padding:8px 10px 10px;font-size:17px}p.note{color:#555;font-size:16px
 </style></head><body>
 <header><img src="../assets/logo-full.png" alt="Dirtna | ديرتنا"><b>Dirtna videos | فيديوهات ديرتنا</b><a href="../">Try it live</a></header>
 <main><p class="note">Press ▶ to play here in the browser. Use ⛶ for full screen. Nothing to download.</p>
-<h2>Demo video | الفيديو التعريفي</h2>
+<section id="demo-s"><h2>Demo video | الفيديو التعريفي</h2>
 <video controls preload="metadata" playsinline poster="videos/posters/demo.jpg" src="Dirtna_Demo_Video.mp4"></video>
-<h2 id="how">How-to videos | فيديوهات الشرح</h2>
+<h2>How-to videos | فيديوهات الشرح</h2>
 <div class="grid">
 <figure><video controls preload="none" playsinline poster="videos/posters/howto-1.jpg" src="videos/Dirtna_HowTo_1_Visitor_Phone.mp4"></video><figcaption>1. Visitor (phone)<br><span dir="rtl">الزائر (هاتف)</span></figcaption></figure>
 <figure><video controls preload="none" playsinline poster="videos/posters/howto-2.jpg" src="videos/Dirtna_HowTo_2_Field_Team_Phone.mp4"></video><figcaption>2. Field team (phone)<br><span dir="rtl">الفريق الميداني (هاتف)</span></figcaption></figure>
 <figure><video controls preload="none" playsinline poster="videos/posters/howto-3.jpg" src="videos/Dirtna_HowTo_3_Admin_Laptop.mp4"></video><figcaption>3. Admin (laptop)<br><span dir="rtl">المشرف (لابتوب)</span></figcaption></figure>
 <figure><video controls preload="none" playsinline poster="videos/posters/howto-4.jpg" src="videos/Dirtna_HowTo_4_Registered_Visitor.mp4"></video><figcaption>4. Registered visitor (phone)<br><span dir="rtl">زائر مسجل (هاتف)</span></figcaption></figure>
-</div></main></body></html>
+</div></section><p class="note" id="more"></p></main><script>
+var q=(location.search.match(/only=(demo|how)/)||[])[1];
+if(q){document.getElementById(q=='demo'?'how-s':'demo-s').style.display='none';
+var m=document.getElementById('more');m.innerHTML=q=='demo'?'<a href="videos.html?only=how">▶ How-to videos for each user | فيديوهات الشرح</a>':'<a href="videos.html?only=demo">🎬 Demo video | الفيديو التعريفي</a>';}
+</script></body></html>

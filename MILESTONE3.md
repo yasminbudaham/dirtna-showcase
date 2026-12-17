@@ -2,10 +2,13 @@
 
 Tatweer Hackathon Edition 2 · Track 1: Environment · Team Nakhla (Yasmin Budaham)
 
+**Result: Passed** (announced 16 Dec 2026). Submitted 15 Dec; this page shows what was tested and what changed.  
+**النتيجة: اجتازت** (أُعلنت 16 ديسمبر 2026).
+
 **Live demo:** https://yasminbudaham.github.io/dirtna-showcase/
 *Dirtna was called Naqaa until 13 Dec 2026.*
 
-**Video of it working:** [docs/Dirtna_Demo_Video.mp4](docs/Dirtna_Demo_Video.mp4) and the how-to videos in [docs/videos/](docs/videos/). Real tester recordings: add to docs/videos/ (for example milestone3_tester_A.mp4).
+**Video of it working:** [demo video](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=demo) and [how-to videos for each user](https://yasminbudaham.github.io/dirtna-showcase/docs/videos.html?only=how), both play in the browser.
 **Repository:** this repository
 
 ## What the working core does today
@@ -28,6 +31,11 @@ Real people outside the team used the working core themselves. Roles only, no na
 | T2 | Visitor, no account (friend) | 15 Dec | Remotely, on her phone, live link | Reported an injured gazelle (Hameem desert camp) with a photo and an Arabic note, got DR-1006 | The report reached the admin within seconds | (Arabic) Overall nice, but no way to send the report number to her email instead of her phone number |
 
 Both testers used Arabic, fake details and AI pictures, and agreed that their words can be used without their names or numbers.
+
+### Testing after Milestone 3
+| Tester | Role | Date | How | What they did | What they asked | Answer |
+|---|---|---|---|---|---|---|
+| T3 | Visitor, no account (role to be added) | 17 Dec | Remotely, scanned the printed test QR sign for the Al Warqa'a 1 test spot (Dubai, not Al Dhafra) | Reported rubbish with 2 photos and got DR-1012 | Can it work with no internet, from scanning the sign to opening the page? | After the first visit the report page opens with no signal, and a report made offline is saved on the phone and sent when the signal is back. The very first scan needs internet. Weak signal at camps is part of the pilot plan. |
 
 **Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
 

@@ -9,10 +9,13 @@
 .side button:hover,.side button.on{background:#0F5E5A;color:#fff}
 .phone{width:410px;height:844px;border-radius:54px;background:#111;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;flex:none}
 .phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#111;border-radius:20px;z-index:3}
-iframe{width:382px;height:816px;border:0;border-radius:42px;background:#fff}.tip{font-size:15px;color:#555}.tip a{color:#0F5E5A}
+iframe{display:block;width:382px;height:776px;border:0;border-radius:0 0 42px 42px;background:#fff}.status{height:40px;background:#fff;border-radius:42px 42px 0 0}.tip{font-size:15px;color:#555}.tip a{color:#0F5E5A}
 @media(max-width:700px){.phone{display:none}.side:after{content:"On a phone? Just open the app link: this page is for laptops.";display:block;margin-top:12px;color:#a33}}
+.realnote{background:#fff;border:1.5px solid #0F6B63;border-left:6px solid #0F6B63;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:16px;line-height:1.45}.realnote b{color:#0F6B63}.realnote .ar{direction:rtl;text-align:right;margin-top:6px;font-family:Tahoma,Arial,sans-serif}.realnote a{color:#0F6B63}
 </style></head><body>
 <div class="row"><div class="side"><img src="../assets/logo-full.png" alt="Dirtna"><h1>Dirtna on a phone</h1><div class="sub">ديرتنا على الجوال</div>
+<div class="realnote"><div>✅ <b>This is the real app in a phone frame.</b> Reports and sign-in work here and go to the same test database. You can also open the <a href="https://yasminbudaham.github.io/dirtna-showcase/">web app</a> directly on your phone.</div><div class="ar">✅ <b>هذا هو التطبيق الحقيقي داخل إطار جوال.</b> البلاغات والدخول تعمل هنا وتصل إلى نفس قاعدة البيانات التجريبية. وتقدر تفتح <a href="https://yasminbudaham.github.io/dirtna-showcase/">تطبيق الويب</a> مباشرة على جوالك.</div></div>
+
 <button onclick="go('#/')">📷 Visitor: scan and report</button>
 <button onclick="go('#/');setTimeout(()=>A().trackModal(),300)">🔎 Track a report</button>
 <button onclick="as('yasmin','Yasmin@2026');setTimeout(()=>go('#/guardian'),4500)">🛡️ Visitor: Guardian card</button>
@@ -22,7 +25,7 @@ iframe{width:382px;height:816px;border:0;border-radius:42px;background:#fff}.tip
 <button onclick="as('partner','Partner@2026')">🤝 Partner view</button>
 <button onclick="lang()">🌐 English | عربي</button>
 <p class="tip">Judges on a laptop see exactly what a visitor sees on a phone. It is the live app inside the frame, so every button works. Each button signs in with a public test account.</p><p class="tip"><a href="../index.html">Open the full app</a> · All data is test data.</p></div>
-<div class="phone"><iframe id="app" src="../index.html" title="Dirtna app"></iframe></div></div>
+<div class="phone"><div class="status"></div><iframe id="app" src="../index.html" title="Dirtna app"></iframe></div></div>
 <script>
 const A = () => document.getElementById("app").contentWindow;
 function mark(b) { document.querySelectorAll(".side button").forEach(x => x.classList.toggle("on", x === b)); }
