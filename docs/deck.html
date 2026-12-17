@@ -12,21 +12,30 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 .dot{width:13px;height:13px;border-radius:50%;background:#BFD8D3;border:0;padding:0;cursor:pointer}.dot.on{background:#0F6B63}
 .cnt{margin-left:12px;font-size:17px}
 @media(max-width:640px){.stage{gap:6px;padding:8px}.stage img{max-width:calc(100vw - 100px)}.nav{width:42px;height:42px;font-size:24px}header b{font-size:17px}.cnt span{display:none}}
-</style></head><body>
-<header><img src="../assets/logo-full.png" alt="Dirtna | ديرتنا"><b>Dirtna pitch deck | العرض التقديمي</b><a href="Dirtna_Pitch_Deck.pdf" download>Download PDF</a></header>
+header .lg{background:#0F6B63;color:#fff!important;border-color:#0F6B63!important;font-family:'Tajawal','Times New Roman',serif}html[dir=rtl] header b{font-family:'Tajawal',Tahoma,sans-serif}
+@font-face{font-family:'Tajawal';src:url(../fonts/tajawal-arabic-500-normal.woff2)}</style></head><body>
+<header><img src="../assets/logo-full.png" alt="Dirtna | ديرتنا"><b id="ttl">Dirtna pitch deck</b><a class="lg" id="lg" href="#" role="button">العربية</a><a id="dl" href="Dirtna_Pitch_Deck.pdf" download>Download PDF</a></header>
 <div class="stage"><button class="nav" id="prev" aria-label="Back">‹</button><img id="s" alt="Slide 1" src="deck/slide-1.jpg"><button class="nav" id="next" aria-label="Next">›</button></div>
 <footer id="dots"></footer>
 <script>
-var N=8,i=1,s=document.getElementById('s'),dots=document.getElementById('dots');
-for(var k=1;k<=N;k++){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Slide '+k);b.onclick=(function(k){return function(){go(k)}})(k);dots.appendChild(b)}
+var N=8,i=1,L=/[?&]lang=ar/.test(location.search)?'ar':'en',s=document.getElementById('s'),dots=document.getElementById('dots');
+var T={en:{ttl:'Dirtna pitch deck',dl:'Download PDF',pdf:'Dirtna_Pitch_Deck.pdf',dir:'deck',sw:'العربية',hint:' · use the arrows or the keyboard ← →',sl:'Slide '},
+ar:{ttl:'العرض التقديمي - ديرتنا',dl:'تحميل PDF',pdf:'Dirtna_Pitch_Deck_AR.pdf',dir:'deck_ar',sw:'English',hint:' · استخدم الأسهم أو لوحة المفاتيح',sl:'شريحة '}};
+for(var k=1;k<=N;k++){var b=document.createElement('button');b.className='dot';b.onclick=(function(k){return function(){go(k)}})(k);dots.appendChild(b)}
 var c=document.createElement('span');c.className='cnt';dots.appendChild(c);
-function go(k){i=Math.max(1,Math.min(N,k));s.src='deck/slide-'+i+'.jpg';s.alt='Slide '+i;
-[].forEach.call(document.querySelectorAll('.dot'),function(d,j){d.classList.toggle('on',j==i-1)});
-c.innerHTML=i+' / '+N+'<span> · use the arrows or the keyboard ← →</span>';
-document.getElementById('prev').disabled=i==1;document.getElementById('next').disabled=i==N;location.replace('#'+i)}
+function setL(l){L=l;var t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
+document.getElementById('ttl').textContent=t.ttl;document.title=t.ttl;var d=document.getElementById('dl');d.textContent=t.dl;d.href=t.pdf;
+document.getElementById('lg').textContent=t.sw;
+document.getElementById('prev').textContent=L=='ar'?'›':'‹';document.getElementById('next').textContent=L=='ar'?'‹':'›';
+history.replaceState(null,'',location.pathname+(L=='ar'?'?lang=ar':'')+'#'+i);
+for(var k=1;k<=N;k++){(new Image()).src=t.dir+'/slide-'+k+'.jpg'}go(i)}
+function go(k){i=Math.max(1,Math.min(N,k));var t=T[L];s.src=t.dir+'/slide-'+i+'.jpg';s.alt=t.sl+i;
+[].forEach.call(document.querySelectorAll('.dot'),function(d,j){d.classList.toggle('on',j==i-1);d.setAttribute('aria-label',t.sl+(j+1))});
+c.innerHTML=i+' / '+N+'<span>'+t.hint+'</span>';
+document.getElementById('prev').disabled=i==1;document.getElementById('next').disabled=i==N;history.replaceState(null,'',location.pathname+location.search+'#'+i)}
+document.getElementById('lg').onclick=function(e){e.preventDefault();setL(L=='ar'?'en':'ar')};
 document.getElementById('prev').onclick=function(){go(i-1)};document.getElementById('next').onclick=function(){go(i+1)};
-document.addEventListener('keydown',function(e){if(e.key=='ArrowRight'||e.key=='PageDown'||e.key==' ')go(i+1);if(e.key=='ArrowLeft'||e.key=='PageUp')go(i-1)});
-var x0=null;s.addEventListener('touchstart',function(e){x0=e.touches[0].clientX});s.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
-for(var k=2;k<=N;k++){(new Image()).src='deck/slide-'+k+'.jpg'}
-go(parseInt(location.hash.slice(1))||1);
+document.addEventListener('keydown',function(e){var f=L=='ar'?-1:1;if(e.key=='PageDown'||e.key==' ')go(i+1);if(e.key=='PageUp')go(i-1);if(e.key=='ArrowRight')go(i+f);if(e.key=='ArrowLeft')go(i-f)});
+var x0=null;s.addEventListener('touchstart',function(e){x0=e.touches[0].clientX});s.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+((dx<0)==(L=='en')?1:-1));x0=null});
+i=parseInt(location.hash.slice(1))||1;setL(L);
 </script></body></html>

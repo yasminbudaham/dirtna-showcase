@@ -1,6 +1,14 @@
 # Sources | المصادر
 
-Every outside fact used in Dirtna's proposal, README and pitch, with its link. Checked 11 December 2026.
+Every outside fact used in Dirtna's proposal, README and pitch, with its link. Checked 17 December 2026.
+
+## In numbers | بالأرقام
+In numbers: Al Dhafra is about 60% of Abu Dhabi's land, 35,250 km² ([DMT, Plan Al Dhafra](https://pages.dmt.gov.ae/en/Urban-Planning/Plan-Al-Dhafra)), and more than 700,000 people visited the Liwa festival in 23 days ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)).
+
+| Source | What it supports | Used in |
+|---|---|---|
+| [DMT (Department of Municipalities and Transport): Plan Al Dhafra](https://pages.dmt.gov.ae/en/Urban-Planning/Plan-Al-Dhafra) | Al Dhafra is about 60% of Abu Dhabi's land, 35,250 km² (other sources give other figures, so we say "about 60%, according to DMT") | README "At a glance" and "In numbers", pitch deck slide 2, final post |
+| [Abu Dhabi Media Office: Liwa International Festival 2026 highlights](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/) | 700,000+ visitors in 23 days (12 Dec 2025 to 3 Jan 2026) | README "In numbers", pitch deck slide 2 |
 
 ## Existing government reporting services (how Dirtna fits)
 | Source | What it supports |
@@ -56,10 +64,3 @@ These shaped the first idea before it was narrowed to QR signs.
 | ChatGPT (images) and Canva | The logo and icons (made for this project) | - |
 
 - Report messages phase 2 idea: [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md)
-
-
-## Numbers used in the README and pitch deck
-| Number | Source |
-|---|---|
-| Al Dhafra about 60% of Abu Dhabi's land, 35,250 km² | https://pages.dmt.gov.ae/en/Urban-Planning/Plan-Al-Dhafra |
-| 700,000+ visitors in 23 days, Liwa International Festival 2026 | https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/ |
