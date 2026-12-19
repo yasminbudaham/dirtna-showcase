@@ -1,6 +1,6 @@
 # Dirtna privacy | خصوصية ديرتنا
 
-Last updated: 16 Dec 2026. Dirtna is a prototype for Tatweer Hackathon Edition 2.
+Last updated: 18 Dec 2026. Dirtna is a prototype for Tatweer Hackathon Edition 2.
 
 ## In short
 - You can report **without an account, name or mobile**.
@@ -19,6 +19,15 @@ Last updated: 16 Dec 2026. Dirtna is a prototype for Tatweer Hackathon Edition 2
 | Guardian card stamps (Version 11) | Registered visitors | Made from your own cleared reports; shows places only | Only you |
 
 Dirtna does not collect your location from your phone, does not use cookies for ads, and does not sell or share data.
+
+## Feedback form | نموذج الرأي
+- The form ([English](https://yasminbudaham.github.io/dirtna-showcase/feedback/?lang=en) · [العربية](https://yasminbudaham.github.io/dirtna-showcase/feedback/?lang=ar)) needs no sign-in and asks for **no name, mobile, email or ID**. Answers are used only for this hackathon project.
+- **Filling it in for someone else**, for example an older family member: read the questions to them, ask if they agree, and write their answers, not yours.
+- **Under 18:** please ask a parent or guardian before you answer. The project does not look for testers under 18.
+
+- النموذج ([العربية](https://yasminbudaham.github.io/dirtna-showcase/feedback/?lang=ar) · [English](https://yasminbudaham.github.io/dirtna-showcase/feedback/?lang=en)) بدون تسجيل دخول، ولا يطلب **اسماً أو رقم هاتف أو بريداً أو رقم هوية**. تُستخدم الإجابات لمشروع الهاكاثون فقط.
+- **إذا كنت تعبّئه عن شخص آخر**، مثل أحد كبار السن في العائلة: اقرأ له الأسئلة، واسأله إذا كان موافقاً، واكتب إجاباته هو لا إجاباتك.
+- **أقل من 18 سنة:** اسأل ولي أمرك قبل أن تجيب. المشروع لا يبحث عن مختبرين أقل من 18 سنة.
 
 ## Photos
 Please do not take photos or videos of people's faces or car plates. Photos are made smaller on the phone before they are saved, including reopen photos. In this prototype, videos stay only on the phone that recorded them.

@@ -31,13 +31,14 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:1
 .done{text-align:center}
 .done .big{font-size:52px}
 [hidden]{display:none!important}
-</style>
+.card.who{background:#FFF8E6;border:1px solid #F0D9A0}.card.who p{margin:0;font-size:17px}</style>
 </head>
 <body>
 <header><img src="../assets/logo-full.png" alt="Dirtna"><h1 data-en="Dirtna - your feedback" data-ar="ديرتنا - رأيك">ديرتنا - رأيك</h1><button id="lang" type="button">English</button></header>
 <main>
 <form id="f">
 <div class="card"><p data-en="Thank you for trying Dirtna. This takes about 2 minutes. No sign-in, and please don't write your name or number." data-ar="شكراً لتجربتك ديرتنا. ياخذ حوالي دقيقتين. بدون تسجيل دخول، ورجاءً لا تكتب اسمك أو رقمك.">شكراً لتجربتك ديرتنا. ياخذ حوالي دقيقتين. بدون تسجيل دخول، ورجاءً لا تكتب اسمك أو رقمك.</p></div>
+<div class="card who"><p data-en="&#128106; Filling this in for someone else, for example an older family member? Read the questions to them, ask if they agree, and write their answers, not yours. If you are under 18, please ask a parent or guardian before you answer." data-ar="&#128106; تعبّئ النموذج عن شخص آخر، مثل أحد كبار السن في العائلة؟ اقرأ له الأسئلة، واسأله إذا كان موافقاً، واكتب إجاباته هو لا إجاباتك. وإذا كان عمرك أقل من 18 سنة، فاسأل ولي أمرك قبل أن تجيب.">&#128106; تعبّئ النموذج عن شخص آخر، مثل أحد كبار السن في العائلة؟ اقرأ له الأسئلة، واسأله إذا كان موافقاً، واكتب إجاباته هو لا إجاباتك. وإذا كان عمرك أقل من 18 سنة، فاسأل ولي أمرك قبل أن تجيب.</p></div>
 <div id="qs"></div>
 <div class="card"><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="ok" required style="margin-top:6px"><span data-en="I agree that my answers can be used in this hackathon project, without my name or number." data-ar="أوافق على استخدام إجاباتي في مشروع الهاكاثون، بدون اسمي أو رقمي.">أوافق على استخدام إجاباتي في مشروع الهاكاثون، بدون اسمي أو رقمي.</span></label></div>
 <p id="err" class="err" hidden></p>

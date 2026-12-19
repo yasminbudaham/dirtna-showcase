@@ -182,8 +182,8 @@ function nav(active) {
   if (!se) { /* v14: Sign in is a button at the top of every page */ }
   else if (se.role === "visitor") items.push(["me", "user", "My account", "حسابي"], ["guardian", "shield", "Guardian card", "بطاقة الحارس"]);
   else if (se.role === "team") items.push(["team", "tasks", "My tasks", "مهامي"], ["signs", "qr", "QR signs", "لوحات QR"]);
-  else if (se.role === "partner") items.push(["partner", "users", "Partner view", "عرض الشريك"]);
-  else items.push(["admin", "control", "Control room", "غرفة التحكم"], ["signs", "qr", "QR signs", "لوحات QR"]);
+  else if (se.role === "partner") items.push(["partner", "users", "Partner view", "عرض الشريك"], ["data", "chart", "Data reports", "تقارير البيانات"]);
+  else items.push(["admin", "control", "Control room", "غرفة التحكم"], ["data", "chart", "Data reports", "تقارير البيانات"], ["signs", "qr", "QR signs", "لوحات QR"]);
   const link = ([k, i, en, ar]) => `<a href="#/${k === "home" ? "" : k}" ${k === "track" ? `onclick="event.preventDefault();trackModal()"` : ""} class="${active === k ? "on" : ""}" ${active === k ? 'aria-current="page"' : ""}>${ic(i)}<span>${t(en, ar)}</span></a>`;
   $("navlinks").innerHTML = items.map(link).join("");
   $("tools").innerHTML = `<button class="langbtn" onclick="setLang('${S.lang === "ar" ? "en" : "ar"}')" aria-label="${S.lang === "ar" ? "English" : "العربية"}">${ic("globe")}<span lang="${S.lang === "ar" ? "en" : "ar"}">${S.lang === "ar" ? "English" : "عربي"}</span></button>` +
@@ -309,13 +309,8 @@ const VIEWS = {
       <p>${t("Rubbish, a fire pit left burning, or an injured animal at a beach or desert camp in Al Dhafra? Scan the Dirtna QR sign there, send a photo in under a minute, and follow it until it is cleared. No app needed, no account needed.", "نفايات، موقد نار مشتعل، أو حيوان مصاب في شاطئ أو مخيم صحراوي في الظفرة؟ امسح لوحة ديرتنا في المكان، أرسل صورة خلال أقل من دقيقة، وتابع البلاغ حتى تتم المعالجة. بدون تطبيق، ولا يلزم حساب.")}</p>
       ${staff ? `<div class="herobtns"><a class="btn green" href="${{ admin: "#/admin", team: "#/team", partner: "#/partner" }[S.session.role]}">${ic("arrow")} ${t({ admin: "Go to the control room", team: "Go to my tasks", partner: "Go to the partner view" }[S.session.role], { admin: "إلى غرفة التحكم", team: "إلى مهامي", partner: "إلى عرض الشريك" }[S.session.role])}</a></div>` : `<div class="herobtns"><button class="btn green" onclick="snapNow()">${ic("camera")} ${t("Report now", "بلّغ الآن")}</button> <button class="btn ghost" onclick="trackModal()">${t("Track my report", "تتبع بلاغي")}</button></div>`}</div>
       <img src="assets/logo-loader.webp" alt="Dirtna | ديرتنا - Khalleeha Nadheefa">
-      <button class="scrollhint" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})" aria-label="${t("See how it works", "شاهد كيف يعمل")}"><span>${t("How it works", "كيف يعمل")}</span>${ic("down")}</button></section>
-    <h2 class="sect" id="how">${t("How it works", "كيف يعمل")}</h2>
-    <div class="steps">
-      ${step(1, "scan", "Scan", "امسح", "the QR sign at the place", "لوحة QR في المكان", "howScan()")}
-      ${step(2, "camera", "Snap", "صوّر", "see what you can report, then snap it", "شوف وش تقدر تبلّغ عنه، ثم صوّره", "howSnap()")}
-      ${step(3, "team", "Team acts", "الفريق يتحرك", "which team, and how busy they are now", "أي فريق، وكم عندهم الآن", "howTeam()")}
-      ${step(4, "check", "Follow", "تابع", "see each step and the after photo", "شوف كل خطوة وصورة بعد التنظيف", "howFollow()")}</div>
+      <button class="scrollhint" onclick="location.hash='#/how'" aria-label="${t("See how it works", "شاهد كيف يعمل")}"><span>${t("How it works", "كيف يعمل")}</span>${ic("down")}</button></section>
+    <a class="howlink" id="how" href="#/how"><div><b>${t("New here? See how Dirtna works", "جديد هنا؟ شوف كيف تعمل ديرتنا")}</b><div class="hl-steps"><span>📷 ${t("Scan or snap", "امسح أو صوّر")}</span><span>📝 ${t("Report", "بلّغ")}</span><span>🧹 ${t("Team acts", "الفريق يتحرك")}</span><span>✅ ${t("See it cleared", "شوفه انحل")}</span></div></div><span class="btn sm green">${t("How it works", "كيف يعمل")} ${ic("arrow")}</span></a>
     ${middle}
     <div class="g2 homeg"><div class="card"><h2>${ic("map")} ${t("Places now", "حالة الأماكن الآن")}</h2>${mapView(staff ? "staff" : "public")}
       <p class="note exnote">${ic("dots")} ${t("Statuses come from example reports while Dirtna is a prototype.", "الحالات مأخوذة من بلاغات تجريبية لأن ديرتنا نموذج أولي.")}</p></div>
@@ -406,7 +401,7 @@ const VIEWS = {
     return `<div class="kpis"><div class="kpi"><b>${R.length}</b>${t("all reports", "كل البلاغات")}</div><div class="kpi bad"><b>${R.filter(r => r.status === "received").length}</b>${t("waiting for check", "بانتظار التحقق")}</div><div class="kpi bad"><b>${open.filter(r => r.urgent).length}</b>${t("urgent open", "عاجلة مفتوحة")}</div><div class="kpi"><b>${clearedR.length}</b>${t("cleared", "تمت معالجتها")}</div><div class="kpi"><b>${avg ? avg.toFixed(1) + " h" : "-"}</b>${t("average time to clear", "متوسط وقت المعالجة")}</div></div>
     <div class="g2"><div>
       <div class="tabs">${[["action", "Needs check", "بحاجة للتحقق"], ["open", "Open", "مفتوحة"], ["cleared", "Cleared", "منجزة"], ["all", "All", "الكل"], ["accounts", "Accounts", "الحسابات"]].map(([k, en, ar]) => `<button class="tab ${tab === k ? "on" : ""}" onclick="S.adminTab='${k}';render()">${t(en, ar)}</button>`).join("")}</div>
-      ${tab === "accounts" ? accountsTable() : list.length ? list.slice().reverse().map(r => item(r, r.status === "received" ? `<div class="row" style="margin-top:10px"><select id="tm-${r.code}" style="width:auto">${Object.entries(DIRTNA.teams).map(([k, v]) => `<option value="${k}" ${r.team === k ? "selected" : ""}>${esc(L(v))}</option>`).join("")}</select><button class="btn" onclick="adminCheck('${r.code}')">${ic("check")} ${t("Check and send to team", "تحقق وأرسل للفريق")}</button><button class="btn ghost" onclick="adminReject('${r.code}')">${ic("close")} ${t("Not valid", "غير صحيح")}</button></div>` : "", true)).join("") : `<div class="card"><p class="note">${t("Nothing here.", "لا شيء هنا.")}</p></div>`}
+      ${tab === "accounts" ? accountsTable() : list.length ? list.slice().reverse().map(r => item(r, r.status === "received" ? `<div class="row" style="margin-top:10px"><select id="tm-${r.code}" style="width:auto">${Object.entries(DIRTNA.teams).map(([k, v]) => `<option value="${k}" ${r.team === k ? "selected" : ""}>${esc(L(v))}</option>`).join("")}</select><button class="btn" onclick="adminCheck('${r.code}')">${ic("check")} ${t("Check and send to team", "تحقق وأرسل للفريق")}</button><button class="btn ghost" onclick="adminReject('${r.code}')">${ic("close")} ${t("Not valid", "غير صحيح")}</button></div>${officialBox(r)}` : officialBox(r), true)).join("") : `<div class="card"><p class="note">${t("Nothing here.", "لا شيء هنا.")}</p></div>`}
     </div><div><div class="card"><h2>${ic("map")} ${t("Map", "الخريطة")}</h2>${mapView("staff")}</div>
       <div class="card"><h2>${ic("chart")} ${t("Reports by type", "البلاغات حسب النوع")}</h2>${Object.entries(DIRTNA.types).map(([k, v]) => { const n = R.filter(r => r.type === k).length; return `<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:150px" class="tline"><span style="color:${v.color}">${ic(tIcon(k))}</span> ${esc(L(v))}</span><span style="flex:1;background:#eef3f0;border-radius:6px;height:16px;overflow:hidden"><span style="display:block;height:100%;width:${R.length ? n / R.length * 100 : 0}%;background:${v.color}"></span></span><b>${n}</b></div>`; }).join("")}</div>
       <div class="card"><h2>${ic("control")} ${t("Demo tools", "أدوات العرض")}</h2><p class="note">${t("Reports are saved in this browser. Reset brings back the demo data.", "البلاغات محفوظة في هذا المتصفح. إعادة الضبط تعيد البيانات التجريبية.")}</p>
@@ -662,18 +657,27 @@ function guardStamps(un) {
   return Object.values(st).sort((a, b) => String(a.at).localeCompare(String(b.at)));
 }
 VIEWS.guardian = function () {
-  const u = me(); if (!u || S.session.role !== "visitor") return `<div class="card"><h2>${ic("shield")} ${t("Guardian card", "بطاقة حارس الديرة")}</h2><p>${t("Join free to collect a stamp for every place you help clean. You can still report without an account.", "سجّل مجاناً لتجمع ختم لكل مكان تساعد في تنظيفه. وتقدر تبلّغ بدون حساب.")}</p><a class="btn green" href="#/login" onclick="S.showRegister=true;S.staffReq=false">${t("Join free", "سجّل مجاناً")}</a></div>`;
-  const ss = guardStamps(u.username), n = ss.length, code = "GD-" + (hashPw(u.username, "guard") + "").replace(/\W/g, "").slice(-4).toUpperCase(), slots = Math.max(6, Math.ceil((n + 1) / 3) * 3);
+  const u = me(); if (!u || S.session.role !== "visitor") return `<div class="gd-join"><div class="gd-badge">🛡️</div><h2>${t("Guardian card", "بطاقة حارس الديرة")}</h2><p>${t("Join free to collect a stamp for every place you help clean. You can still report without an account.", "سجّل مجاناً لتجمع ختم لكل مكان تساعد في تنظيفه. وتقدر تبلّغ بدون حساب.")}</p><div class="row" style="justify-content:center"><a class="btn green" href="#/login" onclick="S.showRegister=true;S.staffReq=false">${t("Join free", "سجّل مجاناً")}</a><a class="btn ghost" href="#/login" onclick="S.showRegister=false">${t("Sign in", "الدخول")}</a></div></div>`;
+  const ss = guardStamps(u.username), n = ss.length, code = "GD-" + (hashPw(u.username, "guard") + "").replace(/\W/g, "").slice(-4).toUpperCase(), slots = Math.max(6, Math.ceil((n + 1) / 6) * 6);
   const open = DB.reports.filter(r => r.reporter === u.username && !["cleared", "rejected"].includes(r.status)).length;
-  return `<div class="khatm"><div class="kpass"><small>DIRTNA · ديرتنا</small><h1>${t("My Guardian card", "بطاقة حارس الديرة")}</h1><div class="kcode">${esc(code)}</div>
-    <p>${t("Get a place stamp each time your report is cleared. Confirm it is really clean to help the team.", "تحصل على ختم المكان كل ما تمت معالجة بلاغك. أكّد إنه صار نظيف عشان تساعد الفريق.")}</p></div>
-    <div class="card"><h2>${ic("pin")} ${t("Places I helped", "أماكن ساعدت فيها")} · ${n}</h2><div class="kstamps">${Array.from({ length: slots }, (_, i) => { const x = ss[i]; if (!x) return `<div class="kst e">${t("next place", "المكان القادم")}</div>`; const r = x.r, ph = (r.photos || []).find(p => /^data:image|\.jpe?g$|\.png$|\.webp$/i.test(p));
-      return `<a class="kst" style="--r:${[-8, 6, -4, 9, -10, 4][i % 6]}deg" href="#/track/${r.code}">${ph ? `<img src="${esc(ph)}" alt="">` : `<span class="kic">${ic(tIcon(r.type))}</span>`}<b>${esc(L(place(r.place)))}</b><small>${r.type === "animal" ? t("Animal helped", "حيوان تمت مساعدته") : t("Cleared", "تمت المعالجة")}${r.confirmed ? " ✓" : ""}</small></a>`; }).join("")}</div>
-      <p class="note">${open ? t(`${open} of your reports are still open. They become stamps when cleared.`, `${open} من بلاغاتك لسا مفتوحة. تصير أختام لما تتم معالجتها.`) : ""} ${t("Test reports. Photos marked AI are AI pictures.", "بلاغات تجريبية. الصور المكتوب عليها AI صور بالذكاء الاصطناعي.")}</p></div>
-    <div class="card"><h2>${ic("leaf")} ${t("Guardian levels", "مستويات الحارس")}</h2><div class="kbar"><i style="width:${Math.min(100, n / 8 * 100)}%"></i></div><p class="note">${Math.min(n, 8)} / 8 ${t("places", "أماكن")}</p>
-      ${GUARD_LEVELS.map(g => `<div class="krw"><span class="ki">${g[1]}</span><div><b>${t(g[2], g[3])}</b><span class="note">${t(g[4], g[5])}</span></div><span class="klock ${n >= g[0] ? "ok" : ""}">${n >= g[0] ? t("Done", "تم") : `${g[0]} ${t("places", "أماكن")}`}</span></div>`).join("")}</div>
-    <p class="note center">${t("Your card shows places only, never your name or mobile.", "بطاقتك تعرض الأماكن فقط، لا اسمك ولا رقمك.")}</p></div>`;
+  const lv = GUARD_LEVELS.filter(g => n >= g[0]).pop(), nx = GUARD_LEVELS.find(g => n < g[0]), pct = Math.min(100, Math.round(n / 8 * 100)), C = 2 * Math.PI * 52;
+  const since = ss.length ? fdateG(ss[0].at) : "";
+  return `<div class="gd">
+  <section class="gd-card"><div class="gd-waves"></div><div class="gd-top"><span class="gd-brand"><img src="assets/logo-loader.webp" alt="">DIRTNA · ديرتنا</span><span class="gd-code">${esc(code)}</span></div>
+    <div class="gd-mid"><div class="gd-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct / 100)}"/></svg><div><b>${n}</b><small>${t("places", "أماكن")}</small></div></div>
+      <div class="gd-who"><small>${t("Guardian card", "بطاقة حارس الديرة")}</small><h1>${lv ? `${lv[1]} ${t(lv[2], lv[3])}` : t("New guardian", "حارس جديد")}</h1>
+      <p>${nx ? t(`${nx[0] - n} more ${nx[0] - n === 1 ? "place" : "places"} to reach ${nx[2]} ${nx[1]}`, `باقي ${nx[0] - n} ${nx[0] - n === 1 ? "مكان" : "أماكن"} لتوصل ${nx[3]} ${nx[1]}`) : t("You reached the top level. Thank you!", "وصلت لأعلى مستوى. شكراً لك!")}</p>
+      ${since ? `<span class="gd-since">${t("Guardian since", "حارس منذ")} ${since}</span>` : ""}</div></div>
+    <p class="gd-how">${t("A place stamp each time your report is cleared. Confirm it is really clean to help the team.", "ختم المكان كل ما تمت معالجة بلاغك. أكّد إنه صار نظيف عشان تساعد الفريق.")}</p></section>
+  <div class="card"><div class="gd-h"><h2>${ic("pin")} ${t("My place stamps", "أختام أماكني")} · ${n}</h2><a class="btn green sm" href="#/report">${ic("camera")} ${t("Next report", "بلاغ جديد")}</a></div>
+    <div class="gd-stamps">${Array.from({ length: slots }, (_, i) => { const x = ss[i]; if (!x) return `<div class="gd-st e"><span>+</span><small>${t("next place", "المكان القادم")}</small></div>`; const r = x.r, ph = (r.photos || []).find(p => /^(data:image|https?:|assets\/)/.test(p));
+      return `<a class="gd-st" style="--r:${[-8, 6, -4, 9, -10, 4][i % 6]}deg;--k:${{ rubbish: "#0F6B63", fire: "#c0582b", animal: "#8a5a2b" }[r.type] || "#3b6ea5"}" href="#/track/${r.code}"><span class="gd-ink">${ph ? `<img src="${esc(ph)}" alt="">` : ic(tIcon(r.type))}</span><b>${esc(L(place(r.place)))}</b><small>${r.type === "animal" ? t("Animal helped", "حيوان تمت مساعدته") : t("Cleared", "تمت المعالجة")}${r.confirmed ? " ✓" : ""}</small><i>${fdateG(x.at)}</i></a>`; }).join("")}</div>
+    <p class="note">${open ? t(`${open} of your reports are still open. They become stamps when cleared.`, `${open} من بلاغاتك لسا مفتوحة. تصير أختام لما تتم معالجتها.`) : ""} ${t("Test reports. Photos marked AI are AI pictures.", "بلاغات تجريبية. الصور المكتوب عليها AI صور بالذكاء الاصطناعي.")}</p></div>
+  <div class="card"><h2>${ic("leaf")} ${t("Guardian levels", "مستويات الحارس")}</h2>
+    <div class="gd-trail">${GUARD_LEVELS.map(g => { const ok = n >= g[0], now = nx && nx[0] === g[0]; return `<div class="gd-lv ${ok ? "ok" : ""} ${now ? "now" : ""}"><span class="gd-le">${g[1]}</span><b>${t(g[2], g[3])}</b><small>${t(g[4], g[5])}</small><em>${ok ? t("Done", "تم") : `${g[0]} ${t("places", "أماكن")}`}</em></div>`; }).join("")}</div></div>
+  <p class="note center">${ic("lock")} ${t("Your card shows places only, never your name or mobile.", "بطاقتك تعرض الأماكن فقط، لا اسمك ولا رقمك.")}</p></div>`;
 };
+function fdateG(x) { try { return new Date(x).toLocaleDateString(S.lang === "ar" ? "ar-AE" : "en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } }
 VIEWS.me = function () {
   const u = me(); if (!u || S.session.role !== "visitor") return VIEWS.login();
   const mine = DB.reports.filter(r => r.reporter === u.username).slice().reverse();
@@ -792,6 +796,61 @@ function snapNow() {
 }
 function find(code) { return DB.reports.find(r => r.code === code); }
 function adminCheck(code) { const r = find(code); r.team = $("tm-" + code).value; r.status = "checked"; r.history.push({ status: "checked", at: new Date().toISOString(), by: "Admin", note: t("Sent to ", "أُرسل إلى ") + L(DIRTNA.teams[r.team]) }); save(); toast("✔", t(`${code} sent to the team`, `${code} أُرسل للفريق`)); render(); }
+/* v15: official public channels to tell after the admin checks a report. They are public government channels, not Dirtna partners. */
+/* v15: after the admin marks a report valid, a checklist of public bodies that suit it, each with its own real channel.
+   Public government channels, not Dirtna partners. Test reports must not be sent to the real channels. */
+const CH = {
+  tamm: ["TAMM app", "تطبيق تم", "https://www.tamm.abudhabi/", "📱"],
+  dmtwa: ["WhatsApp 02 678 8888", "واتساب 02 678 8888", "https://wa.me/97126788888", "💬"],
+  c800555: ["800 555", "800 555", "tel:800555", "📞"],
+  c993: ["993 (DMT emergency)", "993 (طوارئ الدائرة)", "tel:993", "🚨"],
+  c996: ["996 (Maritime)", "996 (الحوادث البحرية)", "tel:996", "⚓"],
+  c997: ["997", "997", "tel:997", "🚒"],
+  tadweer800: ["800 500", "800 500", "tel:800500", "📞"],
+  tadweerweb: ["tadweer.ae", "tadweer.ae", "https://www.tadweer.ae/", "🌐"],
+  eadweb: ["ead.gov.ae", "ead.gov.ae", "https://www.ead.gov.ae/", "🌐"],
+  sahim: ["SAHIM app", "تطبيق ساهم", "https://apps.apple.com/app/id1671421489", "📱"]
+};
+const OFFICIAL_BODIES = {
+  muni: { en: "Al Dhafra Region Municipality", ar: "بلدية منطقة الظفرة", why: ["Rubbish and fire pits in public places", "النفايات ومواقد النار في الأماكن العامة"], icon: "store", c: "#0F6B63", ch: ["tamm", "dmtwa", "c800555"] },
+  tadweer: { en: "Tadweer Group", ar: "مجموعة تدوير", why: ["Big or dumped waste, help for clean-ups", "النفايات الكبيرة أو المرمية، ودعم حملات التنظيف"], icon: "trash", c: "#2E8B57", ch: ["tadweer800", "tadweerweb"] },
+  ead: { en: "Environment Agency Abu Dhabi", ar: "هيئة البيئة - أبوظبي", why: ["Animals in danger, oil, anything strange in the sea", "الحيوانات في خطر، النفط، أي شي غريب في البحر"], icon: "paw", c: "#3b6ea5", ch: ["c800555", "eadweb"] },
+  maritime: { en: "DMT Maritime Accidents Center", ar: "مركز الحوادث البحرية", why: ["Abandoned boats or things harming the beach from the sea", "قوارب مهجورة أو أشياء من البحر تضر الشاطئ"], icon: "beach", c: "#1d6f99", ch: ["c996"] },
+  civil: { en: "Civil Defence", ar: "الدفاع المدني", why: ["Only if the fire is spreading", "فقط إذا كانت النار تنتشر"], icon: "fire", c: "#c0392b", ch: ["c997"] },
+  sahimdata: { en: "SAHIM (EAD citizen science)", ar: "ساهم (علم المواطن - الهيئة)", why: ["Optional: add beach waste to EAD's marine waste research", "اختياري: أضف نفايات الشاطئ لبحث الهيئة عن النفايات البحرية"], icon: "leaf", c: "#6b8e23", ch: ["sahim"] }
+};
+const OFFICIAL = { rubbish: ["muni", "tadweer", "sahimdata"], fire: ["civil", "muni"], animal: ["ead"], other: ["ead", "maritime", "muni"] };
+const OFFICIAL_PICK = { rubbish: ["muni"], fire: ["muni"], animal: ["ead"], other: ["ead"] };
+function isTestReport(r) { return !r.real; }
+function officialBox(r) {
+  if (!r || r.status === "received" || ["rejected", "cleared"].includes(r.status)) return "";
+  const ids = OFFICIAL[r.type] || OFFICIAL.other, told = r.told || {}, pick = ((S.ocPick || {})[r.code] || OFFICIAL_PICK[r.type] || []).filter(i => !told[i]);
+  const n = ids.filter(i => told[i]).length;
+  return `<section class="oc2">
+    <div class="oc2-h"><span class="oc2-badge">${ic("check")} ${t("Valid", "صحيح")}</span><div><b>${t("Who should also know about this report?", "منو لازم يعرف بعد عن هذا البلاغ؟")}</b><small>${t("Tick, then open each one's own channel. The message is copied for you.", "اختر، ثم افتح قناة كل جهة. الرسالة تنسخ لك.")}</small></div><span class="oc2-n">${n}/${ids.length} ${t("told", "تم تبليغها")}</span></div>
+    ${isTestReport(r) ? `<p class="oc2-test">${ic("info")} ${t("Test report: the links open the real channels, so don't send test reports to them.", "بلاغ تجريبي: الروابط تفتح القنوات الحقيقية، فلا ترسل لها بلاغات تجريبية.")}</p>` : ""}
+    <div class="oc2-list">${ids.map(id => { const o = OFFICIAL_BODIES[id], on = pick.includes(id), d = told[id]; return `<div class="oc2-row${on ? " on" : ""}${d ? " done" : ""}" style="--c:${o.c}">
+      <label class="oc2-chk"><input type="checkbox" ${on ? "checked" : ""} ${d ? "disabled" : ""} onchange="ocPick('${r.code}','${id}',this.checked)"><span></span></label>
+      <span class="oc2-ic">${ic(o.icon)}</span><div class="oc2-t"><b>${t(o.en, o.ar)}</b><small>${t(o.why[0], o.why[1])}</small>${d ? `<em>${ic("check")} ${t("Told", "تم التبليغ")} · ${fdateG(d)}</em>` : ""}</div>
+      <div class="oc2-ch">${o.ch.map(k => { const c = CH[k], href = k === "dmtwa" ? c[2] + "?text=" + encodeURIComponent(officialText(r)) : c[2]; return `<a class="oc2-chip${on ? "" : " off"}" href="${href}" ${/^https/.test(href) ? 'target="_blank" rel="noopener"' : ""} onclick="copyOfficial('${r.code}',true)"><span>${c[3]}</span>${t(c[0], c[1])}</a>`; }).join("")}</div></div>`; }).join("")}</div>
+    <div class="oc2-f"><button class="btn sm ghost" onclick="copyOfficial('${r.code}')">${ic("copy")} ${t("Copy the message", "انسخ الرسالة")}</button><button class="btn sm" ${pick.length ? "" : "disabled"} onclick="markPicked('${r.code}')">${ic("check")} ${t(`Mark ${pick.length} as told`, `سجّل ${pick.length} كجهات تم تبليغها`)}</button></div>
+  </section>`;
+}
+function ocPick(code, id, on) { S.ocPick = S.ocPick || {}; const r = find(code), cur = S.ocPick[code] || (OFFICIAL_PICK[r.type] || []).filter(i => !(r.told || {})[i]); S.ocPick[code] = on ? [...new Set(cur.concat(id))] : cur.filter(x => x !== id); render(); }
+function markPicked(code) { const r = find(code), pick = ((S.ocPick || {})[code] || (OFFICIAL_PICK[r.type] || [])).filter(i => !(r.told || {})[i]); pick.forEach(id => markTold(code, id, true)); S.ocPick[code] = []; save(); toast("✔", t(`${pick.length} marked as told.`, `تم تسجيل ${pick.length}.`)); render(); }
+function officialText(r) {
+  const p = place(r.place) || {}, ty = DIRTNA.types[r.type] || {}, url = location.origin + location.pathname.replace(/[^/]*$/, "") + "#/track/" + r.code;
+  return `${t("Report", "بلاغ")} ${r.code}: ${L(ty) || r.type}\n${t("Place", "المكان")}: ${L(p)}${p.lat ? ` (${p.lat}, ${p.lng}) https://maps.google.com/?q=${p.lat},${p.lng}` : ""}${r.note ? `\n${t("Note", "ملاحظة")}: ${r.note}` : ""}\n${t("Photo and status", "الصورة والحالة")}: ${url}\n${t("Sent from Dirtna", "مرسل من ديرتنا")}`;
+}
+function copyOfficial(code, quiet) {
+  const txt = officialText(find(code));
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => quiet ? toast("✔", t("Message copied: paste it in the app or chat.", "تم نسخ الرسالة: الصقها في التطبيق أو المحادثة.")) : toast("✔", t("Message copied.", "تم نسخ الرسالة.")), () => { if (!quiet) prompt(t("Copy this message", "انسخ الرسالة"), txt); });
+}
+function markTold(code, who, silent) {
+  const r = find(code), o = OFFICIAL_BODIES[who] || {}; r.told = r.told || {}; r.told[who] = new Date().toISOString();
+  r.history.push({ status: r.status, at: r.told[who], by: "Admin", note: t("Official channel told: ", "تم تبليغ جهة رسمية: ") + t(o.en || who, o.ar || who) });
+  if (!silent) { save(); toast("✔", t(`${o.en} marked as told.`, `تم تسجيل تبليغ ${o.ar}.`)); render(); }
+}
 function adminReject(code) { const r = find(code); r.status = "rejected"; r.history.push({ status: "rejected", at: new Date().toISOString(), by: "Admin", note: t("Could not be confirmed", "لم يتم التأكد من البلاغ") }); save(); render(); }
 function teamAct(code, st) { const r = find(code); r.status = st; r.history.push({ status: st, at: new Date().toISOString(), by: L(DIRTNA.teams[S.team], "en"), note: "" }); save(); toast("🚗", t("Visitor can see you are on the way", "الزائر يرى أنكم في الطريق")); render(); }
 let afterPhoto = null;
@@ -807,20 +866,30 @@ upgradeUsers();
 /* older saved data: the first reports were made-up examples, mark them so they show an "Example" badge */
 (() => { let ch = false; const n = DIRTNA.demoReports.length; DB.reports.forEach(r => { const k = +r.code.slice(3); if (r.demo === undefined && !r.reporter && k <= 1000 + n) { r.demo = true; ch = true; } if (!r.photos) { r.photos = r.photo ? [r.photo] : []; r.videos = r.videos || 0; ch = true; } }); if (ch) save(); })();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
-render();
 
 /* ---------- How it works page (Version 10) ---------- */
 function howPage(H) {
-  return `<section class="howhero" style="--c:${H.color}"><h1>${t(H.title[0], H.title[1])}</h1><p>${t(H.sub[0], H.sub[1])}</p></section>
-  <div class="howflow">${H.big.map((s, i) => `<div class="howbig"><span class="hownum">${i + 1}</span><div class="howemo">${s[0]}</div><b>${t(s[1], s[2])}</b><p>${t(s[3], s[4])}</p></div>${i < H.big.length - 1 ? `<span class="howarrow">${S.lang === "ar" ? "←" : "→"}</span>` : ""}`).join("")}</div>
-  <h2 class="howh2">${t("Step by step, for each person", "خطوة بخطوة، لكل شخص")}</h2>
-  <div class="howroles">${H.roles.map(r => `<article class="howrole" style="--c:${r.color}"><header><span>${r.emo}</span><div><b>${t(r.en, r.ar)}</b><small>${t(r.whoEn, r.whoAr)}</small></div></header>
-    <ol>${r.steps.map(s => `<li><b>${t(s[0], s[1])}</b><span>${t(s[2], s[3])}</span></li>`).join("")}</ol>
-    ${r.login ? `<div class="howtry">${t("Try it", "جرّبه")}: <code>${r.login}</code></div>` : `<div class="howtry">${t("No account needed", "بدون حساب")}</div>`}</article>`).join("")}</div>
-  <div class="howfoot">${H.foot.map(f => `<div><span>${f[0]}</span><b>${t(f[1], f[2])}</b><p>${t(f[3], f[4])}</p></div>`).join("")}</div>`;
+  const R = H.roles, k = Math.min(S.howRole || 0, R.length - 1), r = R[k], arrowSide = S.lang === "ar" ? "←" : "→";
+  return `<section class="hw-hero" style="--c:${H.color};--c2:${H.color2}">
+    <div class="hw-hero-t"><span class="hw-kick">${ic("info")} ${t("How it works", "كيف يعمل")}</span><h1>${t(H.title[0], H.title[1])}</h1><p>${t(H.sub[0], H.sub[1])}</p>
+      <div class="hw-chips">${H.chips.map(c => `<span>${c[0]} ${t(c[1], c[2])}</span>`).join("")}</div></div>
+    <img src="${H.logo}" alt=""><span class="hw-blob b1"></span><span class="hw-blob b2"></span></section>
+  <h2 class="hw-h2"><span>1</span>${t("The journey", "الرحلة")}</h2>
+  <div class="hw-path" style="--c:${H.color}">${H.big.map((s, i) => `<div class="hw-stop" style="--d:${i * 120}ms"><div class="hw-bub"><span class="hw-emo">${s[0]}</span><i>${i + 1}</i></div><b>${t(s[1], s[2])}</b><p>${t(s[3], s[4])}</p></div>`).join("")}</div>
+  <h2 class="hw-h2"><span>2</span>${t("Try it now: start with any of them", "جرّبه الحين: ابدأ بأي واحدة")}</h2>
+  <div class="hw-try">${H.tryit.map((s, i) => `<button class="hw-tile" style="--t:${s[6]}" onclick="${s[5]}"><span class="hw-tic">${ic(s[0])}</span><b>${t(s[1], s[2])}</b><small>${t(s[3], s[4])}</small><span class="hw-go">${t("Open", "افتح")} ${arrowSide}</span></button>`).join("")}</div>
+  <h2 class="hw-h2"><span>3</span>${t("Who are you? Pick one", "منو أنت؟ اختر واحد")}</h2>
+  <div class="hw-tabs" role="tablist">${R.map((x, i) => `<button role="tab" aria-selected="${i === k}" class="${i === k ? "on" : ""}" style="--c:${x.color}" onclick="S.howRole=${i};render()"><span>${x.emo}</span>${t(x.en, x.ar)}</button>`).join("")}</div>
+  <article class="hw-role" style="--c:${r.color}"><div class="hw-rl"><div class="hw-rh"><span class="hw-remo">${r.emo}</span><div><b>${t(r.en, r.ar)}</b><small>${t(r.whoEn, r.whoAr)}</small></div></div>
+    <ol class="hw-tl">${r.steps.map((s, i) => `<li><span class="hw-dot">${i + 1}</span><div><b>${t(s[0], s[1])}</b><p>${t(s[2], s[3])}</p></div></li>`).join("")}</ol></div>
+    <div class="hw-card"><div class="hw-phone"><span class="hw-notch"></span><div class="hw-screen"><span class="hw-pemo">${r.emo}</span><b>${t(r.en, r.ar)}</b>
+      ${r.login ? `<p>${t("Try this account", "جرّب هذا الحساب")}</p><code>${r.login}</code><a class="btn sm" href="#/login">${ic("login")} ${t("Sign in", "الدخول")}</a>` : `<p>${t("No account needed. Just open the app and start.", "بدون حساب. افتح التطبيق وابدأ.")}</p><a class="btn sm" href="${H.startHref}">${ic("arrow")} ${t("Start", "ابدأ")}</a>`}</div></div></div></article>
+  <div class="hw-foot">${H.foot.map(f => `<div><span>${f[0]}</span><b>${t(f[1], f[2])}</b><p>${t(f[3], f[4])}</p></div>`).join("")}</div>`;
 }
 
-VIEWS.how = function () { return howPage({ color: "#0F5E5A",
+VIEWS.how = function () { return howPage({ color: "#0F5E5A", color2: "#2E8B57", logo: "assets/logo-loader.webp", startHref: "#/report",
+  chips: [["📱", "No app to download", "بدون تحميل تطبيق"], ["⏱️", "Report in under a minute", "بلّغ في أقل من دقيقة"], ["🆓", "Free, no account needed", "مجاني وبدون حساب"]],
+  tryit: [["scan", "Scan", "امسح", "The QR sign at the place.", "لوحة QR في المكان.", "howScan()", "#0F6B63"], ["camera", "Snap", "صوّر", "See what you can report, then snap it.", "شوف وش تقدر تبلّغ عنه، ثم صوّره.", "howSnap()", "#2E8B57"], ["team", "Team acts", "الفريق يتحرك", "Which team, and how busy they are now.", "أي فريق، وكم عندهم الآن.", "howTeam()", "#B07A12"], ["check", "Follow", "تابع", "See each step and the after photo.", "شوف كل خطوة وصورة بعد التنظيف.", "howFollow()", "#3b6ea5"]],
   title: ["How Dirtna works", "كيف تعمل ديرتنا"], sub: ["See it, scan it, report it. Khalleeha Nadheefa.", "شفته؟ امسح وبلّغ. خلّها نظيفة."],
   big: [["🏖️", "See a problem", "شفت مشكلة", "Rubbish, a fire left burning or an injured animal.", "قمامة، نار مخلّاة أو حيوان مصاب."], ["📷", "Scan or snap", "امسح أو صوّر", "One camera reads the sign and takes photos.", "كاميرا وحدة تقرأ اللوحة وتصوّر."], ["📝", "Report in a minute", "بلّغ في دقيقة", "Photo or video, no app, no account.", "صورة أو فيديو، بدون تطبيق أو حساب."], ["✅", "See it cleared", "شوفه انحل", "Track with DR- and see the after photo.", "تابع برقم DR- وشوف صورة بعد."]],
   roles: [
@@ -828,3 +897,121 @@ VIEWS.how = function () { return howPage({ color: "#0F5E5A",
    { emo: "🧹", color: "#0F5E5A", en: "Field team", ar: "الفريق الميداني", whoEn: "Municipality crew or wildlife rescuers", whoAr: "فريق البلدية أو منقذو الحياة البرية", login: "team / Team@2026", steps: [["Get a task", "استلم المهمة", "It shows in My tasks.", "تظهر في مهامي."], ["On the way", "في الطريق", "The visitor sees it moving.", "الزائر يشوف التقدم."], ["Clear it", "نظّف", "Add an after photo.", "أضف صورة بعد."], ["Done", "تم", "The report closes.", "يُغلق البلاغ."]] },
    { emo: "🛰️", color: "#5b6b8a", en: "Admin and partner", ar: "المشرف والشريك", whoEn: "Assigns reports and sees the numbers", whoAr: "يوزّع البلاغات ويشوف الأرقام", login: "admin / Admin@2026", steps: [["See new reports", "شوف البلاغات الجديدة", "On the map and the list.", "على الخريطة والقائمة."], ["Assign", "وزّع", "To the right team.", "للفريق المناسب."], ["Follow", "تابع", "Time to clear, busy places.", "وقت الحل والأماكن المزدحمة."], ["Report", "التقارير", "The partner sees the results.", "الشريك يشوف النتائج."]] }],
   foot: [["🆓", "Free", "مجاني", "Visitors never pay or sign up.", "الزائر لا يدفع ولا يسجّل."], ["🔒", "Private", "خصوصية", "No faces or plates in photos.", "بدون وجوه أو أرقام في الصور."], ["🧪", "Test data", "بيانات تجريبية", "Places and reports are test data.", "الأماكن والبلاغات بيانات تجريبية."]] }); };
+
+/* a small Excel (.xlsx) writer: no library, so the file works offline too */
+function crc32(u) { let c, r = -1; for (let n = 0; n < u.length; n++) { c = (r ^ u[n]) & 255; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; r = (r >>> 8) ^ c; } return (r ^ -1) >>> 0; }
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], cd = []; let off = 0;
+  const h = (n, b) => { const a = new Uint8Array(b); let v = n; for (let i = 0; i < b; i++) { a[i] = v & 255; v = Math.floor(v / 256); } return a; };
+  files.forEach(f => { const name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
+    const loc = [h(0x04034b50, 4), h(20, 2), h(0x0800, 2), h(0, 2), h(0, 2), h(33, 2), h(crc, 4), h(data.length, 4), h(data.length, 4), h(name.length, 2), h(0, 2), name, data];
+    cd.push([h(0x02014b50, 4), h(20, 2), h(20, 2), h(0x0800, 2), h(0, 2), h(0, 2), h(33, 2), h(crc, 4), h(data.length, 4), h(data.length, 4), h(name.length, 2), h(0, 2), h(0, 2), h(0, 2), h(0, 2), h(0, 4), h(off, 4), name]);
+    loc.forEach(x => { parts.push(x); off += x.length; }); });
+  let cdLen = 0; cd.forEach(r => r.forEach(x => { parts.push(x); cdLen += x.length; }));
+  parts.push(h(0x06054b50, 4), h(0, 2), h(0, 2), h(files.length, 2), h(files.length, 2), h(cdLen, 4), h(off, 4), h(0, 2));
+  return new Blob(parts, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function xlsx(sheets, brand) {
+  const X = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const col = n => { let s = ""; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  const B = brand.replace("#", "").toUpperCase(), tint = (() => { const n = parseInt(B, 16), mix = (v) => Math.round(v + (255 - v) * .86); return [mix(n >> 16), mix((n >> 8) & 255), mix(n & 255)].map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase(); })();
+  const font = (b, sz, colr, it) => `<font>${b ? "<b/>" : ""}${it ? "<i/>" : ""}<sz val="${sz}"/>${colr ? `<color rgb="FF${colr}"/>` : ""}<name val="Times New Roman"/></font>`;
+  const bd = '<border><left style="thin"><color rgb="FFD9D9D9"/></left><right style="thin"><color rgb="FFD9D9D9"/></right><top style="thin"><color rgb="FFD9D9D9"/></top><bottom style="thin"><color rgb="FFD9D9D9"/></bottom><diagonal/></border>';
+  const xf = (f, fi, b, nf, al) => `<xf numFmtId="${nf || 0}" fontId="${f}" fillId="${fi}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1"${nf ? ' applyNumberFormat="1"' : ""}${al ? ` applyAlignment="1"><alignment ${al}/></xf>` : "/>"}`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts>
+<fonts count="5">${font(0, 11)}${font(1, 18, "FFFFFF")}${font(1, 11, "FFFFFF")}${font(1, 11)}${font(0, 10, "666666", 1)}</fonts>
+<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF${B}"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF${tint}"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="9">${xf(0, 0, 0)}${xf(1, 2, 0, 0, 'vertical="center"')}${xf(2, 2, 1, 0, 'vertical="center" wrapText="1"')}${xf(0, 0, 1, 0, 'vertical="top" wrapText="1"')}${xf(0, 0, 1, 164)}${xf(3, 3, 1)}${xf(3, 3, 1, 164)}${xf(4, 0, 0)}${xf(0, 0, 1, 1)}</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheetXml = sh => { const merges = []; let rows = "";
+    sh.rows.forEach((r, ri) => { if (r.merge) merges.push(`A${ri + 1}:${col(sh.cols.length - 1)}${ri + 1}`);
+      rows += `<row r="${ri + 1}"${r.h ? ` ht="${r.h}" customHeight="1"` : ""}>` + r.c.map((v, ci) => { const ref = col(ci) + (ri + 1), s = (r.s && r.s[ci] != null ? r.s[ci] : r.st) || 0;
+        if (v && typeof v === "object" && v.f) return `<c r="${ref}" s="${s}"><f>${X(v.f)}</f></c>`;
+        return typeof v === "number" ? `<c r="${ref}" s="${s}"><v>${v}</v></c>` : `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`; }).join("") + "</row>"; });
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"${S.lang === "ar" ? ' rightToLeft="1"' : ""}/></sheetViews><cols>${sh.cols.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows}</sheetData>${merges.length ? `<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : ""}</worksheet>`; };
+  const ns = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const files = [{ name: "[Content_Types].xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>` },
+    { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${ns}/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${ns}"><sheets>${sheets.map((s, i) => `<sheet name="${X(s.name.replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${ns}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="${ns}/styles" Target="styles.xml"/></Relationships>` },
+    { name: "xl/styles.xml", data: styles }].concat(sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(s) })));
+  return zipStore(files);
+}
+
+/* v15: Data reports. Dirtna turns all cases into a short Excel report or a full report with analysis, which partners can buy.
+   No visitor names or mobiles are ever in a report: only codes, places, types, dates and status. */
+function drFilter() {
+  const f = S.dr || (S.dr = { place: "", period: "year" }), now = Date.now(), days = { month: 30, quarter: 91, year: 366, all: 1e6 }[f.period] || 366;
+  return DB.reports.filter(r => r.status !== "rejected" && (!f.place || r.place === f.place) && now - new Date(r.createdAt) < days * 864e5);
+}
+function drStats(R) {
+  const clearedAt = r => { const h = (r.history || []).filter(x => x.status === "cleared").pop(); return h ? new Date(h.at) : null; };
+  const hrs = R.map(r => { const c = clearedAt(r); return c ? (c - new Date(r.createdAt)) / 36e5 : null; }).filter(x => x != null && x >= 0);
+  const by = (k) => { const m = {}; R.forEach(r => { const key = k(r); m[key] = (m[key] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const cleared = R.filter(r => r.status === "cleared");
+  return { R, n: R.length, cleared: cleared.length, open: R.length - cleared.length, urgent: R.filter(r => r.urgent).length, animals: R.filter(r => r.type === "animal").length,
+    reopened: R.filter(r => r.reopened).length, confirmed: R.filter(r => r.confirmed).length, avgH: hrs.length ? hrs.reduce((a, b) => a + b, 0) / hrs.length : 0, maxH: hrs.length ? Math.max(...hrs) : 0,
+    byPlace: by(r => r.place), byType: by(r => r.type), byMonth: by(r => String(r.createdAt).slice(0, 7)).sort((a, b) => a[0].localeCompare(b[0])), clearedAt };
+}
+function drInsights(st) {
+  const out = [], pl = st.byPlace[0], ty = st.byType[0];
+  if (pl) out.push(t(`${L(place(pl[0]))} has the most reports (${pl[1]} of ${st.n}). Put the next sign or bin there first.`, `${L(place(pl[0]))} فيه أكثر البلاغات (${pl[1]} من ${st.n}). ضع اللوحة أو الحاوية القادمة هناك أولاً.`));
+  if (ty) out.push(t(`Most reports are ${L(DIRTNA.types[ty[0]] || {}) || ty[0]} (${Math.round(ty[1] / st.n * 100)}%).`, `أكثر البلاغات ${L(DIRTNA.types[ty[0]] || {}) || ty[0]} (${Math.round(ty[1] / st.n * 100)}%).`));
+  if (st.avgH) out.push(t(`On average a place is cleared in ${Math.round(st.avgH)} hours; the slowest took ${Math.round(st.maxH)} hours.`, `في المتوسط يُعالج المكان خلال ${Math.round(st.avgH)} ساعة؛ وأبطأ بلاغ أخذ ${Math.round(st.maxH)} ساعة.`));
+  if (st.reopened) out.push(t(`${st.reopened} reports were reopened by visitors: check these places again after cleaning.`, `${st.reopened} بلاغات أعاد الزوار فتحها: افحص هذه الأماكن مرة ثانية بعد التنظيف.`));
+  if (st.animals) out.push(t(`${st.animals} animals were reported and sent to wildlife rescue as urgent.`, `تم التبليغ عن ${st.animals} حيوانات وأُرسلت لإنقاذ الحياة البرية كحالات عاجلة.`));
+  out.push(t(`${st.confirmed} of ${st.cleared} cleared places were confirmed clean by visitors.`, `${st.confirmed} من ${st.cleared} أماكن تمت معالجتها أكّد الزوار نظافتها.`));
+  return out;
+}
+VIEWS.data = function () {
+  const se = S.session; if (!se || !["admin", "partner"].includes(se.role)) return VIEWS.login();
+  const f = S.dr || (S.dr = { place: "", period: "year" }), st = drStats(drFilter()), pr = DB.prices || (DB.prices = { short: 0, full: 0 }), isAdmin = se.role === "admin";
+  const maxP = Math.max(1, ...st.byPlace.map(x => x[1])), price = v => v ? `AED ${Number(v).toLocaleString("en")}` : (isAdmin ? t("Price: set it below", "السعر: حدّده في الأسفل") : t("Price on request", "السعر عند الطلب"));
+  const reqs = (DB.dataRequests || []).slice().reverse();
+  return `<section class="dr-hero"><div><span class="dr-kick">${ic("chart")} ${t("Data reports", "تقارير البيانات")}</span><h1>${t("Every case, turned into a report", "كل بلاغ، يتحول لتقرير")}</h1><p>${t("For camp operators, sponsors and researchers who want the numbers for their places. Government bodies get the reports they need free. Visitor names and mobiles are never included.", "لمشغّلي المخيمات والرعاة والباحثين الذين يريدون أرقام أماكنهم. الجهات الحكومية تحصل على التقارير التي تحتاجها مجاناً. لا تُضمَّن أسماء الزوار أو أرقامهم أبداً.")}</p></div>
+    <div class="dr-kpis"><div><b>${st.n}</b><small>${t("cases", "بلاغ")}</small></div><div><b>${st.n ? Math.round(st.cleared / st.n * 100) : 0}%</b><small>${t("cleared", "تمت معالجتها")}</small></div><div><b>${Math.round(st.avgH)}h</b><small>${t("avg to clear", "متوسط المعالجة")}</small></div><div><b>${st.animals}</b><small>${t("animals", "حيوانات")}</small></div></div></section>
+  <div class="card dr-filter"><label>${t("Place", "المكان")}<select onchange="S.dr.place=this.value;render()"><option value="">${t("All places", "كل الأماكن")}</option>${DIRTNA.places.map(p => `<option value="${p.id}" ${f.place === p.id ? "selected" : ""}>${esc(L(p))}</option>`).join("")}</select></label>
+    <label>${t("Period", "الفترة")}<select onchange="S.dr.period=this.value;render()">${[["month", "Last 30 days", "آخر 30 يوم"], ["quarter", "Last 3 months", "آخر 3 أشهر"], ["year", "Last 12 months", "آخر 12 شهر"], ["all", "Everything", "الكل"]].map(o => `<option value="${o[0]}" ${f.period === o[0] ? "selected" : ""}>${t(o[1], o[2])}</option>`).join("")}</select></label></div>
+  <div class="dr-plans">
+    <article class="dr-plan"><span class="dr-tag">${t("Short", "مختصر")}</span><h2>${ic("receipt")} ${t("Short report", "تقرير مختصر")}</h2><div class="dr-price">${price(pr.short)}</div>
+      <ul><li>${t("One Excel file", "ملف Excel واحد")}</li><li>${t("Every case: number, date, place, type, status", "كل بلاغ: الرقم والتاريخ والمكان والنوع والحالة")}</li><li>${t("Totals per place and per type", "المجاميع لكل مكان ونوع")}</li></ul>
+      ${isAdmin ? `<button class="btn green" onclick="drExcel('short')">${ic("down")} ${t("Download short report", "حمّل التقرير المختصر")}</button>` : `<button class="btn green" onclick="drRequest('short')">${ic("mail")} ${t("Request this report", "اطلب هذا التقرير")}</button>`}</article>
+    <article class="dr-plan full"><span class="dr-tag">${t("Full + analysis", "كامل + تحليل")}</span><h2>${ic("chart")} ${t("Full report with analysis", "تقرير كامل مع التحليل")}</h2><div class="dr-price">${price(pr.full)}</div>
+      <ul><li>${t("Everything in the short report", "كل ما في المختصر")}</li><li>${t("By place, type and month, time to clear, reopened and confirmed clean", "حسب المكان والنوع والشهر، ووقت المعالجة، والمعاد فتحه والمؤكد نظافته")}</li><li>${t("What the numbers say: written findings and next steps", "ماذا تقول الأرقام: نتائج مكتوبة وخطوات قادمة")}</li></ul>
+      ${isAdmin ? `<button class="btn" onclick="drExcel('full')">${ic("down")} ${t("Download full report", "حمّل التقرير الكامل")}</button>` : `<button class="btn" onclick="drRequest('full')">${ic("mail")} ${t("Request this report", "اطلب هذا التقرير")}</button>`}</article></div>
+  <div class="dr-grid"><div class="card"><h2>${ic("pin")} ${t("Cases by place", "البلاغات حسب المكان")}</h2>${st.byPlace.map(([k, v]) => `<div class="dr-bar"><span>${esc(L(place(k)))}</span><i style="width:${v / maxP * 100}%"></i><b>${v}</b></div>`).join("") || `<p class="note">-</p>`}</div>
+    <div class="card"><h2>${ic("sparkle")} ${t("What the numbers say", "ماذا تقول الأرقام")}</h2><ol class="dr-ins">${drInsights(st).map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="note">${t("This is the analysis part of the full report.", "هذا جزء التحليل في التقرير الكامل.")}</p></div></div>
+  ${isAdmin ? `<div class="card"><h2>${ic("receipt")} ${t("Prices and requests", "الأسعار والطلبات")}</h2><div class="dr-prices"><label>${t("Short report (AED)", "التقرير المختصر (درهم)")}<input type="number" min="0" value="${pr.short || ""}" placeholder="0" onchange="DB.prices.short=+this.value;save();render()"></label><label>${t("Full report (AED)", "التقرير الكامل (درهم)")}<input type="number" min="0" value="${pr.full || ""}" placeholder="0" onchange="DB.prices.full=+this.value;save();render()"></label></div>
+    ${reqs.length ? reqs.map(q => `<div class="dr-req"><b>${esc(q.by)}</b> · ${q.level === "full" ? t("Full report", "تقرير كامل") : t("Short report", "تقرير مختصر")} · ${esc(q.placeName)} · ${fdateG(q.at)}<button class="btn sm ghost" onclick="drExcel('${q.level}')">${ic("down")} ${t("Make it", "جهّزه")}</button></div>`).join("") : `<p class="note">${t("No requests yet. Partners can request a report from their account.", "لا توجد طلبات بعد. يقدر الشركاء يطلبون تقرير من حسابهم.")}</p>`}</div>` : ""}
+  <p class="note center">${ic("lock")} ${t("Test data in the prototype. Reports never include visitor names or mobile numbers.", "بيانات تجريبية في النموذج. التقارير لا تتضمن أسماء الزوار أو أرقامهم أبداً.")}</p>`;
+};
+function drRequest(level) { const u = me(), f = S.dr || {}; DB.dataRequests = DB.dataRequests || []; DB.dataRequests.push({ by: (u && (u.org || u.name || u.username)) || "Partner", level, place: f.place || "", placeName: f.place ? L(place(f.place)) : t("All places", "كل الأماكن"), at: new Date().toISOString() }); save(); toast("✔", t("Request sent to the Dirtna admin.", "تم إرسال الطلب لمشرف ديرتنا.")); render(); }
+function drExcel(level) {
+  const f = S.dr || {}, st = drStats(drFilter()), today = fdateG(new Date()), where = f.place ? L(place(f.place)) : t("All places", "كل الأماكن");
+  const per = { month: t("Last 30 days", "آخر 30 يوم"), quarter: t("Last 3 months", "آخر 3 أشهر"), year: t("Last 12 months", "آخر 12 شهر"), all: t("Everything", "الكل") }[f.period || "year"];
+  const title = (txt, n) => ({ c: [txt].concat(Array(n - 1).fill("")), st: 1, merge: 1, h: 30 }), sub = (txt, n) => ({ c: [txt].concat(Array(n - 1).fill("")), st: 7, merge: 1 }), hd = a => ({ c: a, st: 2, h: 22 });
+  const tName = k => L(DIRTNA.types[k] || {}) || k, stName = k => { const x = (DIRTNA.status || []).find(s => s.id === k); return x ? L(x) : k; };
+  const caseRows = st.R.slice().sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt))).map(r => { const c = st.clearedAt(r); return { c: [r.code, fdateG(r.createdAt), L(place(r.place)), tName(r.type), stName(r.status), r.urgent ? t("Yes", "نعم") : "", c ? +((c - new Date(r.createdAt)) / 36e5).toFixed(1) : "", r.reopened ? t("Yes", "نعم") : "", r.confirmed ? t("Yes", "نعم") : "", (r.photos || []).length], s: [3, 3, 3, 3, 3, 3, 4, 3, 3, 8] }; });
+  const n0 = 4, n1 = 3 + caseRows.length;
+  const cases = { name: t("All cases", "كل البلاغات"), cols: [11, 14, 24, 14, 16, 9, 14, 10, 12, 9], rows: [title(`Dirtna · ${t("All cases", "كل البلاغات")} · ${where}`, 10), sub(`${per}. ${t("Made on", "أُعدّ في")} ${today}. ${t("No visitor names or mobiles.", "بدون أسماء أو أرقام الزوار.")}`, 10),
+    hd([t("Number", "الرقم"), t("Date", "التاريخ"), t("Place", "المكان"), t("Type", "النوع"), t("Status", "الحالة"), t("Urgent", "عاجل"), t("Hours to clear", "ساعات المعالجة"), t("Reopened", "أُعيد فتحه"), t("Confirmed clean", "مؤكد نظافته"), t("Photos", "الصور")]), ...caseRows,
+    { c: [t("Total", "المجموع"), { f: `COUNTA(A${n0}:A${n1})` }, "", "", "", "", { f: `IFERROR(AVERAGE(G${n0}:G${n1}),0)` }, "", "", { f: `SUM(J${n0}:J${n1})` }], s: [5, 5, 5, 5, 5, 5, 6, 5, 5, 5] }] };
+  const totals = { name: t("Totals", "المجاميع"), cols: [30, 14, 14], rows: [title(`Dirtna · ${t("Totals", "المجاميع")}`, 3), sub(`${where} · ${per}`, 3), hd([t("Place or type", "المكان أو النوع"), t("Cases", "البلاغات"), t("Share", "النسبة")]),
+    ...st.byPlace.map(([k, v]) => ({ c: [L(place(k)), v, +(v / st.n * 100).toFixed(0) + "%"], s: [3, 8, 3] })), { c: ["", "", ""] }, ...st.byType.map(([k, v]) => ({ c: [tName(k), v, +(v / st.n * 100).toFixed(0) + "%"], s: [3, 8, 3] }))] };
+  const sheets = [cases, totals];
+  if (level === "full") {
+    const kp = [[t("Cases", "البلاغات"), st.n], [t("Cleared", "تمت معالجتها"), st.cleared], [t("Still open", "ما زالت مفتوحة"), st.open], [t("Urgent", "عاجلة"), st.urgent], [t("Animals reported", "حيوانات تم التبليغ عنها"), st.animals], [t("Reopened by visitors", "أعاد الزوار فتحها"), st.reopened], [t("Confirmed clean by visitors", "أكد الزوار نظافتها"), st.confirmed], [t("Average hours to clear", "متوسط ساعات المعالجة"), +st.avgH.toFixed(1)], [t("Slowest (hours)", "الأبطأ (ساعات)"), +st.maxH.toFixed(1)]];
+    sheets.unshift({ name: t("Summary", "الملخص"), cols: [36, 16], rows: [title(`Dirtna · ${t("Report with analysis", "تقرير مع التحليل")}`, 2), sub(`${where} · ${per} · ${t("Made on", "أُعدّ في")} ${today}`, 2), hd([t("Measure", "المقياس"), t("Value", "القيمة")]), ...kp.map(([a, b]) => ({ c: [a, b], s: [3, 8] })),
+      { c: ["", ""] }, hd([t("What the numbers say", "ماذا تقول الأرقام"), ""]), ...drInsights(st).map(x => ({ c: [x, ""], st: 3, merge: 1, h: 34 }))] });
+    sheets.push({ name: t("By month", "حسب الشهر"), cols: [14, 12, 12, 14], rows: [title(`Dirtna · ${t("By month", "حسب الشهر")}`, 4), sub(where, 4), hd([t("Month", "الشهر"), t("Cases", "البلاغات"), t("Cleared", "تمت معالجتها"), t("Animals", "حيوانات")]),
+      ...st.byMonth.map(([m, v]) => ({ c: [m, v, st.R.filter(r => String(r.createdAt).slice(0, 7) === m && r.status === "cleared").length, st.R.filter(r => String(r.createdAt).slice(0, 7) === m && r.type === "animal").length], s: [3, 8, 8, 8] }))] });
+    sheets.push({ name: t("Places", "الأماكن"), cols: [26, 10, 10, 12, 12, 14], rows: [title(`Dirtna · ${t("Places compared", "مقارنة الأماكن")}`, 6), sub(per, 6), hd([t("Place", "المكان"), t("Cases", "البلاغات"), t("Cleared", "تمت معالجتها"), t("Urgent", "عاجلة"), t("Reopened", "أُعيد فتحها"), t("Avg hours", "متوسط الساعات")]),
+      ...st.byPlace.map(([k]) => { const R2 = st.R.filter(r => r.place === k), s2 = drStats(R2); return { c: [L(place(k)), s2.n, s2.cleared, s2.urgent, s2.reopened, +s2.avgH.toFixed(1)], s: [3, 8, 8, 8, 8, 4] }; })] });
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(xlsx(sheets, "#0F6B63")); a.download = `Dirtna_${level === "full" ? "Full" : "Short"}_Report_${(f.place || "all_places")}.xlsx`; a.click();
+  toast("⬇️", t("Excel report downloaded.", "تم تحميل تقرير Excel."));
+}
+
+/* v15: first render after every view is defined, so a direct link to #/how works */
+render();

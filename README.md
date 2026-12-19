@@ -12,7 +12,7 @@ Tatweer Hackathon Edition 2 · Track 1: Environment · Al Dhafra</p>
 </p>
 
 <p align="center">
-<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 14.2" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
+<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 15" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
 </p>
 
 > **New name:** Dirtna | ديرتنا ("our homeland" in Emirati) was called **Naqaa** until 13 Dec 2026. We renamed it because the name Naqaa is already used by other companies. The slogan stays: Khalleeha Nadheefa | خلّها نظيفة.
@@ -26,7 +26,7 @@ Beaches and desert camps in Al Dhafra get rubbish, fire pits left burning and in
 <table align="center"><tr><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/scan-sign.jpg" alt="1. Scan" width="300"></a><br><b>1. Scan</b> the sign at the beach or camp</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/step2-track.jpg" alt="2. Track" width="300"></a><br><b>2. Track</b> with the DR- number, no account</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/dirtna-showcase/"><img src="docs/really-clean.jpg" alt="3. Confirm" width="300"></a><br><b>3. Confirm</b> it is really clean, or reopen it</td></tr></table>
 
 <p align="center"><b>At a glance</b></p>
-<table align="center"><tr><td align="center"><b>60%</b><br>of Abu Dhabi's land is Al Dhafra</td><td align="center"><b>7</b><br>beaches and camps with a sign</td><td align="center"><b>3</b><br>real testers, their feedback shaped the app</td><td align="center"><b>0</b><br>accounts needed to report</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>within 20 seconds</b><br>for a report to reach the team</td></tr></table>
+<table align="center"><tr><td align="center"><b>60%</b><br>of Abu Dhabi's land is Al Dhafra</td><td align="center"><b>7</b><br>beaches and camps with a sign</td><td align="center"><b>3</b><br>real testers: 2 changed the app, 1 asked a key question</td><td align="center"><b>0</b><br>accounts needed to report</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>within 20 seconds</b><br>for a report to reach the team</td></tr></table>
 
 ## The solution
 Dirtna starts from a **QR sign at the place itself**.
@@ -39,23 +39,33 @@ Dirtna starts from a **QR sign at the place itself**.
 
 **No app and no account needed to report.** Visitors who go out often can open a free, optional visitor account to keep all their reports in one place. Works in English and Arabic, on phones, tablets and computers, and can be installed on the home screen.
 
-## Status and evidence (updated 17 Dec 2026)
+## Status and evidence (updated 18 Dec 2026)
 - [x] Working prototype, live link, demo video, how-to videos, QR signs
 - [x] Shared online database on: reports reach the team within 20 seconds
-- [x] Feedback form with no sign-in: [feedback/](https://yasminbudaham.github.io/dirtna-showcase/feedback/)
+- [x] Feedback form with no sign-in, anonymous (no name or number): [English](https://yasminbudaham.github.io/dirtna-showcase/feedback/?lang=en) · [العربية](https://yasminbudaham.github.io/dirtna-showcase/feedback/?lang=ar). It has a note for anyone filling it in for someone else, for example an older family member, and asks under-18s to check with a parent or guardian first
 - [x] Tested by real people (2 testers, remotely, 15 Dec), logged in the evidence log, and their feedback changed the app
 - [x] A third tester on 17 Dec (T3, DR-1012) asked about no internet: after the first visit the page opens offline and the report is sent when the signal is back
 - [x] **Milestone 3 passed** (result announced 16 Dec 2026)
 - [ ] Pilot with real signs at one beach or camp: after the hackathon (see the pilot plan)
 
-Every real contact is logged with its date in [docs/evidence-log.csv](docs/evidence-log.csv) (initials or roles only, for privacy).
-
-**Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
+**Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. Every real contact and test is logged with its date in [docs/evidence-log.csv](docs/evidence-log.csv), using initials or roles only for privacy, and it shows how each answer came in. If it is not in the log, it is not claimed.
 
 **Working now:** QR sign to report (scanned inside the app on phones), photos and short videos, Track pop-up (type only the number) with before and after photos, admin and team flow, real coastline map and numbers, English and Arabic on all devices, optional visitor accounts with My reports first, partner view, staff approval, shared online database on (since 15 Dec, reports reach the team's phones), feedback form with no sign-in, "Is it really clean?" (the visitor confirms the clean-up or reopens it with a photo), Guardian card with a stamp for each place helped, sign-in rules and errors shown on the form (Version 11).
 **Planned:** phone notifications for teams, time to clear and busy days for the municipality, pilot with real signs after the hackathon (see the pilot plan). The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dirtna_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after a report (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
+## Changes since Milestone 3
+Milestone 3 was submitted on 15 Dec 2026. Since then:
+- **From real users:** a third tester (T3, 17 Dec) asked what happens with no internet. Answered: after the first visit the page opens offline and the report is sent when the signal is back.
+- **For visitors:** a new How it works page with "Who are you? Pick one", a new Guardian card with place stamps, easy-to-read track labels, and Sign in on every page.
+- **For staff and partners:** a Data reports page that turns all cases into an Excel report (no visitor names or numbers).
+- **Showing it:** pitch deck in English and Arabic, demo and how-to videos, a Guide for Judges, numbers with sources, and the build log below.
+- **Planning:** a pilot plan and "Who runs it and what it costs".
+
+Every change, version by version: [docs/CHANGES.md](docs/CHANGES.md)
+
 ## How Dirtna fits with what already exists
+**What is new:** the report starts at the place itself. A QR sign at a beach or desert camp opens the report with the place already filled in, so any visitor can report in under a minute (no app, no UAE PASS, no account) and follow it until it is cleared. Reporting with a photo is not new, so Dirtna is built to pass its reports to the services that already exist, not to copy them.
+
 Abu Dhabi already has ways to report with a photo: TAMM's **Snap and Report**, the DMT WhatsApp service, and the Environment Agency's **Sahim** app for its trained volunteers (Environmental Eyes). Dirtna does not replace them; it adds what they don't cover:
 
 | | TAMM Snap and Report | EAD Sahim | Dirtna |
@@ -107,14 +117,29 @@ A small, measured pilot, once the municipality or the place owner gives permissi
 
 Why not now: signs on public beaches and camps need permission first, and real reports need a real crew to act on them. The app, the signs and the team views are ready for it.
 
+### Who runs it and what it costs
+**Nobody pays to report or to act on a report.**
+
+| Who | What they do | Pays? |
+|---|---|---|
+| Visitors | Scan the sign, report, follow it until cleared | **Free, always** |
+| Al Dhafra Region Municipality and its crews | Get each report sent to the right crew and clear it | **Free, always** |
+| Wildlife rescue (EAD) | Gets injured animal reports straight away | **Free, always** |
+| Team Nakhla | Runs the app, approves staff, prints the pilot signs | Covers the pilot |
+
+**Pilot cost:** printing 6 signs (2 at each of the 3 places), paid by Team Nakhla. The signs are free for the places. The app and the shared database run on free plans at this size.
+
+**Who benefits:** visitors get cleaner beaches and camps, crews get the exact place and a photo, and the municipality sees which places need more bins and more visits.
+
+**Later, if it grows past the free plans:** a company can choose to "adopt" a place as part of its social responsibility (CSR) giving, so visitors and the government still pay nothing.
+
 ## Next steps
 - Phone notifications for the teams
 - The pilot plan below
 - Numbers for the municipality: reports per place, time to clear, busy weekends
 
 ## Project journey
-<details>
-<summary><b>Build log: how Dirtna grew, 1 to 19 Dec (click to open)</b></summary>
+**Build log: how Dirtna grew, 1 to 19 Dec**
 
 | Stage | Date | What happened |
 |---|---|---|
@@ -124,9 +149,8 @@ Why not now: signs on public beaches and camps need permission first, and real r
 | **Update&nbsp;1** | 11&#8209;15&nbsp;Dec | Optional visitor accounts, staff approval with roles and teams, coastline map, renamed from Naqaa to Dirtna, in-app QR scanner, photos and videos, "Is it really clean?", Guardian card, shared database, Send to my email, feedback form. [All changes](docs/CHANGES.md) · [Feedback form](https://yasminbudaham.github.io/dirtna-showcase/feedback/) |
 | **Milestone&nbsp;3** | 16&nbsp;Dec | ✅ **Passed**, with 2 real testers whose feedback changed the app. [Who tested it](MILESTONE3.md) |
 | **Update&nbsp;2** | 17&nbsp;Dec | A third tester asked about no internet (it works after the first visit); Sign in on every page; phone view note. [Evidence log](docs/evidence-log.csv) · [All changes](docs/CHANGES.md) |
-| **Final** | 19&nbsp;Dec | Final submission. The pilot comes after the hackathon ([pilot plan](#pilot-plan-after-the-hackathon)). |
+| **Final** | 19&nbsp;Dec | Version 15: How it works page, new Guardian card, Data reports page for staff and partners. Final submission. The pilot comes after the hackathon ([pilot plan](#pilot-plan-after-the-hackathon)). |
 
-</details>
 
 ## Project files
 | What | Link |

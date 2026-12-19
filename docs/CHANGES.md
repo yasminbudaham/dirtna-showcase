@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 15](#version-15-18-dec--النسخة-15) | 18-19 Dec | How it works page, new Guardian card, readable track labels, Data reports page, Changes since Milestone 3, Who runs it and what it costs, feedback form note |
 | [Version 14.2](#version-142-17-dec--النسخة-142) | 17 Dec | README in judges' order, English and Arabic pitch decks, loading screen on Try it live |
 | [Version 14.1](#version-141-17-dec--النسخة-141) | 17 Dec | New README top (judges row first), build log, video slider, numbers with sources, light deck viewer |
 | [Version 14](#version-14-16-dec--النسخة-14) | 16 Dec | Fresh screenshots (Arabic ones in the Arabic README), demo and how-to videos on their own pages, pilot plan, lighter pitch deck cover |
@@ -21,6 +22,24 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | QR sign at the place, no app or account |
 | [First idea](#first-idea-1-dec--الفكرة-الأولى) | 1 Dec | Early warning for coastal pollution |
+
+# Version 15 (18 Dec) | النسخة 15
+
+| What changed | Why |
+|---|---|
+| How it works page redesigned: a colour header with the logo, the journey in 4 big steps, "Try it now" tiles, and "Who are you? Pick one" with a timeline and a phone card for each person | The old page was plain; judges and users see the whole idea at a glance |
+| Home: the How it works boxes moved to the How it works page; the home page shows one short "New here? See how it works" link | A shorter home page, and nothing repeated |
+| A direct link to the How it works page now opens it (before, it opened the home page) | Found while testing |
+| README: the build log is always open, not hidden in a closed section | So judges don't miss it |
+| Guardian card redesigned: a card with a progress ring, your level and the next level, ink-style place stamps with the date, and a levels trail | More fun to collect, and clearer what comes next |
+| Track your report: the status text on the coloured labels is white and easy to read | The text was hard to read |
+| Admin: after a report is marked valid, "Who should also know about this report?": a checklist of the public bodies that suit it (Al Dhafra Region Municipality, Tadweer, EAD, DMT Maritime 996, Civil Defence 997, SAHIM), each with its real channel (TAMM app, DMT WhatsApp 02 678 8888, 800 555, 800 500, websites). The message is copied, WhatsApp opens with it filled in, then "Mark as told" saves it in the report history. Test reports show a warning not to send them | So the right government body hears about it; these are public channels, not Dirtna partners |
+| New Data reports page (admin and partner): pick a place and period, see the numbers and "What the numbers say", then download a Short report (one Excel: every case and totals) or a Full report with analysis (summary, findings, by month, places compared). Admin sets the price of each; partners press Request this report. Reports never include visitor names or mobiles | So partners can buy the data, which pays for running Dirtna |
+| README "At a glance" and pitch deck slide 5 now say: 3 real testers, 2 changed the app and 1 asked a key question (T3 asked about no internet; it was answered, the app did not need a change) | To be exact about what each tester did |
+| README: the evidence log is mentioned once, inside the Testing note, instead of twice | Easier to read |
+| README: new "Changes since Milestone 3" section, "What is new" line at the top of How Dirtna fits, and "Who runs it and what it costs" (nobody pays to report; pilot signs free) | The organisers recommend a Changes since Milestone 3 section; Novelty and Feasibility are scored |
+| Feedback form: a note for anyone filling it in for someone else (for example an older family member) and for under-18s, in English and Arabic; README and privacy page now link the form in both languages | Tatweer's survey guidance |
+| Data reports: government bodies get reports free; an empty price shows "Price on request" to partners | Clearer for partners and judges |
 
 # Version 14.2 (17 Dec) | النسخة 14.2
 
